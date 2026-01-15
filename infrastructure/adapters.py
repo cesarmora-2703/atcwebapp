@@ -1,8 +1,11 @@
+from django.core.mail import send_mail
+from django.contrib.auth.tokens import default_token_generator
+from infrastructure.apps.accounts.models import ORMUser
 from django.contrib.auth.hashers import make_password, check_password
 from core.domain.entities import User
 from core.interfaces.repositories import UserRepository
-from core.interfaces.services import PasswordHasher
-from infrastructure.apps.accounts.models import ORMUser
+from core.interfaces.services import PasswordHasher, EmailService, TokenGenerator
+
 
 class DjangoUserRepository(UserRepository):
     def get_by_email(self, email: str) -> User | None:
@@ -28,3 +31,26 @@ class DjangoPasswordHasher(PasswordHasher):
 
     def verify_password(self, password: str, hashed_password: str) -> bool:
         return check_password(password, hashed_password)
+    
+
+class DjangoEmailService(EmailService):
+    def send_reset_password_email(self, user_email: str, token: str):
+        # En un caso real, construirías una URL completa apuntando a tu frontend
+        reset_link = f"https://miapp.com/reset-password?token={token}"
+        send_mail(
+            subject="Password Reset Request",
+            message=f"Click here to reset: {reset_link}",
+            from_email="noreply@miapp.com",
+            recipient_list=[user_email],
+            fail_silently=False,
+        )
+
+class DjangoTokenGenerator(TokenGenerator):
+    def generate_token(self, user: User) -> str:
+        # Django necesita el modelo ORM para generar el token correctamente
+        # ya que usa el timestamp de last_login y password hash
+        try:
+            orm_user = ORMUser.objects.get(id=user.id)
+            return default_token_generator.make_token(orm_user)
+        except ORMUser.DoesNotExist:
+            return "" # Fallback seguro

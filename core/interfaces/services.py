@@ -1,4 +1,6 @@
 from abc import ABC, abstractmethod
+from core.domain.entities import User
+
 
 class PasswordHasher(ABC):
     @abstractmethod
@@ -9,4 +11,18 @@ class PasswordHasher(ABC):
     @abstractmethod
     def verify_password(self, password: str, hashed_password: str) -> bool:
         """Verifies a plain text password against a hashed password."""
+        pass
+
+
+# --- Nuevas Interfaces ---
+class EmailService(ABC):
+    @abstractmethod
+    def send_reset_password_email(self, user_email: str, token: str):
+        pass
+
+
+class TokenGenerator(ABC):
+    @abstractmethod
+    def generate_token(self, user: User) -> str:
+        """Genera un token seguro para recuperación de contraseña"""
         pass
