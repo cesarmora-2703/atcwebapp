@@ -1,11 +1,14 @@
 from django.shortcuts import render
-
-# Create your views here.
+from django.views.generic import TemplateView
 import json
 from django.http import JsonResponse
 from django.views import View
 from django.utils.decorators import method_decorator
 from django.views.decorators.csrf import csrf_exempt
+from django.conf import settings
+from rest_framework_simplejwt.tokens import RefreshToken
+from rest_framework_simplejwt.exceptions import TokenError, InvalidToken
+
 from django.contrib.auth import login
 from infrastructure.apps.accounts.models import ORMUser
 
@@ -22,8 +25,38 @@ from infrastructure.adapters import (
     DjangoEmailService,
     DjangoTokenGenerator,
 )
-from rest_framework_simplejwt.tokens import RefreshToken
+
 from django.middleware.csrf import get_token
+
+# --- HELPER PARA SETEAR COOKIES ---
+def set_jwt_cookies(response, user):
+    """Genera tokens y los inyecta en cookies seguras"""
+    refresh = RefreshToken.for_user(user)
+    
+    # Cookie de Acceso (Corta duración)
+    response.set_cookie(
+        key='access_token',
+        value=str(refresh.access_token),
+        httponly=True,
+        secure=False,  # CAMBIAR A True EN PRODUCCIÓN (HTTPS)
+        samesite='Lax',
+        max_age=settings.SIMPLE_JWT['ACCESS_TOKEN_LIFETIME'].total_seconds()
+    )
+    
+    # Cookie de Refresco (Larga duración)
+    response.set_cookie(
+        key='refresh_token',
+        value=str(refresh),
+        httponly=True,
+        secure=False,  # CAMBIAR A True EN PRODUCCIÓN (HTTPS)
+        samesite='Lax',
+        max_age=settings.SIMPLE_JWT['REFRESH_TOKEN_LIFETIME'].total_seconds()
+    )
+    return response
+
+
+
+
 
 
 @method_decorator(
@@ -65,57 +98,73 @@ class RegisterUserView(View):
             return JsonResponse({"error": "Internal Server Error"}, status=500)
 
 
-@method_decorator(csrf_exempt, name="dispatch")
+@method_decorator(csrf_exempt, name='dispatch')
 class LoginUserView(View):
     def post(self, request):
         try:
             data = json.loads(request.body)
-
-            # 1. Instanciar dependencias
+            
+            # Lógica Pura
             repo = DjangoUserRepository()
             hasher = DjangoPasswordHasher()
             use_case = LoginUserUseCase(repo, hasher)
-            # Ejecutar lógica pura
-            user_entity = use_case.execute(data.get("email"), data.get("password"))
-
-            # 2. Generación de Tokens (Infraestructura - SimpleJWT)
-            # Necesitamos el usuario ORM para SimpleJWT
+            user_entity = use_case.execute(data.get('email'), data.get('password'))
+            
+            # Infraestructura: Obtener usuario ORM para JWT
             orm_user = ORMUser.objects.get(id=user_entity.id)
-            refresh = RefreshToken.for_user(orm_user)
             
-            # 3. Respuesta con Cookies HttpOnly
-            response = JsonResponse({
-                "message": "Login successful", 
-                "user": user_entity.email
-                # NO enviamos los tokens en el cuerpo del JSON
-            })
+            response = JsonResponse({"message": "Login successful", "user": user_entity.email})
+            return set_jwt_cookies(response, orm_user)
             
-            # Cookie de Access Token
-            response.set_cookie(
-                key='access_token',
-                value=str(refresh.access_token),
-                httponly=True,  # <--- Seguridad Crítica
-                secure=False,   # True en Producción (HTTPS)
-                samesite='Lax',
-                max_age=15 * 60 # 15 minutos
-            )
+        except Exception as e:
+            return JsonResponse({"error": str(e)}, status=401)
+
+@method_decorator(csrf_exempt, name='dispatch')
+class RefreshTokenView(View):
+    """Rota el token usando la cookie httpOnly 'refresh_token'"""
+    def post(self, request):
+        refresh_token = request.COOKIES.get('refresh_token')
+        if not refresh_token:
+            return JsonResponse({"error": "No refresh token provided"}, status=401)
+        
+        try:
+            # Verificar y decodificar el token viejo
+            refresh = RefreshToken(refresh_token)
             
-            # Cookie de Refresh Token
-            response.set_cookie(
-                key='refresh_token',
-                value=str(refresh),
-                httponly=True,  # <--- Seguridad Crítica
-                secure=False,   # True en Producción
-                samesite='Lax',
-                max_age=24 * 60 * 60 # 1 día
-            )
+            # blacklistear el token usado (Rotación)
+            # Nota: Esto requiere 'rest_framework_simplejwt.token_blacklist' en INSTALLED_APPS
+            try:
+                refresh.blacklist()
+            except AttributeError:
+                pass # Si no está configurada la blacklist, ignoramos
+
+            # Generar nuevos tokens. Necesitamos el user_id del payload
+            user_id = refresh.payload['user_id']
+            user = ORMUser.objects.get(id=user_id)
             
-            return response
-            
-        except InvalidCredentialsError:
-            return JsonResponse({"error": "Invalid credentials"}, status=401)
+            response = JsonResponse({"message": "Token refreshed"})
+            return set_jwt_cookies(response, user)
+
+        except (TokenError, InvalidToken, ORMUser.DoesNotExist) as e:
+             return JsonResponse({"error": "Invalid refresh token"}, status=401)
 
 
+@method_decorator(csrf_exempt, name='dispatch')
+class LogoutUserView(View):
+    def post(self, request):
+        refresh_token = request.COOKIES.get('refresh_token')
+        if refresh_token:
+            try:
+                token = RefreshToken(refresh_token)
+                token.blacklist()
+            except TokenError:
+                pass # Token ya inválido o expirado
+        
+        response = JsonResponse({"message": "Logout successful"})
+        # Borrar cookies
+        response.delete_cookie('access_token')
+        response.delete_cookie('refresh_token')
+        return response
 
 
 @method_decorator(csrf_exempt, name="dispatch")
@@ -141,3 +190,18 @@ class RequestPasswordResetView(View):
 
         except Exception as e:
             return JsonResponse({"error": "Internal Error"}, status=500)
+
+# ... (Tus vistas de API LoginUserView, etc. siguen arriba intactas) ...
+
+# --- VISTAS DE UI (HTML) ---
+class LoginPageView(TemplateView):
+    template_name = "accounts/login.html"
+
+class RegisterPageView(TemplateView):
+    template_name = "accounts/register.html"
+
+class ForgotPasswordPageView(TemplateView):
+    template_name = "accounts/forgot_password.html"
+
+class DashboardView(TemplateView):
+    template_name = "dashboard.html"

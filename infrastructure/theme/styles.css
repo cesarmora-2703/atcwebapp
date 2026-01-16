@@ -1,0 +1,8 @@
+@import "tailwindcss";
+
+/* Configuración del tema directamente en CSS (Nuevo en v4) */
+@theme {
+  --color-primary: #3b82f6;
+  --color-primary-hover: #2563eb;
+  --font-family-sans: "Inter", sans-serif;
+}

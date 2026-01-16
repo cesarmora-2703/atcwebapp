@@ -16,8 +16,9 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
+from infrastructure.apps.accounts.views import DashboardView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('api/', include('infrastructure.apps.accounts.urls')),
+    path('', include('infrastructure.apps.accounts.urls')),
 ]

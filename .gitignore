@@ -267,3 +267,10 @@ poetry.toml
 pyrightconfig.json
 
 # End of https://www.toptal.com/developers/gitignore/api/python,pydev,django
+
+# django-tailwind-cli / Tailwind CSS ignores
+# The generated CSS file should be ignored as it is built automatically
+assets/css/tailwind.css
+.django_tailwind_cli
+
+# End of https://www.toptal.com/developers/gitignore/api/python,pydev,django

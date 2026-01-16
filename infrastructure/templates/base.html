@@ -1,0 +1,92 @@
+{% load static tailwind_cli %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Django Clean Arch{% endblock %}</title>
+    {% tailwind_css %}
+    <style>
+        /* Pequeño loader para feedback visual */
+        .loader {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #3b82f6;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+            display: none;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans antialiased">
+    <div class="min-h-screen flex flex-col justify-center py-12 sm:px-6 lg:px-8">
+        {% block content %}{% endblock %}
+    </div>
+
+    <script>
+        // Función para obtener CSRF Token (necesario aunque usemos fetch)
+        function getCookie(name) {
+            let cookieValue = null;
+            if (document.cookie && document.cookie !== '') {
+                const cookies = document.cookie.split(';');
+                for (let i = 0; i < cookies.length; i++) {
+                    const cookie = cookies[i].trim();
+                    if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                        break;
+                    }
+                }
+            }
+            return cookieValue;
+        }
+
+        async function postData(url, data, errorElementId, successRedirect) {
+            const btn = document.querySelector('button[type="submit"]');
+            const loader = document.querySelector('.loader');
+            const errorDiv = document.getElementById(errorElementId);
+            
+            // UI States
+            btn.disabled = true;
+            loader.style.display = 'inline-block';
+            errorDiv.classList.add('hidden');
+            errorDiv.innerText = '';
+
+            try {
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': getCookie('csrftoken')
+                    },
+                    body: JSON.stringify(data),
+                    redirect: 'manual' // Importante para manejar nosotros la redirección
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    if (successRedirect) {
+                        window.location.href = successRedirect;
+                    } else {
+                        // Caso registro o recuperar password
+                        alert(result.message || 'Success!');
+                        if(url.includes('register')) window.location.href = '/api/login/'; // Ir al login
+                    }
+                } else {
+                    errorDiv.innerText = result.error || 'Something went wrong';
+                    errorDiv.classList.remove('hidden');
+                }
+            } catch (error) {
+                errorDiv.innerText = 'Network Error';
+                errorDiv.classList.remove('hidden');
+            } finally {
+                btn.disabled = false;
+                loader.style.display = 'none';
+            }
+        }
+    </script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

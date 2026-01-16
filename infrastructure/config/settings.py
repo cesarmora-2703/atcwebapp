@@ -9,13 +9,20 @@ https://docs.djangoproject.com/en/5.2/topics/settings/
 For the full list of settings and their values, see
 https://docs.djangoproject.com/en/5.2/ref/settings/
 """
-
+import os
 from pathlib import Path
 from datetime import timedelta
 
+# 1. Definir BASE_DIR correctamente
+# Si tu settings.py está en infrastructure/config/settings.py:
+# .parent = config
+# .parent.parent = infrastructure
+# .parent.parent.parent = raiz del proyecto (django_clean_arch)
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
 
+# Para que Django entienda que la "app" vive dentro de infrastructure
+INFRASTRUCTURE_DIR = BASE_DIR / "infrastructure"
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
@@ -38,6 +45,7 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+    "django_tailwind_cli",  # <--- Agregar esto para tailwind
     "infrastructure.apps.accounts",
     # ...
     "rest_framework_simplejwt",
@@ -67,9 +75,10 @@ SIMPLE_JWT = {
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "whitenoise.middleware.WhiteNoiseMiddleware", # Recomendado para servir estáticos
     "django.contrib.sessions.middleware.SessionMiddleware",
     # ...
-    'infrastructure.middleware.JWTAuthCookieMiddleware', # <--- NUESTRO MIDDLEWARE
+    "infrastructure.middleware.JWTAuthCookieMiddleware",  # <--- NUESTRO MIDDLEWARE
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
@@ -82,7 +91,10 @@ ROOT_URLCONF = "infrastructure.config.urls"
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
-        "DIRS": [],
+        "DIRS": [
+            # Aquí le decimos explícitamente dónde buscar los HTML
+            INFRASTRUCTURE_DIR / 'templates'
+            ], # <--- IMPORTANTE
         "APP_DIRS": True,
         "OPTIONS": {
             "context_processors": [
@@ -138,11 +150,28 @@ USE_I18N = True
 
 USE_TZ = True
 
+# --- Configuración Tailwind CLI ---
+TAILWIND_CLI_MODE = "standalone"
+# Ruta del archivo fuente (creado en infraestructura/theme/styles.css)
+TAILWIND_CLI_SRC_CSS = str(INFRASTRUCTURE_DIR / "theme" / "styles.css")
+# Ruta de salida (dentro de static)
+TAILWIND_CLI_DIST_CSS = "css/tailwind.css" 
+# Archivo de config (opcional, si lo creas en la raíz o en infra)
+TAILWIND_CLI_CONFIG_FILE = str(INFRASTRUCTURE_DIR / "tailwind.config.js")
 
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
+# Configuración de Estáticos (Vital para el despliegue)(CSS, JavaScript, Images)
+STATIC_URL = "/static/"
+STATIC_ROOT = BASE_DIR / 'staticfiles'
+# Dónde buscar archivos estáticos en desarrollo (Aquí Tailwind pondrá el CSS)
+STATICFILES_DIRS = [
+    INFRASTRUCTURE_DIR / "static",
+]
+# Dónde se recolectarán los estáticos para producción
+STATIC_ROOT = INFRASTRUCTURE_DIR / "staticfiles"
 
-STATIC_URL = "static/"
+STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field

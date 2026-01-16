@@ -1,8 +1,21 @@
 from django.urls import path
-from .views import RegisterUserView, LoginUserView, RequestPasswordResetView
+from .views import (
+    LogoutUserView, RefreshTokenView, RegisterUserView, LoginUserView, RequestPasswordResetView, # API Views
+    LoginPageView, RegisterPageView, ForgotPasswordPageView, DashboardView # UI Views
+)
 
 urlpatterns = [
-    path('register/', RegisterUserView.as_view(), name='register'),
-    path('login/', LoginUserView.as_view(), name='login'),
-    path('password-reset/', RequestPasswordResetView.as_view(), name='password_reset'),
+    # API Endpoints (JSON)
+    path('api/register/', RegisterUserView.as_view(), name='api_register'),
+    path('api/login/', LoginUserView.as_view(), name='api_login'),
+    path('api/refresh/', RefreshTokenView.as_view(), name='api_refresh'),
+    path('api/logout/', LogoutUserView.as_view(), name='api_logout'),
+    path('api/password-reset/', RequestPasswordResetView.as_view(), name='api_password_reset'),
+    # UI Pages (HTML)
+    path('login/', LoginPageView.as_view(), name='page_login'),
+    path('register/', RegisterPageView.as_view(), name='page_register'),
+    path('forgot-password/', ForgotPasswordPageView.as_view(), name='page_forgot_password'),    
+    path('dashboard/', DashboardView.as_view(), name='dashboard'),
+    # Redirección raíz al login (Opcional)
+    path('', LoginPageView.as_view(), name='home'),
 ]
