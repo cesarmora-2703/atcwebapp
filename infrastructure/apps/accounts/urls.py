@@ -1,7 +1,7 @@
 from django.urls import path
 from .views import (
     LogoutUserView, RefreshTokenView, RegisterUserView, LoginUserView, RequestPasswordResetView, # API Views
-    LoginPageView, RegisterPageView, ForgotPasswordPageView, DashboardView # UI Views
+    LoginPageView, RegisterPageView, ForgotPasswordPageView, DashboardView, LogoutPageView # UI Views
 )
 
 urlpatterns = [
@@ -16,6 +16,7 @@ urlpatterns = [
     path('register/', RegisterPageView.as_view(), name='page_register'),
     path('forgot-password/', ForgotPasswordPageView.as_view(), name='page_forgot_password'),    
     path('dashboard/', DashboardView.as_view(), name='dashboard'),
+    path('logout/', LogoutPageView.as_view(), name='page_logout'),
     # Redirección raíz al login (Opcional)
     path('', LoginPageView.as_view(), name='home'),
 ]

@@ -201,7 +201,10 @@ class RegisterPageView(TemplateView):
     template_name = "accounts/register.html"
 
 class ForgotPasswordPageView(TemplateView):
-    template_name = "accounts/forgot_password.html"
+    template_name = "accounts/forgot-password.html"
 
 class DashboardView(TemplateView):
     template_name = "dashboard.html"
+
+class LogoutPageView(TemplateView):
+    template_name = "accounts/logout.html"

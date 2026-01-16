@@ -14,7 +14,7 @@ class LoginUserUseCase:
         if not user:
             raise InvalidCredentialsError("Invalid credentials")
             
-        if not self.hasher.verify(password, user.password):
+        if not self.hasher.verify_password(password, user.password):
             raise InvalidCredentialsError("Invalid credentials")
             
         return user

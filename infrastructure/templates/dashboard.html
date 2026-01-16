@@ -5,7 +5,7 @@
 <div class="text-center">
     <h1 class="text-4xl font-bold text-gray-900 mb-4">Dashboard Protegido</h1>
     <p class="text-lg text-gray-600 mb-8">Si ves esto, tu JWT en Cookies está funcionando.</p>
-    
+
     <button id="logoutBtn" class="bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-4 rounded">
         Cerrar Sesión
     </button>
@@ -14,8 +14,8 @@
 <script>
     document.getElementById('logoutBtn').addEventListener('click', async () => {
         // Llamada al endpoint de logout que borra las cookies
-        await fetch('{% url "logout" %}', { method: 'POST', headers: {'X-CSRFToken': getCookie('csrftoken')} });
-        window.location.href = '{% url "page_login" %}';
+        await fetch('{% url "api_logout" %}', { method: 'POST', headers: { 'X-CSRFToken': getCookie('csrftoken') } });
+        window.location.href = '{% url "page_logout" %}';
     });
 </script>
 {% endblock %}
