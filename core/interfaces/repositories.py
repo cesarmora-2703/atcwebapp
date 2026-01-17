@@ -1,5 +1,8 @@
 from abc import ABC, abstractmethod
-from core.domain.entities import User
+from core.domain.entities import User, Customer
+from uuid import UUID
+from typing import Optional
+
 
 class UserRepository(ABC):
     @abstractmethod
@@ -8,4 +11,18 @@ class UserRepository(ABC):
 
     @abstractmethod
     def save(self, user: User) -> User:
+        pass
+
+
+class CustomerRepository(ABC):
+    @abstractmethod
+    def save(self, customer: Customer) -> Customer:
+        pass
+
+    @abstractmethod
+    def list_all(self) -> list[Customer]:
+        pass
+
+    @abstractmethod
+    def get_by_id(self, customer_id: UUID) -> Optional[Customer]:
         pass

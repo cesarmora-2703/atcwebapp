@@ -9,6 +9,7 @@ https://docs.djangoproject.com/en/5.2/topics/settings/
 For the full list of settings and their values, see
 https://docs.djangoproject.com/en/5.2/ref/settings/
 """
+
 import os
 from pathlib import Path
 from datetime import timedelta
@@ -47,6 +48,7 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "django_tailwind_cli",  # <--- Agregar esto para tailwind
     "infrastructure.apps.accounts",
+    "infrastructure.apps.customers",
     # ...
     "rest_framework_simplejwt",
     "rest_framework_simplejwt.token_blacklist",  # Necesario para la rotación (Blacklist)
@@ -75,7 +77,7 @@ SIMPLE_JWT = {
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
-    "whitenoise.middleware.WhiteNoiseMiddleware", # Recomendado para servir estáticos
+    "whitenoise.middleware.WhiteNoiseMiddleware",  # Recomendado para servir estáticos
     "django.contrib.sessions.middleware.SessionMiddleware",
     # ...
     "infrastructure.middleware.JWTAuthCookieMiddleware",  # <--- NUESTRO MIDDLEWARE
@@ -93,8 +95,9 @@ TEMPLATES = [
         "BACKEND": "django.template.backends.django.DjangoTemplates",
         "DIRS": [
             # Aquí le decimos explícitamente dónde buscar los HTML
-            INFRASTRUCTURE_DIR / 'templates'
-            ], # <--- IMPORTANTE
+            INFRASTRUCTURE_DIR
+            / "templates"
+        ],  # <--- IMPORTANTE
         "APP_DIRS": True,
         "OPTIONS": {
             "context_processors": [
@@ -155,7 +158,7 @@ TAILWIND_CLI_MODE = "standalone"
 # Ruta del archivo fuente (creado en infraestructura/theme/styles.css)
 TAILWIND_CLI_SRC_CSS = str(INFRASTRUCTURE_DIR / "theme" / "styles.css")
 # Ruta de salida (dentro de static)
-TAILWIND_CLI_DIST_CSS = "css/tailwind.css" 
+TAILWIND_CLI_DIST_CSS = "css/tailwind.css"
 # Archivo de config (opcional, si lo creas en la raíz o en infra)
 TAILWIND_CLI_CONFIG_FILE = str(INFRASTRUCTURE_DIR / "tailwind.config.js")
 
@@ -163,7 +166,7 @@ TAILWIND_CLI_CONFIG_FILE = str(INFRASTRUCTURE_DIR / "tailwind.config.js")
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 # Configuración de Estáticos (Vital para el despliegue)(CSS, JavaScript, Images)
 STATIC_URL = "/static/"
-STATIC_ROOT = BASE_DIR / 'staticfiles'
+STATIC_ROOT = BASE_DIR / "staticfiles"
 # Dónde buscar archivos estáticos en desarrollo (Aquí Tailwind pondrá el CSS)
 STATICFILES_DIRS = [
     INFRASTRUCTURE_DIR / "static",

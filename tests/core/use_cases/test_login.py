@@ -19,7 +19,7 @@ def test_login_success(mock_repo, mock_hasher):
     # Arrange
     user = User(id="123", email="test@test.com", password="hashed_pass")
     mock_repo.get_by_email.return_value = user
-    mock_hasher.verify.return_value = True
+    mock_hasher.verify_password.return_value = True
 
     use_case = LoginUserUseCase(mock_repo, mock_hasher)
 
@@ -28,13 +28,13 @@ def test_login_success(mock_repo, mock_hasher):
 
     # Assert
     assert result == user
-    mock_hasher.verify.assert_called_with("password123", "hashed_pass")
+    mock_hasher.verify_password.assert_called_with("password123", "hashed_pass")
 
 
 def test_login_wrong_password(mock_repo, mock_hasher):
     user = User(id="123", email="test@test.com", password="hashed_pass")
     mock_repo.get_by_email.return_value = user
-    mock_hasher.verify.return_value = False  # Password incorrecto
+    mock_hasher.verify_password.return_value = False  # Password incorrecto
 
     use_case = LoginUserUseCase(mock_repo, mock_hasher)
 
