@@ -136,12 +136,27 @@
                     </div>
                 </div>
 
-                <!-- Ciudad -->
+                <!-- Departamento (Nuevo Dropdown) -->
+                <div class="sm:col-span-2">
+                    <label for="department" class="block text-sm font-medium text-gray-700"> Departamento </label>
+                    <div class="mt-1">
+                        <select id="department" name="department" required
+                            class="block w-full py-2 px-3 border border-gray-300 bg-white rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                            <option value="">Seleccione Departamento</option>
+                            <!-- Se llena vía JS -->
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Ciudad (Dropdown Dependiente) -->
                 <div class="sm:col-span-2">
                     <label for="city" class="block text-sm font-medium text-gray-700"> Ciudad </label>
                     <div class="mt-1">
-                        <input type="text" name="city" id="city" required
-                            class="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                        <select id="city" name="city" required disabled
+                            class="block w-full py-2 px-3 border border-gray-300 bg-gray-100 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm text-gray-500">
+                            <option value="">Seleccione Ciudad</option>
+                            <!-- Se llena vía JS -->
+                        </select>
                     </div>
                 </div>
 
@@ -194,6 +209,59 @@
 
 {% block extra_js %}
 <script>
+    // --- Lógica para Departamentos y Ciudades ---
+    const deptSelect = document.getElementById('department');
+    const citySelect = document.getElementById('city');
+    let locationsData = []; // Cache local
+
+    // 1. Cargar datos al iniciar
+    document.addEventListener('DOMContentLoaded', async () => {
+        try {
+            const response = await fetch('{% url "api_locations" %}');
+            if (response.ok) {
+                locationsData = await response.json();
+                populateDepartments();
+            } else {
+                console.error('Error fetching locations');
+            }
+        } catch (error) {
+            console.error('Error:', error);
+        }
+    });
+
+    function populateDepartments() {
+        locationsData.forEach(dept => {
+            const option = document.createElement('option');
+            option.value = dept.id;
+            option.textContent = dept.name;
+            deptSelect.appendChild(option);
+        });
+    }
+
+    // 2. Evento cambio de Departamento
+    deptSelect.addEventListener('change', () => {
+        const deptId = parseInt(deptSelect.value);
+        citySelect.innerHTML = '<option value="">Seleccione Ciudad</option>'; // Limpiar
+        citySelect.disabled = true;
+        citySelect.classList.add('bg-gray-100', 'text-gray-500');
+
+        if (deptId) {
+            const dept = locationsData.find(d => d.id === deptId);
+            if (dept && dept.cities) {
+                dept.cities.forEach(city => {
+                    const option = document.createElement('option');
+                    option.value = city.id; // Enviamos ID
+                    option.textContent = city.name;
+                    citySelect.appendChild(option);
+                });
+                citySelect.disabled = false;
+                citySelect.classList.remove('bg-gray-100', 'text-gray-500');
+            }
+        }
+    });
+
+    // --- Fin Lógica Depts/Cities ---
+
     document.getElementById('createCustomerForm').addEventListener('submit', function (e) {
         e.preventDefault();
         const formData = new FormData(this);
@@ -219,9 +287,8 @@
             }
         };
 
-        // TODO: Reemplazar '/api/customers/create/' con la URL real cuando esté configurada en urls.py
         // postData('{% url "api_create_customer" %}', data, 'formError', '/customers/');
-        postData('/api/customers/create/', data, 'formError', '/customers/');
+        postData('{% url "api_create_customer" %}', data, 'formError', '{% url "customer_list_page" %}');
     });
 </script>
 {% endblock %}

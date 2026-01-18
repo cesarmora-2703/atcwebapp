@@ -18,7 +18,7 @@ class CustomerCreatePageView(LoginRequiredMixin, TemplateView):
     """Renderiza el HTML protegido. Si no hay login, redirige."""
 
     template_name = "customers/create.html"
-    # login_url = "/login/"
+    login_url = "/login/"
 
 
 class CustomerCreateApiView(View):
@@ -75,3 +75,27 @@ class CustomerListApiView(View):
             return JsonResponse(data, safe=False)
         except Exception as e:
             return JsonResponse({"error": str(e)}, status=500)
+
+
+# --- API OPTIONS (Dropdowns) ---
+from infrastructure.apps.customers.models import Department, City
+
+
+class LocationOptionsApiView(View):
+    def get(self, request):
+        """Retorna lista jerárquica de Deptos y Ciudades para el frontend"""
+        # Estructura: [ { id, name, cities: [ {id, name}, ... ] }, ... ]
+
+        departments = (
+            Department.objects.prefetch_related("city_set").all().order_by("name")
+        )
+
+        data = []
+        for dept in departments:
+            cities_data = [
+                {"id": city.id, "name": city.name}
+                for city in dept.city_set.all().order_by("name")
+            ]
+            data.append({"id": dept.id, "name": dept.name, "cities": cities_data})
+
+        return JsonResponse(data, safe=False)

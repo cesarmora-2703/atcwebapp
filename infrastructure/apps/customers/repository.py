@@ -8,12 +8,23 @@ from infrastructure.apps.customers.models import ORMCustomer, City
 class DjangoCustomerRepository(CustomerRepository):
     def save(self, customer: Customer) -> Customer:
         # Buscar la instancia de Ciudad (infra detail)
-        # Asumimos que la ciudad viene por ID o Nombre exacto.
-        # Para simplificar este ejemplo, buscamos por nombre, pero en prod usaríamos ID.
-        city_orm = City.objects.filter(name=customer.location.city).first()
+        # El ValueObject location.city puede traer el ID (str) o el nombre, depende del input.
+        # Intentamos resolverlo como ID primero.
+
+        city_input = customer.location.city
+        city_orm = None
+
+        # 1. Intentar buscar por ID
+        if str(city_input).isdigit():
+            city_orm = City.objects.filter(id=int(city_input)).first()
+
+        # 2. Si no, buscar por nombre (Fallback legacy)
+        if not city_orm:
+            city_orm = City.objects.filter(name=city_input).first()
+
         if not city_orm:
             # Fallback o Error si la ciudad no existe en DB maestra
-            raise ValueError(f"City {customer.location.city} not found in DB")
+            raise ValueError(f"City '{city_input}' not found in DB")
 
         orm_obj, created = ORMCustomer.objects.update_or_create(
             id=customer.id,
