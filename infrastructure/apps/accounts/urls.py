@@ -1,22 +1,40 @@
 from django.urls import path
 from .views import (
-    LogoutUserView, RefreshTokenView, RegisterUserView, LoginUserView, RequestPasswordResetView, # API Views
-    LoginPageView, RegisterPageView, ForgotPasswordPageView, DashboardView, LogoutPageView # UI Views
+    LogoutUserView,
+    RefreshTokenView,
+    RegisterUserView,
+    LoginUserView,
+    RequestPasswordResetView,  # API Views
+    LoginPageView,
+    RegisterPageView,
+    ForgotPasswordPageView,
+    DashboardView,
+    LogoutPageView,
+    HomePageView,  # UI Views
 )
 
 urlpatterns = [
     # API Endpoints (JSON)
-    path('api/register/', RegisterUserView.as_view(), name='api_register'),
-    path('api/login/', LoginUserView.as_view(), name='api_login'),
-    path('api/refresh/', RefreshTokenView.as_view(), name='api_refresh'),
-    path('api/logout/', LogoutUserView.as_view(), name='api_logout'),
-    path('api/password-reset/', RequestPasswordResetView.as_view(), name='api_password_reset'),
+    path("api/register/", RegisterUserView.as_view(), name="api_register"),
+    path("api/login/", LoginUserView.as_view(), name="api_login"),
+    path("api/refresh/", RefreshTokenView.as_view(), name="api_refresh"),
+    path("api/logout/", LogoutUserView.as_view(), name="api_logout"),
+    path(
+        "api/password-reset/",
+        RequestPasswordResetView.as_view(),
+        name="api_password_reset",
+    ),
     # UI Pages (HTML)
-    path('login/', LoginPageView.as_view(), name='page_login'),
-    path('register/', RegisterPageView.as_view(), name='page_register'),
-    path('forgot-password/', ForgotPasswordPageView.as_view(), name='page_forgot_password'),    
-    path('dashboard/', DashboardView.as_view(), name='dashboard'),
-    path('logout/', LogoutPageView.as_view(), name='page_logout'),
+    path("login/", LoginPageView.as_view(), name="page_login"),
+    path("register/", RegisterPageView.as_view(), name="page_register"),
+    path(
+        "forgot-password/",
+        ForgotPasswordPageView.as_view(),
+        name="page_forgot_password",
+    ),
+    path("dashboard/", DashboardView.as_view(), name="dashboard"),
+    path("logout/", LogoutPageView.as_view(), name="page_logout"),
     # Redirección raíz al login (Opcional)
-    path('', LoginPageView.as_view(), name='home'),
+    path("", LoginPageView.as_view(), name="home"),
+    path("", HomePageView.as_view(), name="home"),  # Ruta raíz
 ]
