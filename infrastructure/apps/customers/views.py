@@ -7,6 +7,10 @@ import json
 # Core Imports
 from core.use_cases.customers import CreateCustomerUseCase
 from infrastructure.apps.customers.repository import DjangoCustomerRepository
+from dataclasses import asdict
+from core.use_cases.customers import (
+    ListCustomersUseCase,
+)  # <--- Importar nuevo caso de uso
 
 
 # Create your views here.
@@ -37,3 +41,37 @@ class CustomerCreateApiView(View):
             return JsonResponse({"message": "Cliente creado exitosamente"}, status=201)
         except Exception as e:
             return JsonResponse({"error": str(e)}, status=400)
+
+
+# --- VISTA HTML (UI) ---
+class CustomerListPageView(LoginRequiredMixin, TemplateView):
+    template_name = "customers/list.html"
+    login_url = "/login/"
+
+
+# --- VISTA API (JSON) ---
+class CustomerListApiView(View):
+    def get(self, request):
+        if not request.user.is_authenticated:
+            return JsonResponse({"error": "Unauthorized"}, status=401)
+
+        try:
+            repo = DjangoCustomerRepository()
+            use_case = ListCustomersUseCase(repo)
+            customers = use_case.execute()
+
+            # Serialización Manual (Entidad -> Dict -> JSON)
+            # No usamos DRF Serializers para no acoplar, usamos Python nativo.
+            data = []
+            for c in customers:
+                c_dict = asdict(c)
+                # Ajustes para datos que no son serializables por defecto (Enum, UUID)
+                c_dict["id"] = str(c.id)
+                c_dict["id_type"] = c.id_type.value
+                # Aplanamos location para facilitar mostrarlo en tabla
+                c_dict["city_display"] = f"{c.location.city}, {c.location.department}"
+                data.append(c_dict)
+
+            return JsonResponse(data, safe=False)
+        except Exception as e:
+            return JsonResponse({"error": str(e)}, status=500)

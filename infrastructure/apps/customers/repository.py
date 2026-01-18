@@ -1,3 +1,4 @@
+from typing import List, Optional
 from core.domain.entities import Customer
 from core.domain.value_objects import IdType, LocationInfo
 from core.interfaces.repositories import CustomerRepository
@@ -37,7 +38,37 @@ class DjangoCustomerRepository(CustomerRepository):
 
     def list_all(self) -> list[Customer]:
         # Implementar mapeo inverso ORM -> Entity
-        pass
+        orm_customers = ORMCustomer.objects.select_related(
+            "city", "city__department"
+        ).all()
+        return [self._to_entity(orm_c) for orm_c in orm_customers]
+
+    def _to_entity(self, orm_c: ORMCustomer) -> Customer:
+        """Helper privado para mapear ORM -> Entidad"""
+        # Reconstruimos el Value Object Location
+        loc = LocationInfo(
+            address=orm_c.address,
+            city=orm_c.city.name,
+            department=orm_c.city.department.name,
+            neighborhood=orm_c.neighborhood,
+            locality=orm_c.locality,
+            postal_zone=orm_c.postal_zone,
+            country=orm_c.country,
+        )
+
+        return Customer(
+            id=orm_c.id,
+            id_type=IdType(orm_c.id_type),  # String a Enum
+            id_number=orm_c.id_number,
+            first_name=orm_c.first_name,
+            last_name=orm_c.last_name,
+            company_name=orm_c.company_name,
+            email=orm_c.email,
+            phone_1=orm_c.phone_1,
+            phone_2=orm_c.phone_2,
+            website=orm_c.website,
+            location=loc,
+        )
 
     def get_by_id(self, id):
         pass

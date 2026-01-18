@@ -2,6 +2,9 @@ import uuid
 from core.domain.entities import Customer
 from core.domain.value_objects import IdType, LocationInfo
 from core.interfaces.repositories import CustomerRepository
+from typing import List
+from core.domain.entities import Customer
+from core.interfaces.repositories import CustomerRepository
 
 
 class CreateCustomerUseCase:
@@ -36,3 +39,12 @@ class CreateCustomerUseCase:
         )
 
         return self.repo.save(customer)
+
+
+class ListCustomersUseCase:
+    def __init__(self, repo: CustomerRepository):
+        self.repo = repo
+
+    def execute(self) -> List[Customer]:
+        # Aquí podrías aplicar filtros o lógica de negocio extra antes de retornar
+        return self.repo.list_all()
