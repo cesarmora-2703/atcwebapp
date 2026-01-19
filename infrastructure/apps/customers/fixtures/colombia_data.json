@@ -1,0 +1,609 @@
+[
+    {
+        "model": "customers.department",
+        "pk": 1,
+        "fields": {
+            "name": "Amazonas"
+        }
+    },
+    {
+        "model": "customers.department",
+        "pk": 2,
+        "fields": {
+            "name": "Antioquia"
+        }
+    },
+    {
+        "model": "customers.department",
+        "pk": 3,
+        "fields": {
+            "name": "Arauca"
+        }
+    },
+    {
+        "model": "customers.department",
+        "pk": 4,
+        "fields": {
+            "name": "Atlántico"
+        }
+    },
+    {
+        "model": "customers.department",
+        "pk": 5,
+        "fields": {
+            "name": "Bogotá D.C."
+        }
+    },
+    {
+        "model": "customers.department",
+        "pk": 6,
+        "fields": {
+            "name": "Bolívar"
+        }
+    },
+    {
+        "model": "customers.department",
+        "pk": 7,
+        "fields": {
+            "name": "Boyacá"
+        }
+    },
+    {
+        "model": "customers.department",
+        "pk": 8,
+        "fields": {
+            "name": "Caldas"
+        }
+    },
+    {
+        "model": "customers.department",
+        "pk": 9,
+        "fields": {
+            "name": "Caquetá"
+        }
+    },
+    {
+        "model": "customers.department",
+        "pk": 10,
+        "fields": {
+            "name": "Casanare"
+        }
+    },
+    {
+        "model": "customers.department",
+        "pk": 11,
+        "fields": {
+            "name": "Cauca"
+        }
+    },
+    {
+        "model": "customers.department",
+        "pk": 12,
+        "fields": {
+            "name": "Cesar"
+        }
+    },
+    {
+        "model": "customers.department",
+        "pk": 13,
+        "fields": {
+            "name": "Chocó"
+        }
+    },
+    {
+        "model": "customers.department",
+        "pk": 14,
+        "fields": {
+            "name": "Córdoba"
+        }
+    },
+    {
+        "model": "customers.department",
+        "pk": 15,
+        "fields": {
+            "name": "Cundinamarca"
+        }
+    },
+    {
+        "model": "customers.department",
+        "pk": 16,
+        "fields": {
+            "name": "Guainía"
+        }
+    },
+    {
+        "model": "customers.department",
+        "pk": 17,
+        "fields": {
+            "name": "Guaviare"
+        }
+    },
+    {
+        "model": "customers.department",
+        "pk": 18,
+        "fields": {
+            "name": "Huila"
+        }
+    },
+    {
+        "model": "customers.department",
+        "pk": 19,
+        "fields": {
+            "name": "La Guajira"
+        }
+    },
+    {
+        "model": "customers.department",
+        "pk": 20,
+        "fields": {
+            "name": "Magdalena"
+        }
+    },
+    {
+        "model": "customers.department",
+        "pk": 21,
+        "fields": {
+            "name": "Meta"
+        }
+    },
+    {
+        "model": "customers.department",
+        "pk": 22,
+        "fields": {
+            "name": "Nariño"
+        }
+    },
+    {
+        "model": "customers.department",
+        "pk": 23,
+        "fields": {
+            "name": "Norte de Santander"
+        }
+    },
+    {
+        "model": "customers.department",
+        "pk": 24,
+        "fields": {
+            "name": "Putumayo"
+        }
+    },
+    {
+        "model": "customers.department",
+        "pk": 25,
+        "fields": {
+            "name": "Quindío"
+        }
+    },
+    {
+        "model": "customers.department",
+        "pk": 26,
+        "fields": {
+            "name": "Risaralda"
+        }
+    },
+    {
+        "model": "customers.department",
+        "pk": 27,
+        "fields": {
+            "name": "San Andrés y Providencia"
+        }
+    },
+    {
+        "model": "customers.department",
+        "pk": 28,
+        "fields": {
+            "name": "Santander"
+        }
+    },
+    {
+        "model": "customers.department",
+        "pk": 29,
+        "fields": {
+            "name": "Sucre"
+        }
+    },
+    {
+        "model": "customers.department",
+        "pk": 30,
+        "fields": {
+            "name": "Tolima"
+        }
+    },
+    {
+        "model": "customers.department",
+        "pk": 31,
+        "fields": {
+            "name": "Valle del Cauca"
+        }
+    },
+    {
+        "model": "customers.department",
+        "pk": 32,
+        "fields": {
+            "name": "Vaupés"
+        }
+    },
+    {
+        "model": "customers.department",
+        "pk": 33,
+        "fields": {
+            "name": "Vichada"
+        }
+    },
+    {
+        "model": "customers.city",
+        "pk": 1,
+        "fields": {
+            "department": 1,
+            "name": "Leticia"
+        }
+    },
+    {
+        "model": "customers.city",
+        "pk": 2,
+        "fields": {
+            "department": 2,
+            "name": "Medellín"
+        }
+    },
+    {
+        "model": "customers.city",
+        "pk": 3,
+        "fields": {
+            "department": 2,
+            "name": "Envigado"
+        }
+    },
+    {
+        "model": "customers.city",
+        "pk": 4,
+        "fields": {
+            "department": 2,
+            "name": "Itagüí"
+        }
+    },
+    {
+        "model": "customers.city",
+        "pk": 5,
+        "fields": {
+            "department": 2,
+            "name": "Bello"
+        }
+    },
+    {
+        "model": "customers.city",
+        "pk": 6,
+        "fields": {
+            "department": 2,
+            "name": "Rionegro"
+        }
+    },
+    {
+        "model": "customers.city",
+        "pk": 7,
+        "fields": {
+            "department": 3,
+            "name": "Arauca"
+        }
+    },
+    {
+        "model": "customers.city",
+        "pk": 8,
+        "fields": {
+            "department": 4,
+            "name": "Barranquilla"
+        }
+    },
+    {
+        "model": "customers.city",
+        "pk": 9,
+        "fields": {
+            "department": 4,
+            "name": "Soledad"
+        }
+    },
+    {
+        "model": "customers.city",
+        "pk": 10,
+        "fields": {
+            "department": 5,
+            "name": "Bogotá D.C."
+        }
+    },
+    {
+        "model": "customers.city",
+        "pk": 11,
+        "fields": {
+            "department": 6,
+            "name": "Cartagena de Indias"
+        }
+    },
+    {
+        "model": "customers.city",
+        "pk": 12,
+        "fields": {
+            "department": 7,
+            "name": "Tunja"
+        }
+    },
+    {
+        "model": "customers.city",
+        "pk": 13,
+        "fields": {
+            "department": 8,
+            "name": "Manizales"
+        }
+    },
+    {
+        "model": "customers.city",
+        "pk": 14,
+        "fields": {
+            "department": 9,
+            "name": "Florencia"
+        }
+    },
+    {
+        "model": "customers.city",
+        "pk": 15,
+        "fields": {
+            "department": 10,
+            "name": "Yopal"
+        }
+    },
+    {
+        "model": "customers.city",
+        "pk": 16,
+        "fields": {
+            "department": 11,
+            "name": "Popayán"
+        }
+    },
+    {
+        "model": "customers.city",
+        "pk": 17,
+        "fields": {
+            "department": 12,
+            "name": "Valledupar"
+        }
+    },
+    {
+        "model": "customers.city",
+        "pk": 18,
+        "fields": {
+            "department": 13,
+            "name": "Quibdó"
+        }
+    },
+    {
+        "model": "customers.city",
+        "pk": 19,
+        "fields": {
+            "department": 14,
+            "name": "Montería"
+        }
+    },
+    {
+        "model": "customers.city",
+        "pk": 20,
+        "fields": {
+            "department": 15,
+            "name": "Soacha"
+        }
+    },
+    {
+        "model": "customers.city",
+        "pk": 21,
+        "fields": {
+            "department": 15,
+            "name": "Zipaquirá"
+        }
+    },
+    {
+        "model": "customers.city",
+        "pk": 22,
+        "fields": {
+            "department": 15,
+            "name": "Facatativá"
+        }
+    },
+    {
+        "model": "customers.city",
+        "pk": 23,
+        "fields": {
+            "department": 15,
+            "name": "Chía"
+        }
+    },
+    {
+        "model": "customers.city",
+        "pk": 24,
+        "fields": {
+            "department": 16,
+            "name": "Inírida"
+        }
+    },
+    {
+        "model": "customers.city",
+        "pk": 25,
+        "fields": {
+            "department": 17,
+            "name": "San José del Guaviare"
+        }
+    },
+    {
+        "model": "customers.city",
+        "pk": 26,
+        "fields": {
+            "department": 18,
+            "name": "Neiva"
+        }
+    },
+    {
+        "model": "customers.city",
+        "pk": 27,
+        "fields": {
+            "department": 19,
+            "name": "Riohacha"
+        }
+    },
+    {
+        "model": "customers.city",
+        "pk": 28,
+        "fields": {
+            "department": 20,
+            "name": "Santa Marta"
+        }
+    },
+    {
+        "model": "customers.city",
+        "pk": 29,
+        "fields": {
+            "department": 21,
+            "name": "Villavicencio"
+        }
+    },
+    {
+        "model": "customers.city",
+        "pk": 30,
+        "fields": {
+            "department": 22,
+            "name": "Pasto"
+        }
+    },
+    {
+        "model": "customers.city",
+        "pk": 31,
+        "fields": {
+            "department": 23,
+            "name": "Cúcuta"
+        }
+    },
+    {
+        "model": "customers.city",
+        "pk": 32,
+        "fields": {
+            "department": 24,
+            "name": "Mocoa"
+        }
+    },
+    {
+        "model": "customers.city",
+        "pk": 33,
+        "fields": {
+            "department": 25,
+            "name": "Armenia"
+        }
+    },
+    {
+        "model": "customers.city",
+        "pk": 34,
+        "fields": {
+            "department": 26,
+            "name": "Pereira"
+        }
+    },
+    {
+        "model": "customers.city",
+        "pk": 35,
+        "fields": {
+            "department": 26,
+            "name": "Dosquebradas"
+        }
+    },
+    {
+        "model": "customers.city",
+        "pk": 36,
+        "fields": {
+            "department": 27,
+            "name": "San Andrés"
+        }
+    },
+    {
+        "model": "customers.city",
+        "pk": 37,
+        "fields": {
+            "department": 28,
+            "name": "Bucaramanga"
+        }
+    },
+    {
+        "model": "customers.city",
+        "pk": 38,
+        "fields": {
+            "department": 28,
+            "name": "Floridablanca"
+        }
+    },
+    {
+        "model": "customers.city",
+        "pk": 39,
+        "fields": {
+            "department": 28,
+            "name": "Girón"
+        }
+    },
+    {
+        "model": "customers.city",
+        "pk": 40,
+        "fields": {
+            "department": 29,
+            "name": "Sincelejo"
+        }
+    },
+    {
+        "model": "customers.city",
+        "pk": 41,
+        "fields": {
+            "department": 30,
+            "name": "Ibagué"
+        }
+    },
+    {
+        "model": "customers.city",
+        "pk": 42,
+        "fields": {
+            "department": 31,
+            "name": "Cali"
+        }
+    },
+    {
+        "model": "customers.city",
+        "pk": 43,
+        "fields": {
+            "department": 31,
+            "name": "Palmira"
+        }
+    },
+    {
+        "model": "customers.city",
+        "pk": 44,
+        "fields": {
+            "department": 31,
+            "name": "Buenaventura"
+        }
+    },
+    {
+        "model": "customers.city",
+        "pk": 45,
+        "fields": {
+            "department": 31,
+            "name": "Tuluá"
+        }
+    },
+    {
+        "model": "customers.city",
+        "pk": 46,
+        "fields": {
+            "department": 32,
+            "name": "Mitú"
+        }
+    },
+    {
+        "model": "customers.city",
+        "pk": 47,
+        "fields": {
+            "department": 33,
+            "name": "Puerto Carreño"
+        }
+    }
+]

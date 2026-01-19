@@ -1,32 +1,65 @@
 {% load static tailwind_cli %}
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}Django Clean Arch{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+    <title>{% block title %}Clean Architecture App{% endblock %}</title>
     {% tailwind_css %}
-    <style>
-        /* Pequeño loader para feedback visual */
-        .loader {
-            border: 3px solid #f3f3f3;
-            border-top: 3px solid #3b82f6;
-            border-radius: 50%;
-            width: 20px;
-            height: 20px;
-            animation: spin 1s linear infinite;
-            display: none;
-        }
-        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-    </style>
 </head>
-<body class="bg-gray-50 text-gray-900 font-sans antialiased">
-    <div class="min-h-screen flex flex-col justify-center py-12 sm:px-6 lg:px-8">
+
+<body class="bg-gray-50 text-gray-900 font-sans antialiased flex flex-col min-h-screen">
+
+    <nav class="bg-white shadow">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex">
+                    <div class="flex-shrink-0 flex items-center">
+                        <div
+                            class="h-8 w-8 bg-blue-600 rounded-md flex items-center justify-center text-white font-bold">
+                            CA</div>
+                    </div>
+                    <div class="hidden sm:ml-6 sm:flex sm:space-x-8">
+                        <a href="{% url 'home' %}" class="nav-link">Home</a>
+
+                        {% if user.is_authenticated %}
+                        <a href="{% url 'dashboard' %}" class="nav-link">Dashboard</a>
+                        <a href="{% url 'customer_list_page' %}" class="nav-link">Clientes</a>
+                        <a href="{% url 'customer_create_page' %}" class="nav-link">Nuevo Cliente</a>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="hidden sm:ml-6 sm:flex sm:items-center">
+                    {% if user.is_authenticated %}
+                    <div class="flex items-center space-x-4">
+                        <span class="text-sm text-gray-600">{{ user.email }}</span>
+                        <button id="logoutBtn" class="btn-danger">Salir</button>
+                    </div>
+                    {% else %}
+                    <div class="space-x-4 flex items-center">
+                        <a href="{% url 'page_login' %}" class="nav-link">Login</a>
+                        <a href="{% url 'page_register' %}"
+                            class="text-blue-600 font-medium hover:text-blue-500">Registrarse</a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow">
         {% block content %}{% endblock %}
-    </div>
+    </main>
+
+    <footer class="bg-white border-t mt-auto">
+        <div class="max-w-7xl mx-auto py-6 px-4 overflow-hidden sm:px-6 lg:px-8">
+            <p class="mt-8 text-center text-base text-gray-400">&copy; 2026 Clean Architecture Project.</p>
+        </div>
+    </footer>
 
     <script>
-        // Función para obtener CSRF Token (necesario aunque usemos fetch)
         function getCookie(name) {
             let cookieValue = null;
             if (document.cookie && document.cookie !== '') {
@@ -46,12 +79,14 @@
             const btn = document.querySelector('button[type="submit"]');
             const loader = document.querySelector('.loader');
             const errorDiv = document.getElementById(errorElementId);
-            
+
             // UI States
-            btn.disabled = true;
-            loader.style.display = 'inline-block';
-            errorDiv.classList.add('hidden');
-            errorDiv.innerText = '';
+            if (btn) btn.disabled = true;
+            if (loader) loader.style.display = 'inline-block';
+            if (errorDiv) {
+                errorDiv.classList.add('hidden');
+                errorDiv.innerText = '';
+            }
 
             try {
                 const response = await fetch(url, {
@@ -72,21 +107,76 @@
                     } else {
                         // Caso registro o recuperar password
                         alert(result.message || 'Success!');
-                        if(url.includes('register')) window.location.href = '/api/login/'; // Ir al login
+                        if (url.includes('register')) window.location.href = '{% url "page_login" %}'; // Ir al login
                     }
                 } else {
-                    errorDiv.innerText = result.error || 'Something went wrong';
-                    errorDiv.classList.remove('hidden');
+                    if (errorDiv) {
+                        errorDiv.innerText = result.error || 'Something went wrong';
+                        errorDiv.classList.remove('hidden');
+                    } else {
+                        alert(result.error || 'Something went wrong');
+                    }
                 }
             } catch (error) {
-                errorDiv.innerText = 'Network Error';
-                errorDiv.classList.remove('hidden');
+                console.error(error);
+                if (errorDiv) {
+                    errorDiv.innerText = 'Network Error';
+                    errorDiv.classList.remove('hidden');
+                } else {
+                    alert('Network Error');
+                }
             } finally {
-                btn.disabled = false;
-                loader.style.display = 'none';
+                if (btn) btn.disabled = false;
+                if (loader) loader.style.display = 'none';
+            }
+        }
+
+        // Lógica de Toggle Menú Móvil
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                // Toggle menú visibility
+                mobileMenu.classList.toggle('hidden');
+
+                // Toggle Icons (Hamburger <-> Close)
+                const icons = mobileMenuBtn.querySelectorAll('svg');
+                icons.forEach(icon => icon.classList.toggle('hidden'));
+                icons.forEach(icon => icon.classList.toggle('block'));
+
+                // Update aria-expanded
+                const isExpanded = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+                mobileMenuBtn.setAttribute('aria-expanded', !isExpanded);
+            });
+        }
+
+        // Lógica de Logout Global (Desktop)
+        const logoutBtn = document.getElementById('logoutBtn');
+        if (logoutBtn) {
+            logoutBtn.addEventListener('click', handleLogout);
+        }
+
+        // Lógica de Logout Móvil
+        const mobileLogoutBtn = document.getElementById('mobileLogoutBtn');
+        if (mobileLogoutBtn) {
+            mobileLogoutBtn.addEventListener('click', handleLogout);
+        }
+
+        async function handleLogout() {
+            try {
+                await fetch('{% url "api_logout" %}', {
+                    method: 'POST',
+                    headers: { 'X-CSRFToken': getCookie('csrftoken') }
+                });
+                window.location.href = '{% url "page_login" %}';
+            } catch (error) {
+                console.error('Logout failed', error);
+                alert('Error cerrando sesión');
             }
         }
     </script>
     {% block extra_js %}{% endblock %}
 </body>
+
 </html>

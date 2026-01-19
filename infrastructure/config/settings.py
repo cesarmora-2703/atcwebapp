@@ -80,10 +80,10 @@ MIDDLEWARE = [
     "whitenoise.middleware.WhiteNoiseMiddleware",  # Recomendado para servir estáticos
     "django.contrib.sessions.middleware.SessionMiddleware",
     # ...
-    "infrastructure.middleware.JWTAuthCookieMiddleware",  # <--- NUESTRO MIDDLEWARE
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "infrastructure.middleware.JWTAuthCookieMiddleware",  # <--- NUESTRO MIDDLEWARE (MOVIDO DESPUES DE AUTH)
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
