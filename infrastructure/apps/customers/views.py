@@ -5,12 +5,10 @@ from django.views import View
 import json
 
 # Core Imports
-from core.use_cases.customers import CreateCustomerUseCase
 from infrastructure.apps.customers.repository import DjangoCustomerRepository
 from dataclasses import asdict
-from core.use_cases.customers import (
-    ListCustomersUseCase,
-)  # <--- Importar nuevo caso de uso
+from infrastructure.config.container import Container
+from django.urls import reverse_lazy
 
 
 # Create your views here.
@@ -18,7 +16,7 @@ class CustomerCreatePageView(LoginRequiredMixin, TemplateView):
     """Renderiza el HTML protegido. Si no hay login, redirige."""
 
     template_name = "customers/create.html"
-    login_url = "/login/"
+    login_url = reverse_lazy("login")
 
 
 class CustomerCreateApiView(View):
@@ -32,8 +30,7 @@ class CustomerCreateApiView(View):
         try:
             data = json.loads(request.body)
 
-            repo = DjangoCustomerRepository()
-            use_case = CreateCustomerUseCase(repo)
+            use_case = Container.create_customer_use_case()
 
             # Ejecutar lógica
             use_case.execute(data)
@@ -46,7 +43,7 @@ class CustomerCreateApiView(View):
 # --- VISTA HTML (UI) ---
 class CustomerListPageView(LoginRequiredMixin, TemplateView):
     template_name = "customers/list.html"
-    login_url = "/login/"
+    login_url = reverse_lazy("login")
 
 
 # --- VISTA API (JSON) ---
@@ -56,8 +53,7 @@ class CustomerListApiView(View):
             return JsonResponse({"error": "Unauthorized"}, status=401)
 
         try:
-            repo = DjangoCustomerRepository()
-            use_case = ListCustomersUseCase(repo)
+            use_case = Container.list_customers_use_case()
             customers = use_case.execute()
 
             # Serialización Manual (Entidad -> Dict -> JSON)

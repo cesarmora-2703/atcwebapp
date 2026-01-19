@@ -1,0 +1,69 @@
+from core.use_cases.register import RegisterUserUseCase
+from core.use_cases.login import LoginUserUseCase
+from core.use_cases.password_recovery import RequestPasswordResetUseCase
+from core.use_cases.customers import CreateCustomerUseCase, ListCustomersUseCase
+
+from infrastructure.adapters import (
+    DjangoUserRepository,
+    DjangoPasswordHasher,
+    DjangoEmailService,
+    DjangoTokenGenerator,
+)
+from infrastructure.apps.customers.repository import DjangoCustomerRepository
+
+
+class Container:
+    """
+    Simple Dependency Injection Container.
+    Manages the instantiation of repositories, services, and use cases.
+    """
+
+    # --- Repositories & Services (Singletons usually) ---
+    @staticmethod
+    def user_repository():
+        return DjangoUserRepository()
+
+    @staticmethod
+    def password_hasher():
+        return DjangoPasswordHasher()
+
+    @staticmethod
+    def email_service():
+        return DjangoEmailService()
+
+    @staticmethod
+    def token_generator():
+        return DjangoTokenGenerator()
+
+    @staticmethod
+    def customer_repository():
+        return DjangoCustomerRepository()
+
+    # --- Use Cases (Factories) ---
+    @staticmethod
+    def register_user_use_case():
+        return RegisterUserUseCase(
+            user_repo=Container.user_repository(), hasher=Container.password_hasher()
+        )
+
+    @staticmethod
+    def login_user_use_case():
+        return LoginUserUseCase(
+            user_repo=Container.user_repository(), hasher=Container.password_hasher()
+        )
+
+    @staticmethod
+    def request_password_reset_use_case():
+        return RequestPasswordResetUseCase(
+            user_repo=Container.user_repository(),
+            email_service=Container.email_service(),
+            token_generator=Container.token_generator(),
+        )
+
+    @staticmethod
+    def create_customer_use_case():
+        return CreateCustomerUseCase(repo=Container.customer_repository())
+
+    @staticmethod
+    def list_customers_use_case():
+        return ListCustomersUseCase(repo=Container.customer_repository())

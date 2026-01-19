@@ -1,4 +1,5 @@
 from django.core.mail import send_mail
+import os
 from django.contrib.auth.tokens import default_token_generator
 from infrastructure.apps.accounts.models import ORMUser
 from django.contrib.auth.hashers import make_password, check_password
@@ -11,19 +12,18 @@ class DjangoUserRepository(UserRepository):
     def get_by_email(self, email: str) -> User | None:
         try:
             user_orm = ORMUser.objects.get(email=email)
-            return User(id=user_orm.id, email=user_orm.email, password=user_orm.password)
+            return User(
+                id=user_orm.id, email=user_orm.email, password=user_orm.password
+            )
         except ORMUser.DoesNotExist:
             return None
 
     def save(self, user: User) -> User:
         user_orm, created = ORMUser.objects.update_or_create(
-            id=user.id,
-            defaults={
-                'email': user.email,
-                'password': user.password
-            }
+            id=user.id, defaults={"email": user.email, "password": user.password}
         )
         return User(id=user_orm.id, email=user_orm.email, password=user_orm.password)
+
 
 class DjangoPasswordHasher(PasswordHasher):
     def hash_password(self, password: str) -> str:
@@ -31,12 +31,13 @@ class DjangoPasswordHasher(PasswordHasher):
 
     def verify_password(self, password: str, hashed_password: str) -> bool:
         return check_password(password, hashed_password)
-    
+
 
 class DjangoEmailService(EmailService):
     def send_reset_password_email(self, user_email: str, token: str):
         # En un caso real, construirías una URL completa apuntando a tu frontend
-        reset_link = f"https://miapp.com/reset-password?token={token}"
+        frontend_url = os.getenv("FRONTEND_URL", "http://localhost:3000")
+        reset_link = f"{frontend_url}/reset-password?token={token}"
         send_mail(
             subject="Password Reset Request",
             message=f"Click here to reset: {reset_link}",
@@ -44,6 +45,7 @@ class DjangoEmailService(EmailService):
             recipient_list=[user_email],
             fail_silently=False,
         )
+
 
 class DjangoTokenGenerator(TokenGenerator):
     def generate_token(self, user: User) -> str:
@@ -53,4 +55,4 @@ class DjangoTokenGenerator(TokenGenerator):
             orm_user = ORMUser.objects.get(id=user.id)
             return default_token_generator.make_token(orm_user)
         except ORMUser.DoesNotExist:
-            return "" # Fallback seguro
+            return ""  # Fallback seguro

@@ -13,18 +13,10 @@ from django.contrib.auth import login
 from infrastructure.apps.accounts.models import ORMUser
 
 # Imports de Clean Architecture
-from core.use_cases.register import RegisterUserUseCase
-from core.use_cases.login import LoginUserUseCase
-from core.use_cases.password_recovery import RequestPasswordResetUseCase
 from core.use_cases.exceptions import UserAlreadyExistsError, InvalidCredentialsError
 
 # Adapters
-from infrastructure.adapters import (
-    DjangoUserRepository,
-    DjangoPasswordHasher,
-    DjangoEmailService,
-    DjangoTokenGenerator,
-)
+from infrastructure.config.container import Container
 
 from django.middleware.csrf import get_token
 
@@ -66,11 +58,8 @@ class RegisterUserView(View):
             email = data.get("email")
             password = data.get("password")
 
-            # 1. Composición de Dependencias (Inyección Manual)
-            # En proyectos grandes, esto se hace con un contenedor de DI
-            repo = DjangoUserRepository()
-            hasher = DjangoPasswordHasher()
-            use_case = RegisterUserUseCase(user_repo=repo, hasher=hasher)
+            # 1. Composición de Dependencias (Container)
+            use_case = Container.register_user_use_case()
 
             # 2. Ejecución de la Lógica de Negocio
             user = use_case.execute(email=email, password=password)
@@ -102,9 +91,7 @@ class LoginUserView(View):
             data = json.loads(request.body)
 
             # Lógica Pura
-            repo = DjangoUserRepository()
-            hasher = DjangoPasswordHasher()
-            use_case = LoginUserUseCase(repo, hasher)
+            use_case = Container.login_user_use_case()
             user_entity = use_case.execute(data.get("email"), data.get("password"))
 
             # Infraestructura: Obtener usuario ORM para JWT
@@ -175,11 +162,7 @@ class RequestPasswordResetView(View):
             data = json.loads(request.body)
 
             # 1. Instanciar dependencias
-            repo = DjangoUserRepository()
-            email_service = DjangoEmailService()
-            token_gen = DjangoTokenGenerator()
-
-            use_case = RequestPasswordResetUseCase(repo, email_service, token_gen)
+            use_case = Container.request_password_reset_use_case()
 
             # 2. Ejecutar
             use_case.execute(data.get("email"))
