@@ -24,6 +24,7 @@ class ORMUserManager(BaseUserManager):
     def create_superuser(self, email, password=None, **extra_fields):
         extra_fields.setdefault("is_staff", True)
         extra_fields.setdefault("is_superuser", True)
+        extra_fields.setdefault("role", "ADMIN")  # Superusers are admins
 
         if extra_fields.get("is_staff") is not True:
             raise ValueError("Superuser must have is_staff=True.")
@@ -34,10 +35,35 @@ class ORMUserManager(BaseUserManager):
 
 
 class ORMUser(AbstractBaseUser, PermissionsMixin):
+    # Roles disponibles
+    ROLE_CHOICES = [
+        ("MANAGER", "Manager"),
+        ("ADMIN", "Admin"),
+        ("EMPLOYEE", "Employee"),
+        ("TECHNICIAN", "Technician"),
+        ("CUSTOMER", "Customer"),
+        ("DELIVERY", "Delivery"),
+    ]
+
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     email = models.EmailField(unique=True)
+
+    # Nuevo: Role
+    role = models.CharField(max_length=20, choices=ROLE_CHOICES, default="CUSTOMER")
+
+    # Nuevo: Profile data (stored as JSON)
+    profile_data = models.JSONField(
+        default=dict, blank=True, help_text="User profile preferences"
+    )
+
+    # Django admin fields
     is_staff = models.BooleanField(default=False)
     is_active = models.BooleanField(default=True)
+
+    # Nuevo: Audit fields
+    created_at = models.DateTimeField(auto_now_add=True, null=True)
+    modified_at = models.DateTimeField(auto_now=True, null=True)
+    deleted_at = models.DateTimeField(null=True, blank=True)
 
     objects = ORMUserManager()
     USERNAME_FIELD = "email"
@@ -45,6 +71,10 @@ class ORMUser(AbstractBaseUser, PermissionsMixin):
 
     class Meta:
         db_table = "users"
+        # Custom permission that allows a manager to create staff users
+        permissions = [
+            ("can_register_staff", "Can register staff members via admin"),
+        ]
 
     def __str__(self):
         return self.email

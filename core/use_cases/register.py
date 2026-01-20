@@ -1,5 +1,7 @@
 import uuid
+from typing import Optional
 from core.domain.entities import User
+from core.domain.value_objects import UserRole, UserProfile
 from core.interfaces.repositories import UserRepository
 from core.interfaces.services import PasswordHasher
 from core.use_cases.exceptions import UserAlreadyExistsError
@@ -10,21 +12,55 @@ class RegisterUserUseCase:
         self.user_repo = user_repo
         self.hasher = hasher
 
-    def execute(self, email: str, password: str) -> User:
+    def execute(
+        self,
+        email: str,
+        password: str,
+        role: UserRole = UserRole.CUSTOMER,
+        profile_data: Optional[dict] = None,
+        allow_staff_roles: bool = False,
+    ) -> User:
+        # Validación: Solo permitir CUSTOMER en registro público
+        if not allow_staff_roles and role != UserRole.CUSTOMER:
+            from core.use_cases.exceptions import UnauthorizedRoleError
+
+            raise UnauthorizedRoleError(
+                "Public registration only allows CUSTOMER role. "
+                "Staff members must be registered through admin interface."
+            )
+
         # Verificar si el usuario ya existe
         if self.user_repo.get_by_email(email):
             raise UserAlreadyExistsError("User with this email already exists.")
-        
+
         # Hashear password
         hashed_password = self.hasher.hash_password(password)
 
-        #Crear entidad (Aquí se validan reglas de dominio como formato de email)
-        # Generamos un ID temporal, el repo podría asignar el final si es autoincremental, 
-        # pero usando UUID es buena práctica generarlo aquí.
+        # Crear perfil de usuario
+        if profile_data is None:
+            profile_data = {}
+
+        profile = UserProfile(
+            position=profile_data.get("position", ""),
+            language=profile_data.get("language", "es-CO"),
+            timezone=profile_data.get("timezone", "America/Bogota"),
+            notifications_enabled=profile_data.get("notifications_enabled", True),
+            rh_grupo=profile_data.get("rh_grupo", "A+"),
+            rh_tipo=profile_data.get("rh_tipo", "positivo"),
+            phone=profile_data.get("phone", ""),
+            contact_person=profile_data.get("contact_person", ""),
+            phone_contact=profile_data.get("phone_contact", ""),
+            email_contact=profile_data.get("email_contact"),
+        )
+
+        # Crear entidad (Aquí se validan reglas de dominio como formato de email)
         new_user = User(
-            id=uuid.uuid4(), 
-            email=email, 
-            password=hashed_password
+            id=uuid.uuid4(),
+            email=email,
+            password=hashed_password,
+            role=role,
+            profile=profile,
+            is_active=True,
         )
 
         # 4. Persistir

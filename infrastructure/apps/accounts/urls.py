@@ -3,10 +3,12 @@ from .views import (
     LogoutUserView,
     RefreshTokenView,
     RegisterUserView,
+    AdminRegisterStaffView,
     LoginUserView,
     RequestPasswordResetView,  # API Views
     LoginPageView,
     RegisterPageView,
+    AdminRegisterStaffPageView,
     ForgotPasswordPageView,
     DashboardView,
     LogoutPageView,
@@ -16,6 +18,11 @@ from .views import (
 urlpatterns = [
     # API Endpoints (JSON)
     path("api/register/", RegisterUserView.as_view(), name="api_register"),
+    path(
+        "api/admin/register-staff/",
+        AdminRegisterStaffView.as_view(),
+        name="api_admin_register_staff",
+    ),
     path("api/login/", LoginUserView.as_view(), name="api_login"),
     path("api/refresh/", RefreshTokenView.as_view(), name="api_refresh"),
     path("api/logout/", LogoutUserView.as_view(), name="api_logout"),
@@ -27,6 +34,11 @@ urlpatterns = [
     # UI Pages (HTML)
     path("login/", LoginPageView.as_view(), name="page_login"),
     path("register/", RegisterPageView.as_view(), name="page_register"),
+    path(
+        "admin/register-staff/",
+        AdminRegisterStaffPageView.as_view(),
+        name="page_admin_register_staff",
+    ),
     path(
         "forgot-password/",
         ForgotPasswordPageView.as_view(),

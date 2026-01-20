@@ -34,7 +34,8 @@ class DjangoCustomerRepository(CustomerRepository):
                 "first_name": customer.first_name,
                 "last_name": customer.last_name,
                 "company_name": customer.company_name,
-                "email": customer.email,
+                "customer_email": customer.customer_email,
+                "billing_email": customer.billing_email,
                 "phone_1": customer.phone_1,
                 "phone_2": customer.phone_2,
                 "website": customer.website,
@@ -43,6 +44,7 @@ class DjangoCustomerRepository(CustomerRepository):
                 "neighborhood": customer.location.neighborhood,
                 "locality": customer.location.locality,
                 "postal_zone": customer.location.postal_zone,
+                "user_id": customer.user_id,
             },
         )
         return customer  # Retornamos la entidad pura
@@ -69,12 +71,14 @@ class DjangoCustomerRepository(CustomerRepository):
 
         return Customer(
             id=orm_c.id,
+            user_id=orm_c.user_id,
             id_type=IdType(orm_c.id_type),  # String a Enum
             id_number=orm_c.id_number,
             first_name=orm_c.first_name,
             last_name=orm_c.last_name,
             company_name=orm_c.company_name,
-            email=orm_c.email,
+            customer_email=orm_c.customer_email,
+            billing_email=orm_c.billing_email or orm_c.customer_email,  # Fallback
             phone_1=orm_c.phone_1,
             phone_2=orm_c.phone_2,
             website=orm_c.website,

@@ -32,12 +32,18 @@ class CreateCustomerUseCase:
 
         customer = Customer(
             id=uuid.uuid4(),
+            user_id=uuid.UUID(data["user_id"]),  # Required: link to User
             id_type=IdType(data["id_type"]),  # Convierte string a Enum
             id_number=data["id_number"],
             first_name=data.get("first_name", ""),
             last_name=data.get("last_name", ""),
             company_name=data.get("company_name", ""),
-            email=data["email"],
+            customer_email=data.get(
+                "customer_email", data.get("email", "")
+            ),  # Backward compat
+            billing_email=data.get(
+                "billing_email", data.get("customer_email", data.get("email", ""))
+            ),
             phone_1=data["phone_1"],
             phone_2=data.get("phone_2", ""),
             website=data.get("website", ""),

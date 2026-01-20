@@ -82,11 +82,23 @@
             </div>
 
             <div class="grid grid-cols-1 gap-y-6 gap-x-4 sm:grid-cols-6">
-                <!-- Email -->
+                <!-- Customer Email -->
                 <div class="sm:col-span-3">
-                    <label for="email" class="block text-sm font-medium text-gray-700"> Email </label>
+                    <label for="customer_email" class="block text-sm font-medium text-gray-700"> Email de Contacto
+                    </label>
                     <div class="mt-1">
-                        <input type="email" name="email" id="email" required
+                        <input type="email" name="customer_email" id="customer_email" required
+                            class="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                    </div>
+                </div>
+
+                <!-- Billing Email -->
+                <div class="sm:col-span-3">
+                    <label for="billing_email" class="block text-sm font-medium text-gray-700"> Email de Facturación
+                        <span class="text-gray-500 text-xs">(Opcional)</span></label>
+                    <div class="mt-1">
+                        <input type="email" name="billing_email" id="billing_email"
+                            placeholder="Dejar vacío si es igual al email de contacto"
                             class="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
                     </div>
                 </div>
@@ -274,7 +286,8 @@
             first_name: formData.get('first_name'),
             last_name: formData.get('last_name'),
             company_name: formData.get('company_name'),
-            email: formData.get('email'),
+            customer_email: formData.get('customer_email'),
+            billing_email: formData.get('billing_email') || formData.get('customer_email'), // Fallback
             phone_1: formData.get('phone_1'),
             phone_2: formData.get('phone_2'),
             website: formData.get('website'),

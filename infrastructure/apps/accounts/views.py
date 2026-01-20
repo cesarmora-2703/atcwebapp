@@ -13,7 +13,12 @@ from django.contrib.auth import login
 from infrastructure.apps.accounts.models import ORMUser
 
 # Imports de Clean Architecture
-from core.use_cases.exceptions import UserAlreadyExistsError, InvalidCredentialsError
+from core.use_cases.exceptions import (
+    UserAlreadyExistsError,
+    InvalidCredentialsError,
+    UnauthorizedRoleError,
+)
+from core.domain.value_objects import UserRole
 
 # Adapters
 from infrastructure.config.container import Container
@@ -58,17 +63,29 @@ class RegisterUserView(View):
             email = data.get("email")
             password = data.get("password")
 
+            # Nuevo: Extraer role y profile_data (opcionales)
+            role_str = data.get("role", "CUSTOMER")
+            try:
+                role = UserRole(role_str)
+            except ValueError:
+                role = UserRole.CUSTOMER  # Fallback a CUSTOMER si el rol es inválido
+
+            profile_data = data.get("profile", {})
+
             # 1. Composición de Dependencias (Container)
             use_case = Container.register_user_use_case()
 
             # 2. Ejecución de la Lógica de Negocio
-            user = use_case.execute(email=email, password=password)
+            user = use_case.execute(
+                email=email, password=password, role=role, profile_data=profile_data
+            )
 
             # 3. Respuesta
             return JsonResponse(
                 {
                     "id": str(user.id),
                     "email": user.email,
+                    "role": user.role.value,
                     "message": "User created successfully",
                 },
                 status=201,
@@ -78,7 +95,101 @@ class RegisterUserView(View):
             return JsonResponse({"error": "Invalid JSON body"}, status=400)
         except UserAlreadyExistsError as e:
             return JsonResponse({"error": str(e)}, status=400)
+        except UnauthorizedRoleError as e:
+            return JsonResponse({"error": str(e)}, status=403)
         except ValueError as e:  # Captura errores de validación de la Entidad
+            return JsonResponse({"error": str(e)}, status=400)
+        except Exception as e:
+            return JsonResponse({"error": "Internal Server Error"}, status=500)
+
+
+@method_decorator(csrf_exempt, name="dispatch")
+class AdminRegisterStaffView(View):
+    """Admin-only endpoint for registering staff members"""
+
+    def post(self, request):
+        # Verificar autenticación
+        access_token = request.COOKIES.get("access_token")
+        if not access_token:
+            return JsonResponse(
+                {"error": "Authentication required. Please login as admin."},
+                status=401,
+            )
+
+        # Verificar que el usuario autenticado sea admin
+        try:
+            from rest_framework_simplejwt.tokens import AccessToken
+
+            token = AccessToken(access_token)
+            user_id = token.payload.get("user_id")
+            orm_user = ORMUser.objects.get(id=user_id)
+
+            # Verificar que el usuario sea staff (ADMIN o MANAGER)
+            if orm_user.role not in ["ADMIN", "MANAGER"]:
+                return JsonResponse(
+                    {"error": "Admin privileges required to register staff members."},
+                    status=403,
+                )
+
+        except Exception as e:
+            return JsonResponse({"error": "Invalid authentication token."}, status=401)
+
+        # Procesar registro de staff
+        try:
+            data = json.loads(request.body)
+            email = data.get("email")
+            password = data.get("password")
+            role_str = data.get("role", "EMPLOYEE")
+
+            # Validar que el rol sea de staff
+            try:
+                role = UserRole(role_str)
+            except ValueError:
+                return JsonResponse({"error": "Invalid role specified."}, status=400)
+
+            # Solo permitir roles de staff
+            staff_roles = [
+                UserRole.ADMIN,
+                UserRole.MANAGER,
+                UserRole.EMPLOYEE,
+                UserRole.TECHNICIAN,
+                UserRole.DELIVERY,
+            ]
+            if role not in staff_roles:
+                return JsonResponse(
+                    {
+                        "error": "Only staff roles can be registered through this endpoint."
+                    },
+                    status=400,
+                )
+
+            profile_data = data.get("profile", {})
+
+            # Ejecutar use case con allow_staff_roles=True
+            use_case = Container.register_user_use_case()
+            user = use_case.execute(
+                email=email,
+                password=password,
+                role=role,
+                profile_data=profile_data,
+                allow_staff_roles=True,
+            )
+
+            return JsonResponse(
+                {
+                    "id": str(user.id),
+                    "email": user.email,
+                    "role": user.role.value,
+                    "message": "Staff member created successfully",
+                },
+                status=201,
+            )
+
+        except json.JSONDecodeError:
+            return JsonResponse({"error": "Invalid JSON body"}, status=400)
+        except UserAlreadyExistsError as e:
+            return JsonResponse({"error": str(e)}, status=400)
+        except ValueError as e:
             return JsonResponse({"error": str(e)}, status=400)
         except Exception as e:
             return JsonResponse({"error": "Internal Server Error"}, status=500)
@@ -186,6 +297,12 @@ class LoginPageView(TemplateView):
 
 class RegisterPageView(TemplateView):
     template_name = "accounts/register.html"
+
+
+class AdminRegisterStaffPageView(TemplateView):
+    """Admin page for registering staff members"""
+
+    template_name = "accounts/register_staff.html"
 
 
 class ForgotPasswordPageView(TemplateView):

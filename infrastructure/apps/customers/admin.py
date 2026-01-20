@@ -26,7 +26,7 @@ class CustomerAdmin(admin.ModelAdmin):
         "id_number",
         "id_type",
         "get_full_name",
-        "email",
+        "customer_email",
         "phone_1",
         "city",
     )
@@ -36,7 +36,7 @@ class CustomerAdmin(admin.ModelAdmin):
         "first_name",
         "last_name",
         "company_name",
-        "email",
+        "customer_email",
     )
     readonly_fields = ("id",)
 
