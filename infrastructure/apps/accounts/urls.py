@@ -48,8 +48,7 @@ urlpatterns = [
     ),
     path("dashboard/", DashboardView.as_view(), name="dashboard"),
     path("logout/", LogoutPageView.as_view(), name="page_logout"),
-    # Redirección raíz al login (Opcional)
-    path("", LoginPageView.as_view(), name="home"),
-    path("", HomePageView.as_view(), name="home"),  # Ruta raíz
+    # Ruta raíz
+    path("", HomePageView.as_view(), name="home"),
     path("admin/", custom_admin_site.urls),  # <-- new admin entry point
 ]
