@@ -272,5 +272,7 @@ pyrightconfig.json
 # The generated CSS file should be ignored as it is built automatically
 assets/css/tailwind.css
 .django_tailwind_cli
+infrastructure/static/css/tailwind.css
+infrastructure/staticfiles/
 
 # End of https://www.toptal.com/developers/gitignore/api/python,pydev,django
