@@ -1,8 +1,10 @@
 from django.core.mail import send_mail
+import os
 from django.contrib.auth.tokens import default_token_generator
 from infrastructure.apps.accounts.models import ORMUser
 from django.contrib.auth.hashers import make_password, check_password
 from core.domain.entities import User
+from core.domain.value_objects import UserRole, UserProfile
 from core.interfaces.repositories import UserRepository
 from core.interfaces.services import PasswordHasher, EmailService, TokenGenerator
 
@@ -11,19 +13,69 @@ class DjangoUserRepository(UserRepository):
     def get_by_email(self, email: str) -> User | None:
         try:
             user_orm = ORMUser.objects.get(email=email)
-            return User(id=user_orm.id, email=user_orm.email, password=user_orm.password)
+            return self._to_entity(user_orm)
         except ORMUser.DoesNotExist:
             return None
 
     def save(self, user: User) -> User:
+        # Serialize UserProfile to dict for JSONField
+        profile_dict = {
+            "position": user.profile.position,
+            "language": user.profile.language,
+            "timezone": user.profile.timezone,
+            "notifications_enabled": user.profile.notifications_enabled,
+            "rh_grupo": user.profile.rh_grupo,
+            "rh_tipo": user.profile.rh_tipo,
+            "phone": user.profile.phone,
+            "contact_person": user.profile.contact_person,
+            "phone_contact": user.profile.phone_contact,
+            "email_contact": user.profile.email_contact,
+        }
+
         user_orm, created = ORMUser.objects.update_or_create(
             id=user.id,
             defaults={
-                'email': user.email,
-                'password': user.password
-            }
+                "email": user.email,
+                "password": user.password,
+                "role": user.role.value,
+                "profile_data": profile_dict,
+                "is_active": user.is_active,
+                "created_at": user.created_at,
+                "modified_at": user.modified_at,
+                "deleted_at": user.deleted_at,
+            },
         )
-        return User(id=user_orm.id, email=user_orm.email, password=user_orm.password)
+        return self._to_entity(user_orm)
+
+    def _to_entity(self, user_orm: ORMUser) -> User:
+        """Helper to map ORM -> Entity"""
+        # Deserialize profile from JSONField
+        profile_data = user_orm.profile_data or {}
+        profile = UserProfile(
+            position=profile_data.get("position", ""),
+            language=profile_data.get("language", "es-CO"),
+            timezone=profile_data.get("timezone", "America/Bogota"),
+            notifications_enabled=profile_data.get("notifications_enabled", True),
+            rh_grupo=profile_data.get("rh_grupo", "A+"),
+            rh_tipo=profile_data.get("rh_tipo", "positivo"),
+            phone=profile_data.get("phone", ""),
+            contact_person=profile_data.get("contact_person", ""),
+            phone_contact=profile_data.get("phone_contact", ""),
+            email_contact=profile_data.get("email_contact"),
+        )
+
+        return User(
+            id=user_orm.id,
+            email=user_orm.email,
+            password=user_orm.password,
+            role=UserRole(user_orm.role),
+            profile=profile,
+            is_active=user_orm.is_active,
+            created_at=user_orm.created_at,
+            modified_at=user_orm.modified_at,
+            deleted_at=user_orm.deleted_at,
+        )
+
 
 class DjangoPasswordHasher(PasswordHasher):
     def hash_password(self, password: str) -> str:
@@ -31,12 +83,13 @@ class DjangoPasswordHasher(PasswordHasher):
 
     def verify_password(self, password: str, hashed_password: str) -> bool:
         return check_password(password, hashed_password)
-    
+
 
 class DjangoEmailService(EmailService):
     def send_reset_password_email(self, user_email: str, token: str):
         # En un caso real, construirías una URL completa apuntando a tu frontend
-        reset_link = f"https://miapp.com/reset-password?token={token}"
+        frontend_url = os.getenv("FRONTEND_URL", "http://localhost:3000")
+        reset_link = f"{frontend_url}/reset-password?token={token}"
         send_mail(
             subject="Password Reset Request",
             message=f"Click here to reset: {reset_link}",
@@ -44,6 +97,7 @@ class DjangoEmailService(EmailService):
             recipient_list=[user_email],
             fail_silently=False,
         )
+
 
 class DjangoTokenGenerator(TokenGenerator):
     def generate_token(self, user: User) -> str:
@@ -53,4 +107,4 @@ class DjangoTokenGenerator(TokenGenerator):
             orm_user = ORMUser.objects.get(id=user.id)
             return default_token_generator.make_token(orm_user)
         except ORMUser.DoesNotExist:
-            return "" # Fallback seguro
+            return ""  # Fallback seguro

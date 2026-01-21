@@ -1,8 +1,10 @@
-from dataclasses import dataclass
+from enum import Enum
+from dataclasses import dataclass, field
 import re
 from uuid import UUID
+from datetime import datetime
 from typing import Optional
-from .value_objects import IdType, LocationInfo
+from .value_objects import IdType, LocationInfo, UserRole, UserProfile
 
 
 @dataclass
@@ -10,6 +12,14 @@ class User:
     id: UUID
     email: str
     password: str
+    role: UserRole
+    profile: UserProfile
+
+    # Metadatos de auditoría básica
+    is_active: bool = True
+    created_at: Optional[datetime] = None
+    modified_at: Optional[datetime] = None
+    deleted_at: Optional[datetime] = None
 
     def __post_init__(self):
         self._validate_email()
@@ -24,15 +34,35 @@ class User:
         if not self.password or len(self.password.strip()) == 0:
             raise ValueError("Password cannot be empty")
 
+    # --- Lógica de Dominio sobre Roles ---
+    def is_staff_member(self) -> bool:
+        """Determina si el usuario pertenece al staff interno"""
+        return self.role in [
+            UserRole.ADMIN,
+            UserRole.MANAGER,
+            UserRole.EMPLOYEE,
+            UserRole.TECHNICIAN,
+        ]
+
+    def can_manage_catalog(self) -> bool:
+        """Ejemplo de permiso basado en rol"""
+        return self.role in [UserRole.ADMIN, UserRole.MANAGER]
+
 
 @dataclass
 class Customer:
     id: UUID
+    # VINCULACIÓN: El Customer pertenece a un User (para login)
+    user_id: UUID
+
     id_type: IdType
     id_number: str
     location: LocationInfo
     phone_1: str
-    email: str
+    customer_email: str
+    # El email podría ser redundante si ya está en User,
+    # pero a veces el email de facturación es distinto al de login.
+    billing_email: str
 
     # Opcionales
     first_name: str = ""

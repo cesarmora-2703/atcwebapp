@@ -32,6 +32,14 @@ class ORMCustomer(models.Model):
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
 
+    # Nuevo: Relación con User
+    user = models.ForeignKey(
+        "accounts.ORMUser",
+        on_delete=models.CASCADE,
+        related_name="customers",
+        help_text="User account associated with this customer",
+    )
+
     # Identificación
     id_type = models.CharField(max_length=5, choices=ID_TYPE_CHOICES)
     id_number = models.CharField(
@@ -44,7 +52,10 @@ class ORMCustomer(models.Model):
     company_name = models.CharField(max_length=200, blank=True)
 
     # Contacto
-    email = models.EmailField()
+    customer_email = models.EmailField(help_text="Customer contact email")
+    billing_email = models.EmailField(
+        blank=True, help_text="Billing email (if different from customer email)"
+    )
     phone_1 = models.CharField(max_length=20, help_text="Indicativo +57")
     phone_2 = models.CharField(max_length=20, blank=True)
     website = models.URLField(blank=True)

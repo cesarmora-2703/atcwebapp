@@ -3,19 +3,28 @@ from .views import (
     LogoutUserView,
     RefreshTokenView,
     RegisterUserView,
+    AdminRegisterStaffView,
     LoginUserView,
     RequestPasswordResetView,  # API Views
     LoginPageView,
     RegisterPageView,
+    AdminRegisterStaffPageView,
     ForgotPasswordPageView,
     DashboardView,
     LogoutPageView,
     HomePageView,  # UI Views
 )
+from .admin import custom_admin_site
+
 
 urlpatterns = [
     # API Endpoints (JSON)
     path("api/register/", RegisterUserView.as_view(), name="api_register"),
+    path(
+        "api/admin/register-staff/",
+        AdminRegisterStaffView.as_view(),
+        name="api_admin_register_staff",
+    ),
     path("api/login/", LoginUserView.as_view(), name="api_login"),
     path("api/refresh/", RefreshTokenView.as_view(), name="api_refresh"),
     path("api/logout/", LogoutUserView.as_view(), name="api_logout"),
@@ -28,13 +37,18 @@ urlpatterns = [
     path("login/", LoginPageView.as_view(), name="page_login"),
     path("register/", RegisterPageView.as_view(), name="page_register"),
     path(
+        "admin/register-staff/",
+        AdminRegisterStaffPageView.as_view(),
+        name="page_admin_register_staff",
+    ),
+    path(
         "forgot-password/",
         ForgotPasswordPageView.as_view(),
         name="page_forgot_password",
     ),
     path("dashboard/", DashboardView.as_view(), name="dashboard"),
     path("logout/", LogoutPageView.as_view(), name="page_logout"),
-    # Redirección raíz al login (Opcional)
-    path("", LoginPageView.as_view(), name="home"),
-    path("", HomePageView.as_view(), name="home"),  # Ruta raíz
+    # Ruta raíz
+    path("", HomePageView.as_view(), name="home"),
+    path("admin/", custom_admin_site.urls),  # <-- new admin entry point
 ]

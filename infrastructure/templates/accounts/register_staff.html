@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Registro de Personal{% endblock %}
+
+{% block content %}
+<div class="sm:mx-auto sm:w-full sm:max-w-md">
+    <h2 class="mt-6 text-center text-3xl font-extrabold text-gray-900">Registrar Miembro del Personal</h2>
+    <p class="mt-2 text-center text-sm text-gray-600">Solo administradores pueden acceder a esta página</p>
+</div>
+
+<div class="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
+    <div class="bg-white py-8 px-4 shadow sm:rounded-lg sm:px-10">
+        <form id="registerStaffForm" class="space-y-6">
+            <div>
+                <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
+                <input id="email" name="email" type="email" required
+                    class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+            </div>
+            <div>
+                <label for="password" class="block text-sm font-medium text-gray-700">Contraseña</label>
+                <input id="password" name="password" type="password" required
+                    class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+            </div>
+            <div>
+                <label for="role" class="block text-sm font-medium text-gray-700">Rol del Personal</label>
+                <select id="role" name="role" required
+                    class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                    <option value="">Seleccione un rol...</option>
+                    <option value="ADMIN">Administrador</option>
+                    <option value="MANAGER">Gerente</option>
+                    <option value="EMPLOYEE">Empleado</option>
+                    <option value="TECHNICIAN">Técnico</option>
+                    <option value="DELIVERY">Domiciliario</option>
+                </select>
+            </div>
+
+            <div id="registerError" class="hidden rounded-md bg-red-50 p-4 text-sm text-red-700"></div>
+
+            <button type="submit"
+                class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700">
+                Registrar Personal <span class="loader ml-2"></span>
+            </button>
+        </form>
+
+        <div class="mt-6">
+            <a href="{% url 'dashboard' %}" class="text-sm text-blue-600 hover:text-blue-500">
+                ← Volver al Dashboard
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.getElementById('registerStaffForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const data = Object.fromEntries(new FormData(this).entries());
+        // Registrar staff usando el endpoint de admin
+        postData('{% url "api_admin_register_staff" %}', data, 'registerError', '{% url "dashboard" %}');
+    });
+</script>
+{% endblock %}
