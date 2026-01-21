@@ -14,6 +14,8 @@ from .views import (
     LogoutPageView,
     HomePageView,  # UI Views
 )
+from .admin import custom_admin_site
+
 
 urlpatterns = [
     # API Endpoints (JSON)
@@ -49,4 +51,5 @@ urlpatterns = [
     # Redirección raíz al login (Opcional)
     path("", LoginPageView.as_view(), name="home"),
     path("", HomePageView.as_view(), name="home"),  # Ruta raíz
+    path("admin/", custom_admin_site.urls),  # <-- new admin entry point
 ]

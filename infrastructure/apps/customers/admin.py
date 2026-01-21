@@ -46,7 +46,7 @@ class CustomerAdmin(admin.ModelAdmin):
             "Personal Information",
             {"fields": ("first_name", "last_name", "company_name")},
         ),
-        ("Contact", {"fields": ("email", "phone_1", "phone_2", "website")}),
+        ("Contact", {"fields": ("customer_email", "phone_1", "phone_2", "website")}),
         (
             "Location",
             {"fields": ("city", "address", "neighborhood", "locality", "postal_zone")},
