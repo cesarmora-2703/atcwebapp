@@ -1,6 +1,9 @@
 from rest_framework_simplejwt.authentication import JWTAuthentication
 from django.utils.functional import SimpleLazyObject
 from django.contrib.auth.models import AnonymousUser
+import logging
+
+logger = logging.getLogger(__name__)
 
 
 class JWTAuthCookieMiddleware:
@@ -27,8 +30,9 @@ class JWTAuthCookieMiddleware:
                     if result is not None:
                         user, token = result
                         request.user = user
-                except Exception:
+                except Exception as e:
                     # Si el token es inválido o expiró, dejamos que siga como Anonymous
+                    logger.debug(f"JWT Authentication failed: {str(e)}")
                     pass
 
         response = self.get_response(request)

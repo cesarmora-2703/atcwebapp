@@ -16,7 +16,7 @@ class CustomerCreatePageView(LoginRequiredMixin, TemplateView):
     """Renderiza el HTML protegido. Si no hay login, redirige."""
 
     template_name = "customers/create.html"
-    login_url = reverse_lazy("login")
+    login_url = reverse_lazy("page_login")
 
 
 class CustomerCreateApiView(View):
@@ -60,7 +60,7 @@ class CustomerCreateApiView(View):
 # --- VISTA HTML (UI) ---
 class CustomerListPageView(LoginRequiredMixin, TemplateView):
     template_name = "customers/list.html"
-    login_url = reverse_lazy("login")
+    login_url = reverse_lazy("page_login")
 
 
 # --- VISTA API (JSON) ---

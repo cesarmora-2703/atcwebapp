@@ -5,6 +5,10 @@ from core.use_cases.login import LoginUserUseCase
 from core.use_cases.exceptions import InvalidCredentialsError
 
 
+from core.domain.value_objects import UserRole, UserProfile
+import uuid
+
+
 @pytest.fixture
 def mock_repo():
     return Mock()
@@ -17,7 +21,13 @@ def mock_hasher():
 
 def test_login_success(mock_repo, mock_hasher):
     # Arrange
-    user = User(id="123", email="test@test.com", password="hashed_pass")
+    user = User(
+        id=uuid.uuid4(),
+        email="test@test.com",
+        password="hashed_pass",
+        role=UserRole.CUSTOMER,
+        profile=UserProfile(),
+    )
     mock_repo.get_by_email.return_value = user
     mock_hasher.verify_password.return_value = True
 
@@ -32,7 +42,13 @@ def test_login_success(mock_repo, mock_hasher):
 
 
 def test_login_wrong_password(mock_repo, mock_hasher):
-    user = User(id="123", email="test@test.com", password="hashed_pass")
+    user = User(
+        id=uuid.uuid4(),
+        email="test@test.com",
+        password="hashed_pass",
+        role=UserRole.CUSTOMER,
+        profile=UserProfile(),
+    )
     mock_repo.get_by_email.return_value = user
     mock_hasher.verify_password.return_value = False  # Password incorrecto
 

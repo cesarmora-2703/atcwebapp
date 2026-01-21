@@ -108,31 +108,21 @@ class AdminRegisterStaffView(View):
     """Admin-only endpoint for registering staff members"""
 
     def post(self, request):
-        # Verificar autenticación
-        access_token = request.COOKIES.get("access_token")
-        if not access_token:
+        # 1. Verificar autenticación (Ya hecha por JWTAuthCookieMiddleware)
+        if not request.user.is_authenticated:
             return JsonResponse(
-                {"error": "Authentication required. Please login as admin."},
+                {"error": "Authentication required. Please login."},
                 status=401,
             )
 
-        # Verificar que el usuario autenticado sea admin
-        try:
-            from rest_framework_simplejwt.tokens import AccessToken
-
-            token = AccessToken(access_token)
-            user_id = token.payload.get("user_id")
-            orm_user = ORMUser.objects.get(id=user_id)
-
-            # Verificar que el usuario sea staff (ADMIN o MANAGER)
-            if orm_user.role not in ["ADMIN", "MANAGER"]:
-                return JsonResponse(
-                    {"error": "Admin privileges required to register staff members."},
-                    status=403,
-                )
-
-        except Exception as e:
-            return JsonResponse({"error": "Invalid authentication token."}, status=401)
+        # 2. Verificar que el usuario autenticado sea admin o manager
+        if not (request.user.is_staff or request.user.role in ["ADMIN", "MANAGER"]):
+            return JsonResponse(
+                {
+                    "error": "Admin or Manager privileges required to register staff members."
+                },
+                status=403,
+            )
 
         # Procesar registro de staff
         try:
