@@ -116,21 +116,19 @@ class UpdateCustomerUseCase:
             ]
         ):
             loc_data = data.get("location", data)
-            customer.location.address = loc_data.get(
-                "address", customer.location.address
-            )
-            customer.location.city = loc_data.get("city", customer.location.city)
-            customer.location.department = loc_data.get(
-                "department", customer.location.department
-            )
-            customer.location.neighborhood = loc_data.get(
-                "neighborhood", customer.location.neighborhood
-            )
-            customer.location.locality = loc_data.get(
-                "locality", customer.location.locality
-            )
-            customer.location.postal_zone = loc_data.get(
-                "postal_zone", customer.location.postal_zone
+            # Como LocationInfo es frozen, usamos replace para crear una nueva instancia
+            from dataclasses import replace
+
+            customer.location = replace(
+                customer.location,
+                address=loc_data.get("address", customer.location.address),
+                city=loc_data.get("city", customer.location.city),
+                department=loc_data.get("department", customer.location.department),
+                neighborhood=loc_data.get(
+                    "neighborhood", customer.location.neighborhood
+                ),
+                locality=loc_data.get("locality", customer.location.locality),
+                postal_zone=loc_data.get("postal_zone", customer.location.postal_zone),
             )
 
         if "is_active" in data:

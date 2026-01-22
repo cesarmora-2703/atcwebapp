@@ -12,6 +12,13 @@ from django.urls import reverse_lazy
 import uuid
 
 
+def to_uuid(cid) -> uuid.UUID:
+    """Safely convert a value to UUID object, handling strings and existing UUID objects."""
+    if isinstance(cid, uuid.UUID):
+        return cid
+    return uuid.UUID(str(cid))
+
+
 # Create your views here.
 class CustomerCreatePageView(LoginRequiredMixin, TemplateView):
     """Renderiza el HTML protegido. Si no hay login, redirige."""
@@ -110,12 +117,7 @@ class CustomerDetailApiView(View):
             return JsonResponse({"error": "Unauthorized"}, status=401)
 
         try:
-            # Handle potential string or UUID object from URL converter
-            cid = (
-                customer_id
-                if isinstance(customer_id, uuid.UUID)
-                else uuid.UUID(str(customer_id))
-            )
+            cid = to_uuid(customer_id)
             use_case = Container.get_customer_use_case()
             customer = use_case.execute(cid)
 
@@ -168,7 +170,7 @@ class CustomerUpdateApiView(View):
         try:
             data = json.loads(request.body)
             use_case = Container.update_customer_use_case()
-            customer = use_case.execute(uuid.UUID(customer_id), data)
+            customer = use_case.execute(to_uuid(customer_id), data)
 
             return JsonResponse({"message": "Cliente actualizado correctamente"})
         except Exception as e:
@@ -193,7 +195,7 @@ class CustomerDeleteApiView(View):
 
         try:
             use_case = Container.delete_customer_use_case()
-            use_case.execute(uuid.UUID(customer_id))
+            use_case.execute(to_uuid(customer_id))
             return JsonResponse({"message": "Cliente desactivado correctamente"})
         except Exception as e:
             return JsonResponse({"error": str(e)}, status=400)
