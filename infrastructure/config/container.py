@@ -1,7 +1,17 @@
 from core.use_cases.register import RegisterUserUseCase
 from core.use_cases.login import LoginUserUseCase
-from core.use_cases.password_recovery import RequestPasswordResetUseCase
-from core.use_cases.customers import CreateCustomerUseCase, ListCustomersUseCase
+from core.use_cases.password_recovery import (
+    RequestPasswordResetUseCase,
+    ResetPasswordConfirmUseCase,
+    ActivateUserUseCase,
+)
+from core.use_cases.customers import (
+    CreateCustomerUseCase,
+    ListCustomersUseCase,
+    GetCustomerUseCase,
+    UpdateCustomerUseCase,
+    DeleteCustomerUseCase,
+)
 
 from infrastructure.adapters import (
     DjangoUserRepository,
@@ -43,7 +53,10 @@ class Container:
     @staticmethod
     def register_user_use_case():
         return RegisterUserUseCase(
-            user_repo=Container.user_repository(), hasher=Container.password_hasher()
+            user_repo=Container.user_repository(),
+            hasher=Container.password_hasher(),
+            email_service=Container.email_service(),
+            token_generator=Container.token_generator(),
         )
 
     @staticmethod
@@ -67,3 +80,29 @@ class Container:
     @staticmethod
     def list_customers_use_case():
         return ListCustomersUseCase(repo=Container.customer_repository())
+
+    @staticmethod
+    def get_customer_use_case():
+        return GetCustomerUseCase(repo=Container.customer_repository())
+
+    @staticmethod
+    def update_customer_use_case():
+        return UpdateCustomerUseCase(repo=Container.customer_repository())
+
+    @staticmethod
+    def delete_customer_use_case():
+        return DeleteCustomerUseCase(repo=Container.customer_repository())
+
+    @staticmethod
+    def reset_password_confirm_use_case():
+        return ResetPasswordConfirmUseCase(
+            user_repo=Container.user_repository(),
+            token_generator=Container.token_generator(),
+        )
+
+    @staticmethod
+    def activate_user_use_case():
+        return ActivateUserUseCase(
+            user_repo=Container.user_repository(),
+            token_generator=Container.token_generator(),
+        )

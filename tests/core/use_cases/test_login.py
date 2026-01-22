@@ -24,7 +24,7 @@ def test_login_success(mock_repo, mock_hasher):
     user = User(
         id=uuid.uuid4(),
         email="test@test.com",
-        password="hashed_pass",
+        password="hashedpassword123",
         role=UserRole.CUSTOMER,
         profile=UserProfile(),
     )
@@ -38,14 +38,14 @@ def test_login_success(mock_repo, mock_hasher):
 
     # Assert
     assert result == user
-    mock_hasher.verify_password.assert_called_with("password123", "hashed_pass")
+    mock_hasher.verify_password.assert_called_with("password123", "hashedpassword123")
 
 
 def test_login_wrong_password(mock_repo, mock_hasher):
     user = User(
         id=uuid.uuid4(),
         email="test@test.com",
-        password="hashed_pass",
+        password="hashedpassword123",
         role=UserRole.CUSTOMER,
         profile=UserProfile(),
     )

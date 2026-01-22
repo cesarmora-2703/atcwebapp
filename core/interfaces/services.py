@@ -20,9 +20,18 @@ class EmailService(ABC):
     def send_reset_password_email(self, user_email: str, token: str):
         pass
 
+    @abstractmethod
+    def send_activation_email(self, user_email: str, token: str):
+        pass
+
 
 class TokenGenerator(ABC):
     @abstractmethod
     def generate_token(self, user: User) -> str:
         """Genera un token seguro para recuperación de contraseña"""
+        pass
+
+    @abstractmethod
+    def check_token(self, user: User, token: str) -> bool:
+        """Verifica si un token es válido para un usuario"""
         pass

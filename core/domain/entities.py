@@ -20,6 +20,9 @@ class User:
     created_at: Optional[datetime] = None
     modified_at: Optional[datetime] = None
     deleted_at: Optional[datetime] = None
+    failed_login_attempts: int = 0
+    last_failed_login: Optional[datetime] = None
+    locked_until: Optional[datetime] = None
 
     def __post_init__(self):
         self._validate_email()
@@ -33,6 +36,9 @@ class User:
     def _validate_password(self):
         if not self.password or len(self.password.strip()) == 0:
             raise ValueError("Password cannot be empty")
+        if len(self.password) < 12:
+            raise ValueError("Password must be at least 12 characters")
+        # Additional checks can be added, but Django validators handle complexity
 
     # --- Lógica de Dominio sobre Roles ---
     def is_staff_member(self) -> bool:
@@ -64,12 +70,22 @@ class Customer:
     # pero a veces el email de facturación es distinto al de login.
     billing_email: str
 
+    # IDs de infraestructura (opcionales para el dominio, útiles para el mapeo)
+    city_id: Optional[int] = None
+    department_id: Optional[int] = None
+
     # Opcionales
     first_name: str = ""
     last_name: str = ""
     company_name: str = ""
     phone_2: str = ""
     website: str = ""
+
+    # Auditoría y Estado
+    is_active: bool = True
+    created_at: Optional[datetime] = None
+    modified_at: Optional[datetime] = None
+    deleted_at: Optional[datetime] = None
 
     @property
     def full_name(self) -> str:

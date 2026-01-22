@@ -5,15 +5,22 @@ from .views import (
     CustomerListPageView,
     CustomerListApiView,
     LocationOptionsApiView,
+    CustomerEditPageView,
+    CustomerUpdateApiView,
+    CustomerDeleteApiView,
+    CustomerDetailApiView,
 )
 
 
 urlpatterns = [
     # UI
     path("create/", CustomerCreatePageView.as_view(), name="customer_create_page"),
+    path("list/", CustomerListPageView.as_view(), name="customer_list_page"),
     path(
-        "list/", CustomerListPageView.as_view(), name="customer_list_page"
-    ),  # <--- Nueva ruta
+        "edit/<uuid:customer_id>/",
+        CustomerEditPageView.as_view(),
+        name="customer_edit_page",
+    ),
     # API
     path(
         "api/customers/create/",
@@ -24,6 +31,21 @@ urlpatterns = [
         "api/customers/list/",
         CustomerListApiView.as_view(),
         name="customer_list_api",
+    ),
+    path(
+        "api/customers/detail/<uuid:customer_id>/",
+        CustomerDetailApiView.as_view(),
+        name="customer_detail_api",
+    ),
+    path(
+        "api/customers/update/<uuid:customer_id>/",
+        CustomerUpdateApiView.as_view(),
+        name="customer_update_api",
+    ),
+    path(
+        "api/customers/delete/<uuid:customer_id>/",
+        CustomerDeleteApiView.as_view(),
+        name="customer_delete_api",
     ),
     path(
         "api/customers/locations/",

@@ -9,6 +9,7 @@ from infrastructure.apps.customers.repository import DjangoCustomerRepository
 from dataclasses import asdict
 from infrastructure.config.container import Container
 from django.urls import reverse_lazy
+import uuid
 
 
 # Create your views here.
@@ -87,11 +88,115 @@ class CustomerListApiView(View):
                 # Asegurar que los emails estén presentes con los nombres correctos
                 c_dict["customer_email"] = c.customer_email
                 c_dict["billing_email"] = c.billing_email
+                c_dict["website"] = c.website
+                c_dict["is_active"] = c.is_active
+                # Convert timestamps to ISO format if they exist
+                c_dict["created_at"] = (
+                    c.created_at.isoformat() if c.created_at else None
+                )
+                c_dict["modified_at"] = (
+                    c.modified_at.isoformat() if c.modified_at else None
+                )
                 data.append(c_dict)
 
             return JsonResponse(data, safe=False)
         except Exception as e:
             return JsonResponse({"error": str(e)}, status=500)
+
+
+class CustomerDetailApiView(View):
+    def get(self, request, customer_id):
+        if not request.user.is_authenticated:
+            return JsonResponse({"error": "Unauthorized"}, status=401)
+
+        try:
+            # Handle potential string or UUID object from URL converter
+            cid = (
+                customer_id
+                if isinstance(customer_id, uuid.UUID)
+                else uuid.UUID(str(customer_id))
+            )
+            use_case = Container.get_customer_use_case()
+            customer = use_case.execute(cid)
+
+            c_dict = asdict(customer)
+            c_dict["id"] = str(customer.id)
+            c_dict["user_id"] = str(customer.user_id)
+            c_dict["id_type"] = customer.id_type.value
+            c_dict["city_id"] = customer.city_id
+            c_dict["department_id"] = customer.department_id
+            # Convert timestamps to ISO format if they exist
+            c_dict["created_at"] = (
+                customer.created_at.isoformat() if customer.created_at else None
+            )
+            c_dict["modified_at"] = (
+                customer.modified_at.isoformat() if customer.modified_at else None
+            )
+            return JsonResponse(c_dict)
+        except ValueError as e:
+            return JsonResponse({"error": str(e)}, status=404)
+        except Exception as e:
+            return JsonResponse({"error": str(e)}, status=500)
+
+
+class CustomerEditPageView(LoginRequiredMixin, TemplateView):
+    template_name = "customers/edit.html"
+    login_url = reverse_lazy("page_login")
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["customer_id"] = self.kwargs.get("customer_id")
+        return context
+
+
+class CustomerUpdateApiView(View):
+    def post(self, request, customer_id):
+        if not request.user.is_authenticated:
+            return JsonResponse({"error": "Unauthorized"}, status=401)
+
+        # Solo Staff puede editar
+        from core.domain.value_objects import UserRole
+
+        if request.user.role not in [
+            UserRole.ADMIN.value,
+            UserRole.MANAGER.value,
+            UserRole.EMPLOYEE.value,
+            UserRole.TECHNICIAN.value,
+        ]:
+            return JsonResponse({"error": "Forbidden: Staff only"}, status=403)
+
+        try:
+            data = json.loads(request.body)
+            use_case = Container.update_customer_use_case()
+            customer = use_case.execute(uuid.UUID(customer_id), data)
+
+            return JsonResponse({"message": "Cliente actualizado correctamente"})
+        except Exception as e:
+            return JsonResponse({"error": str(e)}, status=400)
+
+
+class CustomerDeleteApiView(View):
+    def post(self, request, customer_id):
+        if not request.user.is_authenticated:
+            return JsonResponse({"error": "Unauthorized"}, status=401)
+
+        # Solo Staff puede "borrar"
+        from core.domain.value_objects import UserRole
+
+        if request.user.role not in [
+            UserRole.ADMIN.value,
+            UserRole.MANAGER.value,
+            UserRole.EMPLOYEE.value,
+            UserRole.TECHNICIAN.value,
+        ]:
+            return JsonResponse({"error": "Forbidden: Staff only"}, status=403)
+
+        try:
+            use_case = Container.delete_customer_use_case()
+            use_case.execute(uuid.UUID(customer_id))
+            return JsonResponse({"message": "Cliente desactivado correctamente"})
+        except Exception as e:
+            return JsonResponse({"error": str(e)}, status=400)
 
 
 # --- API OPTIONS (Dropdowns) ---

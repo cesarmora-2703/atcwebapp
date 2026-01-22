@@ -10,6 +10,10 @@ class UserRepository(ABC):
         pass
 
     @abstractmethod
+    def get_by_id(self, user_id: UUID) -> User | None:
+        pass
+
+    @abstractmethod
     def save(self, user: User) -> User:
         pass
 
@@ -25,4 +29,8 @@ class CustomerRepository(ABC):
 
     @abstractmethod
     def get_by_id(self, customer_id: UUID) -> Optional[Customer]:
+        pass
+
+    @abstractmethod
+    def delete(self, customer_id: UUID) -> None:
         pass

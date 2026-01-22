@@ -47,6 +47,9 @@ class ORMUser(AbstractBaseUser, PermissionsMixin):
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     email = models.EmailField(unique=True)
+    failed_login_attempts = models.PositiveIntegerField(default=0)
+    last_failed_login = models.DateTimeField(null=True, blank=True)
+    locked_until = models.DateTimeField(null=True, blank=True)
 
     # Nuevo: Role
     role = models.CharField(max_length=20, choices=ROLE_CHOICES, default="CUSTOMER")
@@ -78,3 +81,14 @@ class ORMUser(AbstractBaseUser, PermissionsMixin):
 
     def __str__(self):
         return self.email
+
+
+class BlacklistedToken(models.Model):
+    token = models.CharField(max_length=500, unique=True)
+    blacklisted_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        db_table = "blacklisted_tokens"
+
+    def __str__(self):
+        return f"Blacklisted token: {self.token[:20]}..."

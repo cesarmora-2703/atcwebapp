@@ -60,3 +60,95 @@ class ListCustomersUseCase:
     def execute(self) -> List[Customer]:
         # Aquí podrías aplicar filtros o lógica de negocio extra antes de retornar
         return self.repo.list_all()
+
+
+class GetCustomerUseCase:
+    def __init__(self, repo: CustomerRepository):
+        self.repo = repo
+
+    def execute(self, customer_id: uuid.UUID) -> Customer:
+        customer = self.repo.get_by_id(customer_id)
+        if not customer:
+            raise ValueError(f"Customer with ID {customer_id} not found")
+        return customer
+
+
+class UpdateCustomerUseCase:
+    def __init__(self, repo: CustomerRepository):
+        self.repo = repo
+
+    def execute(self, customer_id: uuid.UUID, data: dict) -> Customer:
+        customer = self.repo.get_by_id(customer_id)
+        if not customer:
+            raise ValueError(f"Customer with ID {customer_id} not found")
+
+        # Update fields if present in data
+        if "id_type" in data:
+            customer.id_type = IdType(data["id_type"])
+        if "id_number" in data:
+            customer.id_number = data["id_number"]
+        if "first_name" in data:
+            customer.first_name = data["first_name"]
+        if "last_name" in data:
+            customer.last_name = data["last_name"]
+        if "company_name" in data:
+            customer.company_name = data["company_name"]
+        if "customer_email" in data:
+            customer.customer_email = data["customer_email"]
+        if "billing_email" in data:
+            customer.billing_email = data["billing_email"]
+        if "phone_1" in data:
+            customer.phone_1 = data["phone_1"]
+        if "phone_2" in data:
+            customer.phone_2 = data["phone_2"]
+        if "website" in data:
+            customer.website = data["website"]
+
+        if "location" in data or any(
+            k in data
+            for k in [
+                "address",
+                "city",
+                "department",
+                "neighborhood",
+                "locality",
+                "postal_zone",
+            ]
+        ):
+            loc_data = data.get("location", data)
+            customer.location.address = loc_data.get(
+                "address", customer.location.address
+            )
+            customer.location.city = loc_data.get("city", customer.location.city)
+            customer.location.department = loc_data.get(
+                "department", customer.location.department
+            )
+            customer.location.neighborhood = loc_data.get(
+                "neighborhood", customer.location.neighborhood
+            )
+            customer.location.locality = loc_data.get(
+                "locality", customer.location.locality
+            )
+            customer.location.postal_zone = loc_data.get(
+                "postal_zone", customer.location.postal_zone
+            )
+
+        if "is_active" in data:
+            customer.is_active = data["is_active"]
+
+        return self.repo.save(customer)
+
+
+class DeleteCustomerUseCase:
+    """Soft delete: deactivates the customer"""
+
+    def __init__(self, repo: CustomerRepository):
+        self.repo = repo
+
+    def execute(self, customer_id: uuid.UUID):
+        customer = self.repo.get_by_id(customer_id)
+        if not customer:
+            raise ValueError(f"Customer with ID {customer_id} not found")
+
+        customer.is_active = False
+        self.repo.save(customer)

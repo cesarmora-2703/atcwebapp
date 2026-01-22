@@ -3,14 +3,22 @@ from typing import Optional
 from core.domain.entities import User
 from core.domain.value_objects import UserRole, UserProfile
 from core.interfaces.repositories import UserRepository
-from core.interfaces.services import PasswordHasher
+from core.interfaces.services import PasswordHasher, EmailService, TokenGenerator
 from core.use_cases.exceptions import UserAlreadyExistsError
 
 
 class RegisterUserUseCase:
-    def __init__(self, user_repo: UserRepository, hasher: PasswordHasher):
+    def __init__(
+        self,
+        user_repo: UserRepository,
+        hasher: PasswordHasher,
+        email_service: EmailService,
+        token_generator: TokenGenerator,
+    ):
         self.user_repo = user_repo
         self.hasher = hasher
+        self.email_service = email_service
+        self.token_generator = token_generator
 
     def execute(
         self,
@@ -60,10 +68,14 @@ class RegisterUserUseCase:
             password=hashed_password,
             role=role,
             profile=profile,
-            is_active=True,
+            is_active=False,  # Require email verification
         )
 
         # 4. Persistir
         saved_user = self.user_repo.save(new_user)
+
+        # 5. Send activation email
+        activation_token = self.token_generator.generate_token(saved_user)
+        self.email_service.send_activation_email(saved_user.email, activation_token)
 
         return saved_user

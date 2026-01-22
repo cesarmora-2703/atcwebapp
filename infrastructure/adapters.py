@@ -1,5 +1,6 @@
 from django.core.mail import send_mail
 import os
+from uuid import UUID
 from django.contrib.auth.tokens import default_token_generator
 from infrastructure.apps.accounts.models import ORMUser
 from django.contrib.auth.hashers import make_password, check_password
@@ -7,12 +8,21 @@ from core.domain.entities import User
 from core.domain.value_objects import UserRole, UserProfile
 from core.interfaces.repositories import UserRepository
 from core.interfaces.services import PasswordHasher, EmailService, TokenGenerator
+from django.utils.http import urlsafe_base64_encode
+from django.utils.encoding import force_bytes
 
 
 class DjangoUserRepository(UserRepository):
     def get_by_email(self, email: str) -> User | None:
         try:
             user_orm = ORMUser.objects.get(email=email)
+            return self._to_entity(user_orm)
+        except ORMUser.DoesNotExist:
+            return None
+
+    def get_by_id(self, user_id: UUID) -> User | None:
+        try:
+            user_orm = ORMUser.objects.get(id=user_id)
             return self._to_entity(user_orm)
         except ORMUser.DoesNotExist:
             return None
@@ -43,6 +53,9 @@ class DjangoUserRepository(UserRepository):
                 "created_at": user.created_at,
                 "modified_at": user.modified_at,
                 "deleted_at": user.deleted_at,
+                "failed_login_attempts": user.failed_login_attempts,
+                "last_failed_login": user.last_failed_login,
+                "locked_until": user.locked_until,
             },
         )
         return self._to_entity(user_orm)
@@ -71,6 +84,9 @@ class DjangoUserRepository(UserRepository):
             role=UserRole(user_orm.role),
             profile=profile,
             is_active=user_orm.is_active,
+            failed_login_attempts=user_orm.failed_login_attempts,
+            last_failed_login=user_orm.last_failed_login,
+            locked_until=user_orm.locked_until,
             created_at=user_orm.created_at,
             modified_at=user_orm.modified_at,
             deleted_at=user_orm.deleted_at,
@@ -87,16 +103,44 @@ class DjangoPasswordHasher(PasswordHasher):
 
 class DjangoEmailService(EmailService):
     def send_reset_password_email(self, user_email: str, token: str):
-        # En un caso real, construirías una URL completa apuntando a tu frontend
-        frontend_url = os.getenv("FRONTEND_URL", "http://localhost:3000")
-        reset_link = f"{frontend_url}/reset-password?token={token}"
-        send_mail(
-            subject="Password Reset Request",
-            message=f"Click here to reset: {reset_link}",
-            from_email="noreply@miapp.com",
-            recipient_list=[user_email],
-            fail_silently=False,
-        )
+        from django.contrib.auth import get_user_model
+
+        ORMUser = get_user_model()
+        try:
+            orm_user = ORMUser.objects.get(email=user_email)
+            uid = urlsafe_base64_encode(force_bytes(orm_user.pk))
+            frontend_url = os.getenv("FRONTEND_URL", "http://localhost:3000")
+            reset_link = f"{frontend_url}/reset-password?uid={uid}&token={token}"
+            from_email = os.getenv("FROM_EMAIL", "noreply@miapp.com")
+            send_mail(
+                subject="Password Reset Request",
+                message=f"Click here to reset: {reset_link}",
+                from_email=from_email,
+                recipient_list=[user_email],
+                fail_silently=False,
+            )
+        except ORMUser.DoesNotExist:
+            pass  # Silently ignore
+
+    def send_activation_email(self, user_email: str, token: str):
+        from django.contrib.auth import get_user_model
+
+        ORMUser = get_user_model()
+        try:
+            orm_user = ORMUser.objects.get(email=user_email)
+            uid = urlsafe_base64_encode(force_bytes(orm_user.pk))
+            frontend_url = os.getenv("FRONTEND_URL", "http://localhost:3000")
+            activation_link = f"{frontend_url}/activate?uid={uid}&token={token}"
+            from_email = os.getenv("FROM_EMAIL", "noreply@miapp.com")
+            send_mail(
+                subject="Account Activation",
+                message=f"Click here to activate your account: {activation_link}",
+                from_email=from_email,
+                recipient_list=[user_email],
+                fail_silently=False,
+            )
+        except ORMUser.DoesNotExist:
+            pass  # Silently ignore
 
 
 class DjangoTokenGenerator(TokenGenerator):
@@ -108,3 +152,10 @@ class DjangoTokenGenerator(TokenGenerator):
             return default_token_generator.make_token(orm_user)
         except ORMUser.DoesNotExist:
             return ""  # Fallback seguro
+
+    def check_token(self, user: User, token: str) -> bool:
+        try:
+            orm_user = ORMUser.objects.get(id=user.id)
+            return default_token_generator.check_token(orm_user, token)
+        except ORMUser.DoesNotExist:
+            return False

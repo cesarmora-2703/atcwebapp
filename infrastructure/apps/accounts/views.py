@@ -5,9 +5,11 @@ from django.http import JsonResponse
 from django.views import View
 from django.utils.decorators import method_decorator
 from django.views.decorators.csrf import csrf_exempt
+from django_ratelimit.decorators import ratelimit
 from django.conf import settings
 from rest_framework_simplejwt.tokens import RefreshToken
 from rest_framework_simplejwt.exceptions import TokenError, InvalidToken
+from .models import BlacklistedToken
 
 from django.contrib.auth import login
 from infrastructure.apps.accounts.models import ORMUser
@@ -56,12 +58,19 @@ def set_jwt_cookies(response, user):
 @method_decorator(
     csrf_exempt, name="dispatch"
 )  # Desactivar CSRF solo para prueba rápida API
+@method_decorator(ratelimit(key="ip", rate="5/m", method="POST"), name="dispatch")
 class RegisterUserView(View):
     def post(self, request):
         try:
             data = json.loads(request.body)
             email = data.get("email")
             password = data.get("password")
+
+            # Input validation
+            if not email or len(email) > 254:
+                return JsonResponse({"error": "Invalid email"}, status=400)
+            if not password or len(password) > 128:
+                return JsonResponse({"error": "Invalid password"}, status=400)
 
             # Nuevo: Extraer role y profile_data (opcionales)
             role_str = data.get("role", "CUSTOMER")
@@ -80,21 +89,20 @@ class RegisterUserView(View):
                 email=email, password=password, role=role, profile_data=profile_data
             )
 
-            # 3. Respuesta
+            # 3. Respuesta (siempre genérica por seguridad)
             return JsonResponse(
-                {
-                    "id": str(user.id),
-                    "email": user.email,
-                    "role": user.role.value,
-                    "message": "User created successfully",
-                },
+                {"message": "Registration request received"},
                 status=201,
             )
 
         except json.JSONDecodeError:
             return JsonResponse({"error": "Invalid JSON body"}, status=400)
-        except UserAlreadyExistsError as e:
-            return JsonResponse({"error": str(e)}, status=400)
+        except UserAlreadyExistsError:
+            # Silenciar para evitar enumeración de cuentas
+            return JsonResponse(
+                {"message": "Registration request received"},
+                status=200,
+            )
         except UnauthorizedRoleError as e:
             return JsonResponse({"error": str(e)}, status=403)
         except ValueError as e:  # Captura errores de validación de la Entidad
@@ -186,6 +194,7 @@ class AdminRegisterStaffView(View):
 
 
 @method_decorator(csrf_exempt, name="dispatch")
+@method_decorator(ratelimit(key="ip", rate="5/m", method="POST"), name="dispatch")
 class LoginUserView(View):
     def post(self, request):
         try:
@@ -249,6 +258,11 @@ class LogoutUserView(View):
             except TokenError:
                 pass  # Token ya inválido o expirado
 
+        # Blacklist access token if present
+        access_token = request.COOKIES.get("access_token")
+        if access_token:
+            BlacklistedToken.objects.get_or_create(token=access_token)
+
         response = JsonResponse({"message": "Logout successful"})
         # Borrar cookies
         response.delete_cookie("access_token")
@@ -257,6 +271,7 @@ class LogoutUserView(View):
 
 
 @method_decorator(csrf_exempt, name="dispatch")
+@method_decorator(ratelimit(key="ip", rate="3/h", method="POST"), name="dispatch")
 class RequestPasswordResetView(View):
     def post(self, request):
         try:
@@ -272,6 +287,59 @@ class RequestPasswordResetView(View):
             return JsonResponse(
                 {"message": "If the email exists, a reset link has been sent."}
             )
+
+        except Exception as e:
+            return JsonResponse({"error": "Internal Error"}, status=500)
+
+
+@method_decorator(csrf_exempt, name="dispatch")
+class ResetPasswordConfirmView(View):
+    def post(self, request):
+        try:
+            data = json.loads(request.body)
+            uidb64 = data.get("uid")
+            token = data.get("token")
+            new_password = data.get("new_password")
+
+            if not all([uidb64, token, new_password]):
+                return JsonResponse({"error": "Missing required fields"}, status=400)
+
+            # 1. Instanciar dependencias
+            use_case = Container.reset_password_confirm_use_case()
+
+            # 2. Ejecutar
+            success = use_case.execute(uidb64, token, new_password)
+
+            if success:
+                return JsonResponse({"message": "Password reset successfully"})
+            else:
+                return JsonResponse({"error": "Invalid token or user"}, status=400)
+
+        except Exception as e:
+            return JsonResponse({"error": "Internal Error"}, status=500)
+
+
+@method_decorator(csrf_exempt, name="dispatch")
+class ActivateUserView(View):
+    def post(self, request):
+        try:
+            data = json.loads(request.body)
+            uidb64 = data.get("uid")
+            token = data.get("token")
+
+            if not all([uidb64, token]):
+                return JsonResponse({"error": "Missing required fields"}, status=400)
+
+            # 1. Instanciar dependencias
+            use_case = Container.activate_user_use_case()
+
+            # 2. Ejecutar
+            success = use_case.execute(uidb64, token)
+
+            if success:
+                return JsonResponse({"message": "Account activated successfully"})
+            else:
+                return JsonResponse({"error": "Invalid token or user"}, status=400)
 
         except Exception as e:
             return JsonResponse({"error": "Internal Error"}, status=500)

@@ -16,7 +16,7 @@ def test_reset_password_sends_email_if_user_exists():
     user = User(
         id=uuid.uuid4(),
         email="reset@test.com",
-        password="hash",
+        password="hashedpassword123",
         role=UserRole.CUSTOMER,
         profile=UserProfile(),
     )

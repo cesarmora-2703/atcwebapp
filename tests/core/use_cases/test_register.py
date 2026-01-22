@@ -6,7 +6,7 @@ from core.use_cases.register import RegisterUserUseCase
 from core.use_cases.exceptions import UserAlreadyExistsError, UnauthorizedRoleError
 from core.domain.value_objects import UserRole
 from core.interfaces.repositories import UserRepository
-from core.interfaces.services import PasswordHasher
+from core.interfaces.services import PasswordHasher, EmailService, TokenGenerator
 
 
 # Fixtures para no repetir código en cada test
@@ -25,8 +25,20 @@ def mock_hasher():
 
 
 @pytest.fixture
-def use_case(mock_repo, mock_hasher):
-    return RegisterUserUseCase(mock_repo, mock_hasher)
+def mock_email_service():
+    return Mock(spec=EmailService)
+
+
+@pytest.fixture
+def mock_token_generator():
+    return Mock(spec=TokenGenerator)
+
+
+@pytest.fixture
+def use_case(mock_repo, mock_hasher, mock_email_service, mock_token_generator):
+    return RegisterUserUseCase(
+        mock_repo, mock_hasher, mock_email_service, mock_token_generator
+    )
 
 
 # Tests
@@ -77,7 +89,7 @@ def test_register_user_already_exists(use_case, mock_repo):
     mock_repo.get_by_email.return_value = User(
         id=uuid.uuid4(),
         email=email,
-        password="hash",
+        password="hashedpassword123",
         role=UserRole.CUSTOMER,
         profile=UserProfile(),
     )

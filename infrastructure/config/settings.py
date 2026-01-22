@@ -33,7 +33,7 @@ INFRASTRUCTURE_DIR = BASE_DIR / "infrastructure"
 
 # SECURITY WARNING: keep the secret key used in production secret!
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = os.getenv("SECRET_KEY", "django-insecure-fallback-dev")
+SECRET_KEY = os.getenv("SECRET_KEY")
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.getenv("DEBUG", "False") == "True"
@@ -59,6 +59,7 @@ INSTALLED_APPS = [
     # ...
     "rest_framework_simplejwt",
     "rest_framework_simplejwt.token_blacklist",  # Necesario para la rotación (Blacklist)
+    "django_ratelimit",
 ]
 
 AUTH_USER_MODEL = "accounts.ORMUser"
@@ -70,7 +71,9 @@ REST_FRAMEWORK = {
 }
 
 SIMPLE_JWT = {
-    "ACCESS_TOKEN_LIFETIME": timedelta(minutes=15),  # Corta duración
+    "ACCESS_TOKEN_LIFETIME": timedelta(
+        minutes=5
+    ),  # Very short duration for better security
     "REFRESH_TOKEN_LIFETIME": timedelta(days=1),  # Larga duración
     "ROTATE_REFRESH_TOKENS": True,  # <--- CLAVE: Rotación activada
     "BLACKLIST_AFTER_ROTATION": True,  # <--- CLAVE: Invalidar el anterior
@@ -139,12 +142,18 @@ AUTH_PASSWORD_VALIDATORS = [
     },
     {
         "NAME": "django.contrib.auth.password_validation.MinimumLengthValidator",
+        "OPTIONS": {
+            "min_length": 12,
+        },
     },
     {
         "NAME": "django.contrib.auth.password_validation.CommonPasswordValidator",
     },
     {
         "NAME": "django.contrib.auth.password_validation.NumericPasswordValidator",
+    },
+    {
+        "NAME": "infrastructure.apps.accounts.validators.ComplexPasswordValidator",
     },
 ]
 
@@ -188,5 +197,19 @@ STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
+# Cache Configuration (Required for django-ratelimit)
+# Note: LocMemCache is for development. For production, use Redis or Memcached.
+CACHES = {
+    "default": {
+        "BACKEND": "django.core.cache.backends.locmem.LocMemCache",
+        "LOCATION": "unique-snowflake",
+    }
+}
+
+# Silence django-ratelimit error about non-shared cache and warning about LocMemCache in development
+SILENCED_SYSTEM_CHECKS = ["django_ratelimit.E003", "django_ratelimit.W001"]
+
 # Email Configuration (Console Backend for Development)
-EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
+EMAIL_BACKEND = os.getenv(
+    "EMAIL_BACKEND", "django.core.mail.backends.console.EmailBackend"
+)

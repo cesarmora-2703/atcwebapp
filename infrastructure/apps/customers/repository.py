@@ -1,4 +1,5 @@
 from typing import List, Optional
+from uuid import UUID
 from core.domain.entities import Customer
 from core.domain.value_objects import IdType, LocationInfo
 from core.interfaces.repositories import CustomerRepository
@@ -45,6 +46,7 @@ class DjangoCustomerRepository(CustomerRepository):
                 "locality": customer.location.locality,
                 "postal_zone": customer.location.postal_zone,
                 "user_id": customer.user_id,
+                "is_active": customer.is_active,
             },
         )
         return customer  # Retornamos la entidad pura
@@ -53,7 +55,7 @@ class DjangoCustomerRepository(CustomerRepository):
         # Implementar mapeo inverso ORM -> Entity
         orm_customers = ORMCustomer.objects.select_related(
             "city", "city__department"
-        ).all()
+        ).filter(is_active=True)
         return [self._to_entity(orm_c) for orm_c in orm_customers]
 
     def _to_entity(self, orm_c: ORMCustomer) -> Customer:
@@ -83,7 +85,23 @@ class DjangoCustomerRepository(CustomerRepository):
             phone_2=orm_c.phone_2,
             website=orm_c.website,
             location=loc,
+            city_id=orm_c.city_id,
+            department_id=orm_c.city.department_id,
+            is_active=orm_c.is_active,
+            created_at=orm_c.created_at,
+            modified_at=orm_c.modified_at,
         )
 
-    def get_by_id(self, id):
-        pass
+    def get_by_id(self, customer_id: UUID) -> Optional[Customer]:
+        orm_c = (
+            ORMCustomer.objects.select_related("city", "city__department")
+            .filter(id=customer_id)
+            .first()
+        )
+        if not orm_c:
+            return None
+        return self._to_entity(orm_c)
+
+    def delete(self, customer_id: UUID) -> None:
+        """Soft delete via is_active flag"""
+        ORMCustomer.objects.filter(id=customer_id).update(is_active=False)

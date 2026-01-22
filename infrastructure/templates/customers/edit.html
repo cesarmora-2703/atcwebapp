@@ -1,0 +1,346 @@
+{% extends "base.html" %}
+
+{% block title %}Editar Cliente{% endblock %}
+
+{% block content %}
+<div class="sm:mx-auto sm:w-full sm:max-w-4xl">
+    <h2 class="mt-6 text-center text-3xl font-extrabold text-gray-900">
+        Editar Cliente
+    </h2>
+</div>
+
+<div class="mt-8 sm:mx-auto sm:w-full sm:max-w-4xl">
+    <div class="bg-white py-8 px-4 shadow sm:rounded-lg sm:px-10">
+        <form id="editCustomerForm" class="space-y-6">
+            <input type="hidden" name="customer_id" id="customer_id" value="{{ customer_id }}">
+
+            <!-- Sección: Información Personal / Empresarial -->
+            <div>
+                <h3 class="text-lg leading-6 font-medium text-gray-900">Información Básica</h3>
+                <p class="mt-1 text-sm text-gray-500">Datos de identificación del cliente.</p>
+            </div>
+
+            <div class="grid grid-cols-1 gap-y-6 gap-x-4 sm:grid-cols-6">
+                <!-- Tipo de ID -->
+                <div class="sm:col-span-2">
+                    <label for="id_type" class="block text-sm font-medium text-gray-700"> Tipo ID </label>
+                    <div class="mt-1">
+                        <select id="id_type" name="id_type"
+                            class="block w-full py-2 px-3 border border-gray-300 bg-white rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                            <option value="CC">Cédula de Ciudadanía</option>
+                            <option value="NIT">NIT</option>
+                            <option value="CE">Cédula de Extranjería</option>
+                            <option value="TI">Tarjeta de Identidad</option>
+                            <option value="PAS">Pasaporte</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Número de ID -->
+                <div class="sm:col-span-4">
+                    <label for="id_number" class="block text-sm font-medium text-gray-700"> Número de Identificación
+                    </label>
+                    <div class="mt-1">
+                        <input type="text" name="id_number" id="id_number" required
+                            class="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm text-gray-500 bg-gray-50"
+                            readonly>
+                    </div>
+                </div>
+
+                <!-- Nombres -->
+                <div class="sm:col-span-3">
+                    <label for="first_name" class="block text-sm font-medium text-gray-700"> Nombres </label>
+                    <div class="mt-1">
+                        <input type="text" name="first_name" id="first_name"
+                            class="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                    </div>
+                </div>
+
+                <!-- Apellidos -->
+                <div class="sm:col-span-3">
+                    <label for="last_name" class="block text-sm font-medium text-gray-700"> Apellidos </label>
+                    <div class="mt-1">
+                        <input type="text" name="last_name" id="last_name"
+                            class="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                    </div>
+                </div>
+
+                <!-- Razón Social -->
+                <div class="sm:col-span-6">
+                    <label for="company_name" class="block text-sm font-medium text-gray-700"> Razón Social (Opcional)
+                    </label>
+                    <div class="mt-1">
+                        <input type="text" name="company_name" id="company_name"
+                            class="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-200 pt-6"></div>
+
+            <!-- Sección: Contacto -->
+            <div>
+                <h3 class="text-lg leading-6 font-medium text-gray-900">Información de Contacto</h3>
+            </div>
+
+            <div class="grid grid-cols-1 gap-y-6 gap-x-4 sm:grid-cols-6">
+                <!-- Customer Email -->
+                <div class="sm:col-span-3">
+                    <label for="customer_email" class="block text-sm font-medium text-gray-700"> Email de Contacto
+                    </label>
+                    <div class="mt-1">
+                        <input type="email" name="customer_email" id="customer_email" required
+                            class="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                    </div>
+                </div>
+
+                <!-- Billing Email -->
+                <div class="sm:col-span-3">
+                    <label for="billing_email" class="block text-sm font-medium text-gray-700"> Email de Facturación
+                        <span class="text-gray-500 text-xs">(Opcional)</span></label>
+                    <div class="mt-1">
+                        <input type="email" name="billing_email" id="billing_email"
+                            placeholder="Dejar vacío si es igual al email de contacto"
+                            class="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                    </div>
+                </div>
+
+                <!-- Website -->
+                <div class="sm:col-span-3">
+                    <label for="website" class="block text-sm font-medium text-gray-700"> Sitio Web </label>
+                    <div class="mt-1">
+                        <input type="url" name="website" id="website" placeholder="https://example.com"
+                            class="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                    </div>
+                </div>
+
+                <!-- Teléfono 1 -->
+                <div class="sm:col-span-3">
+                    <label for="phone_1" class="block text-sm font-medium text-gray-700"> Teléfono Principal </label>
+                    <div class="mt-1">
+                        <input type="text" name="phone_1" id="phone_1" required
+                            class="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                    </div>
+                </div>
+
+                <!-- Teléfono 2 -->
+                <div class="sm:col-span-3">
+                    <label for="phone_2" class="block text-sm font-medium text-gray-700"> Teléfono Secundario </label>
+                    <div class="mt-1">
+                        <input type="text" name="phone_2" id="phone_2"
+                            class="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-200 pt-6"></div>
+
+            <!-- Sección: Ubicación -->
+            <div>
+                <h3 class="text-lg leading-6 font-medium text-gray-900">Ubicación</h3>
+            </div>
+
+            <div class="grid grid-cols-1 gap-y-6 gap-x-4 sm:grid-cols-6">
+                <!-- Dirección -->
+                <div class="sm:col-span-6">
+                    <label for="address" class="block text-sm font-medium text-gray-700"> Dirección </label>
+                    <div class="mt-1">
+                        <input type="text" name="address" id="address" required
+                            class="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                    </div>
+                </div>
+
+                <!-- Departamento (Nuevo Dropdown) -->
+                <div class="sm:col-span-2">
+                    <label for="department" class="block text-sm font-medium text-gray-700"> Departamento </label>
+                    <div class="mt-1">
+                        <select id="department" name="department" required
+                            class="block w-full py-2 px-3 border border-gray-300 bg-white rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                            <option value="">Seleccione Departamento</option>
+                            <!-- Se llena vía JS -->
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Ciudad (Dropdown Dependiente) -->
+                <div class="sm:col-span-2">
+                    <label for="city" class="block text-sm font-medium text-gray-700"> Ciudad </label>
+                    <div class="mt-1">
+                        <select id="city" name="city" required disabled
+                            class="block w-full py-2 px-3 border border-gray-300 bg-gray-100 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm text-gray-500">
+                            <option value="">Seleccione Ciudad</option>
+                            <!-- Se llena vía JS -->
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Barrio -->
+                <div class="sm:col-span-2">
+                    <label for="neighborhood" class="block text-sm font-medium text-gray-700"> Barrio </label>
+                    <div class="mt-1">
+                        <input type="text" name="neighborhood" id="neighborhood"
+                            class="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                    </div>
+                </div>
+
+                <!-- Localidad -->
+                <div class="sm:col-span-2">
+                    <label for="locality" class="block text-sm font-medium text-gray-700"> Localidad </label>
+                    <div class="mt-1">
+                        <input type="text" name="locality" id="locality"
+                            class="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                    </div>
+                </div>
+
+                <!-- Zona Postal -->
+                <div class="sm:col-span-2">
+                    <label for="postal_zone" class="block text-sm font-medium text-gray-700"> Zona Postal </label>
+                    <div class="mt-1">
+                        <input type="text" name="postal_zone" id="postal_zone"
+                            class="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                    </div>
+                </div>
+            </div>
+
+            <div id="formError" class="hidden rounded-md bg-red-50 p-4 text-sm text-red-700"></div>
+
+            <div class="pt-5">
+                <div class="flex justify-end">
+                    <button type="button" onclick="window.history.back()"
+                        class="bg-white py-2 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                        Cancelar
+                    </button>
+                    <button type="submit"
+                        class="ml-3 inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                        Guardar Cambios <span class="loader ml-2"></span>
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    const customerId = "{{ customer_id }}";
+    const deptSelect = document.getElementById('department');
+    const citySelect = document.getElementById('city');
+    let locationsData = [];
+
+    document.addEventListener('DOMContentLoaded', async () => {
+        try {
+            // 1. Cargar Ubicaciones
+            const locResponse = await fetch('{% url "api_locations" %}');
+            if (locResponse.ok) {
+                locationsData = await locResponse.json();
+                populateDepartments();
+            }
+
+            // 2. Cargar Datos del Cliente
+            const custResponse = await fetch(`/customers/api/customers/detail/${customerId}/`);
+            if (custResponse.ok) {
+                const customer = await custResponse.json();
+                fillForm(customer);
+            } else {
+                const data = await custResponse.json();
+                showError(data.error || "No se pudo cargar la información del cliente.");
+            }
+        } catch (error) {
+            console.error('Error:', error);
+            showError("Ocurrió un error al cargar los datos.");
+        }
+    });
+
+    function populateDepartments() {
+        locationsData.forEach(dept => {
+            const option = document.createElement('option');
+            option.value = dept.id;
+            option.textContent = dept.name;
+            deptSelect.appendChild(option);
+        });
+    }
+
+    deptSelect.addEventListener('change', (e) => {
+        updateCities(parseInt(e.target.value));
+    });
+
+    function updateCities(deptId, selectedCityId = null) {
+        citySelect.innerHTML = '<option value="">Seleccione Ciudad</option>';
+        citySelect.disabled = true;
+        citySelect.classList.add('bg-gray-100', 'text-gray-500');
+
+        if (deptId) {
+            const dept = locationsData.find(d => d.id === deptId);
+            if (dept && dept.cities) {
+                dept.cities.forEach(city => {
+                    const option = document.createElement('option');
+                    option.value = city.id;
+                    option.textContent = city.name;
+                    if (selectedCityId && city.id === selectedCityId) {
+                        option.selected = true;
+                    }
+                    citySelect.appendChild(option);
+                });
+                citySelect.disabled = false;
+                citySelect.classList.remove('bg-gray-100', 'text-gray-500');
+            }
+        }
+    }
+
+    function fillForm(c) {
+        document.getElementById('id_type').value = c.id_type;
+        document.getElementById('id_number').value = c.id_number;
+        document.getElementById('first_name').value = c.first_name || '';
+        document.getElementById('last_name').value = c.last_name || '';
+        document.getElementById('company_name').value = c.company_name || '';
+        document.getElementById('customer_email').value = c.customer_email;
+        document.getElementById('billing_email').value = c.billing_email || '';
+        document.getElementById('website').value = c.website || '';
+        document.getElementById('phone_1').value = c.phone_1;
+        document.getElementById('phone_2').value = c.phone_2 || '';
+        document.getElementById('address').value = c.location.address;
+        document.getElementById('neighborhood').value = c.location.neighborhood || '';
+        document.getElementById('locality').value = c.location.locality || '';
+        document.getElementById('postal_zone').value = c.location.postal_zone || '';
+
+        // Pre-selección de Depto y Ciudad
+        if (c.department_id) {
+            deptSelect.value = c.department_id;
+            updateCities(c.department_id, c.city_id);
+        }
+    }
+
+    function showError(msg) {
+        const errDiv = document.getElementById('formError');
+        errDiv.textContent = msg;
+        errDiv.classList.remove('hidden');
+    }
+
+    document.getElementById('editCustomerForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const formData = new FormData(this);
+        const data = {
+            id_type: formData.get('id_type'),
+            first_name: formData.get('first_name'),
+            last_name: formData.get('last_name'),
+            company_name: formData.get('company_name'),
+            customer_email: formData.get('customer_email'),
+            billing_email: formData.get('billing_email'),
+            phone_1: formData.get('phone_1'),
+            phone_2: formData.get('phone_2'),
+            website: formData.get('website'),
+            location: {
+                address: formData.get('address'),
+                city: formData.get('city'),
+                neighborhood: formData.get('neighborhood'),
+                locality: formData.get('locality'),
+                postal_zone: formData.get('postal_zone')
+            }
+        };
+
+        const updateUrl = `/customers/api/customers/update/${customerId}/`;
+        postData(updateUrl, data, 'formError', '{% url "customer_list_page" %}');
+    });
+</script>
+{% endblock %}

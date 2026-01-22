@@ -103,11 +103,37 @@
                     <div>${c.location.address}</div>
                     <div class="text-xs text-gray-400">${c.city_display}</div>
                 </td>
-                <td class="relative whitespace-nowrap py-4 pl-3 pr-4 text-right text-sm font-medium sm:pr-6">
-                    <a href="#" class="text-blue-600 hover:text-blue-900">Editar</a>
+                <td class="relative whitespace-nowrap py-4 pl-3 pr-4 text-right text-sm font-medium sm:pr-6 space-x-2">
+                    <a href="/customers/edit/${c.id}/" class="text-blue-600 hover:text-blue-900">Editar</a>
+                    <button onclick="deactivateCustomer('${c.id}')" class="text-red-600 hover:text-red-900">Desactivar</button>
                 </td>
             </tr>
         `).join('');
+    }
+
+    async function deactivateCustomer(id) {
+        if (!confirm('¿Está seguro de desactivar este cliente?')) return;
+
+        try {
+            const response = await fetch(`/customers/api/customers/delete/${id}/`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': getCookie('csrftoken')
+                }
+            });
+
+            if (response.ok) {
+                alert('Cliente desactivado');
+                loadCustomers();
+            } else {
+                const data = await response.json();
+                alert('Error: ' + data.error);
+            }
+        } catch (error) {
+            console.error(error);
+            alert('Error al desactivar cliente');
+        }
     }
 </script>
 {% endblock %}

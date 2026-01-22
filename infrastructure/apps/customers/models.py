@@ -69,5 +69,10 @@ class ORMCustomer(models.Model):
     postal_zone = models.CharField(max_length=20, blank=True)
     country = models.CharField(max_length=50, default="Colombia", editable=False)
 
+    # Estado y Auditoría
+    is_active = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    modified_at = models.DateTimeField(auto_now=True)
+
     class Meta:
         db_table = "customers"

@@ -5,7 +5,9 @@ from .views import (
     RegisterUserView,
     AdminRegisterStaffView,
     LoginUserView,
-    RequestPasswordResetView,  # API Views
+    RequestPasswordResetView,
+    ResetPasswordConfirmView,
+    ActivateUserView,  # API Views
     LoginPageView,
     RegisterPageView,
     AdminRegisterStaffPageView,
@@ -32,6 +34,16 @@ urlpatterns = [
         "api/password-reset/",
         RequestPasswordResetView.as_view(),
         name="api_password_reset",
+    ),
+    path(
+        "api/reset-password/confirm/",
+        ResetPasswordConfirmView.as_view(),
+        name="api_reset_confirm",
+    ),
+    path(
+        "api/activate/",
+        ActivateUserView.as_view(),
+        name="api_activate",
     ),
     # UI Pages (HTML)
     path("login/", LoginPageView.as_view(), name="page_login"),
