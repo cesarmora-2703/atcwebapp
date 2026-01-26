@@ -1,16 +1,22 @@
 from core.domain.entities import User
 from core.interfaces.repositories import UserRepository
-from core.interfaces.services import PasswordHasher
+from core.interfaces.services import PasswordHasher, TokenService
 from core.use_cases.exceptions import InvalidCredentialsError
 from datetime import datetime, timedelta
 
 
 class LoginUserUseCase:
-    def __init__(self, user_repo: UserRepository, hasher: PasswordHasher):
+    def __init__(
+        self,
+        user_repo: UserRepository,
+        hasher: PasswordHasher,
+        token_service: TokenService,
+    ):
         self.user_repo = user_repo
         self.hasher = hasher
+        self.token_service = token_service
 
-    def execute(self, email: str, password: str) -> User:
+    def execute(self, email: str, password: str) -> dict:
         user = self.user_repo.get_by_email(email)
 
         if not user:
@@ -43,4 +49,7 @@ class LoginUserUseCase:
             user.locked_until = None
             self.user_repo.save(user)
 
-        return user
+        # Generate tokens
+        tokens = self.token_service.generate_tokens(user)
+
+        return {"user": user, "tokens": tokens}

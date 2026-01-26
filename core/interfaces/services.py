@@ -35,3 +35,10 @@ class TokenGenerator(ABC):
     def check_token(self, user: User, token: str) -> bool:
         """Verifica si un token es válido para un usuario"""
         pass
+
+
+class TokenService(ABC):
+    @abstractmethod
+    def generate_tokens(self, user: User) -> dict:
+        """Genera access y refresh token para una entidad de dominio User"""
+        pass

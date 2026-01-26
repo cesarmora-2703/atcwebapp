@@ -18,6 +18,7 @@ from infrastructure.adapters import (
     DjangoPasswordHasher,
     DjangoEmailService,
     DjangoTokenGenerator,
+    SimpleJWTTokenService,  # Importado
 )
 from infrastructure.apps.customers.repository import DjangoCustomerRepository
 
@@ -46,6 +47,10 @@ class Container:
         return DjangoTokenGenerator()
 
     @staticmethod
+    def token_service():
+        return SimpleJWTTokenService()
+
+    @staticmethod
     def customer_repository():
         return DjangoCustomerRepository()
 
@@ -62,7 +67,9 @@ class Container:
     @staticmethod
     def login_user_use_case():
         return LoginUserUseCase(
-            user_repo=Container.user_repository(), hasher=Container.password_hasher()
+            user_repo=Container.user_repository(),
+            hasher=Container.password_hasher(),
+            token_service=Container.token_service(),
         )
 
     @staticmethod
