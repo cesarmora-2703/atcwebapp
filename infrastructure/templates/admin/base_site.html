@@ -1,0 +1,103 @@
+{% extends "admin/base.html" %}
+{% load static tailwind_cli %}
+
+{% block title %}{{ title }} | {{ site_title|default:_('Django site admin') }}{% endblock %}
+
+{% block extrahead %}
+{{ block.super }}
+{% tailwind_css %}
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+    /* Ensure Tailwind components don't conflict with Admin sidebar/header */
+    #header {
+        background: #1e293b !important;
+        /* Slate 800 */
+        color: white !important;
+    }
+
+    .nav-link {
+        color: #64748b !important;
+        /* Slate 500 */
+    }
+
+    .nav-link:hover {
+        color: #1e293b !important;
+        /* Slate 800 */
+        border-bottom-color: #cbd5e1 !important;
+    }
+
+    /* Mobile menu fixes for Admin */
+    #mobile-menu {
+        position: absolute;
+        width: 100%;
+        z-index: 50;
+        background: white;
+        border-bottom: 1px solid #e2e8f0;
+    }
+</style>
+{% endblock %}
+
+{% block branding %}
+<h1 id="site-name"><a href="{% url 'admin:index' %}">Admin {{ site_header|default:_('Django administration') }}</a></h1>
+{% endblock %}
+
+{% block nav-global %}
+{% include "includes/navbar.html" %}
+
+ <script>
+    function getCookie(name) {
+        let cookieValue = null;
+        if (document.cookie && document.cookie !== '') {
+            const cookies = document.cookie.split(';');
+            for (let i = 0; i < cookies.length; i++) {
+                const cookie = cookies[i].trim();
+                if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                    cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                    break;
+                }
+            }
+        }
+        return cookieValue;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                const isExpanded = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+                mobileMenuBtn.setAttribute('aria-expanded', !isExpanded);
+
+                mobileMenu.classList.toggle('hidden');
+
+                const hamburgerIcon = mobileMenuBtn.querySelector('.hamburger-icon');
+                const closeIcon = mobileMenuBtn.querySelector('.close-icon');
+
+                if (hamburgerIcon && closeIcon) {
+                    hamburgerIcon.classList.toggle('hidden');
+                    closeIcon.classList.toggle('hidden');
+                }
+            });
+        }
+
+        // Logout logic
+        const logoutBtn = document.getElementById('logoutBtn');
+        const mobileLogoutBtn = document.getElementById('mobileLogoutBtn');
+
+        const handleLogout = async () => {
+            try {
+                await fetch('{% url "api_logout" %}', {
+                    method: 'POST',
+                    headers: { 'X-CSRFToken': getCookie('csrftoken') }
+                });
+                window.location.href = '{% url "page_login" %}';
+            } catch (e) {
+                console.error('Logout failed', e);
+            }
+        };
+
+        if (logoutBtn) logoutBtn.addEventListener('click', handleLogout);
+        if (mobileLogoutBtn) mobileLogoutBtn.addEventListener('click', handleLogout);
+    });
+</script>
+{% endblock %}

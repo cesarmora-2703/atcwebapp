@@ -7,7 +7,12 @@ from django.contrib.auth.hashers import make_password, check_password
 from core.domain.entities import User
 from core.domain.value_objects import UserRole, UserProfile
 from core.interfaces.repositories import UserRepository
-from core.interfaces.services import PasswordHasher, EmailService, TokenGenerator
+from core.interfaces.services import (
+    PasswordHasher,
+    EmailService,
+    TokenGenerator,
+    TokenService,
+)
 from django.utils.http import urlsafe_base64_encode
 from django.utils.encoding import force_bytes
 
@@ -159,3 +164,31 @@ class DjangoTokenGenerator(TokenGenerator):
             return default_token_generator.check_token(orm_user, token)
         except ORMUser.DoesNotExist:
             return False
+
+
+class SimpleJWTTokenService(TokenService):
+    def generate_tokens(self, user: User) -> dict:
+        """Genera tokens usando SimpleJWT"""
+        from rest_framework_simplejwt.tokens import RefreshToken
+
+        # SimpleJWT espera un objeto simular a Django Model, o al menos con id/pk
+        # Sin embargo, si pasamos la entidad User, RefreshToken.for_user(user) podría fallar
+        # si espera atributos específicos de Django user.
+        # Lo más seguro es obtener el ORMUser o crear un wrapper.
+        # Aquí, por simplicidad y dado que estamos en capa de infraestructura (adapters),
+        # podemos acoplarnos un poco al ORM para satisfacer a la librería externa.
+
+        try:
+            # Opción A: Obtener el ORMUser real
+            orm_user = ORMUser.objects.get(id=user.id)
+            refresh = RefreshToken.for_user(orm_user)
+        except ORMUser.DoesNotExist:
+            # Fallback (no debería ocurrir si el usuario viene de un caso de uso válido)
+            raise ValueError(
+                f"User with id {user.id} not found in DB for token generation"
+            )
+
+        return {
+            "access": str(refresh.access_token),
+            "refresh": str(refresh),
+        }

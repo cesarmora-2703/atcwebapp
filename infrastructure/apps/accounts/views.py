@@ -11,7 +11,7 @@ from rest_framework_simplejwt.tokens import RefreshToken
 from rest_framework_simplejwt.exceptions import TokenError, InvalidToken
 from .models import BlacklistedToken
 
-from django.contrib.auth import login
+from django.contrib.auth import login, logout
 from infrastructure.apps.accounts.models import ORMUser
 
 # Imports de Clean Architecture
@@ -29,14 +29,12 @@ from django.middleware.csrf import get_token
 
 
 # --- HELPER PARA SETEAR COOKIES ---
-def set_jwt_cookies(response, user):
-    """Genera tokens y los inyecta en cookies seguras"""
-    refresh = RefreshToken.for_user(user)
-
+def set_jwt_cookies(response, access_token, refresh_token):
+    """Inyecta tokens en cookies seguras"""
     # Cookie de Acceso (Corta duración)
     response.set_cookie(
         key="access_token",
-        value=str(refresh.access_token),
+        value=access_token,
         httponly=True,
         secure=False,  # CAMBIAR A True EN PRODUCCIÓN (HTTPS)
         samesite="Lax",
@@ -46,7 +44,7 @@ def set_jwt_cookies(response, user):
     # Cookie de Refresco (Larga duración)
     response.set_cookie(
         key="refresh_token",
-        value=str(refresh),
+        value=refresh_token,
         httponly=True,
         secure=False,  # CAMBIAR A True EN PRODUCCIÓN (HTTPS)
         samesite="Lax",
@@ -65,12 +63,17 @@ class RegisterUserView(View):
             data = json.loads(request.body)
             email = data.get("email")
             password = data.get("password")
+            confirm_password = data.get("confirmPassword")
 
             # Input validation
             if not email or len(email) > 254:
                 return JsonResponse({"error": "Invalid email"}, status=400)
             if not password or len(password) > 128:
                 return JsonResponse({"error": "Invalid password"}, status=400)
+
+            # Password confirmation validation
+            if confirm_password and password != confirm_password:
+                return JsonResponse({"error": "Passwords do not match"}, status=400)
 
             # Nuevo: Extraer role y profile_data (opcionales)
             role_str = data.get("role", "CUSTOMER")
@@ -202,15 +205,16 @@ class LoginUserView(View):
 
             # Lógica Pura
             use_case = Container.login_user_use_case()
-            user_entity = use_case.execute(data.get("email"), data.get("password"))
+            result = use_case.execute(data.get("email"), data.get("password"))
 
-            # Infraestructura: Obtener usuario ORM para JWT
-            orm_user = ORMUser.objects.get(id=user_entity.id)
+            # result = {"user": entity, "tokens": dict}
+            user_entity = result["user"]
+            tokens = result["tokens"]
 
             response = JsonResponse(
                 {"message": "Login successful", "user": user_entity.email}
             )
-            return set_jwt_cookies(response, orm_user)
+            return set_jwt_cookies(response, tokens["access"], tokens["refresh"])
 
         except Exception as e:
             return JsonResponse({"error": str(e)}, status=401)
@@ -230,18 +234,22 @@ class RefreshTokenView(View):
             refresh = RefreshToken(refresh_token)
 
             # blacklistear el token usado (Rotación)
-            # Nota: Esto requiere 'rest_framework_simplejwt.token_blacklist' en INSTALLED_APPS
             try:
                 refresh.blacklist()
             except AttributeError:
-                pass  # Si no está configurada la blacklist, ignoramos
+                pass
 
             # Generar nuevos tokens. Necesitamos el user_id del payload
             user_id = refresh.payload["user_id"]
             user = ORMUser.objects.get(id=user_id)
 
+            # Generar par nuevo (acoplado a simplejwt por ahora en esta vista)
+            new_refresh = RefreshToken.for_user(user)
+
             response = JsonResponse({"message": "Token refreshed"})
-            return set_jwt_cookies(response, user)
+            return set_jwt_cookies(
+                response, str(new_refresh.access_token), str(new_refresh)
+            )
 
         except (TokenError, InvalidToken, ORMUser.DoesNotExist) as e:
             return JsonResponse({"error": "Invalid refresh token"}, status=401)
@@ -262,6 +270,9 @@ class LogoutUserView(View):
         access_token = request.COOKIES.get("access_token")
         if access_token:
             BlacklistedToken.objects.get_or_create(token=access_token)
+
+        # Clear Django session if present (for admin logout)
+        logout(request)
 
         response = JsonResponse({"message": "Logout successful"})
         # Borrar cookies
