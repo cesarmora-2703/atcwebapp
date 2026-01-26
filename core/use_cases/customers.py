@@ -48,6 +48,7 @@ class CreateCustomerUseCase:
             phone_2=data.get("phone_2", ""),
             website=data.get("website", ""),
             location=loc,
+            is_active=True,
         )
 
         return self.repo.save(customer)

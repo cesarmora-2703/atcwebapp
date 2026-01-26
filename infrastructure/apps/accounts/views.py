@@ -11,7 +11,7 @@ from rest_framework_simplejwt.tokens import RefreshToken
 from rest_framework_simplejwt.exceptions import TokenError, InvalidToken
 from .models import BlacklistedToken
 
-from django.contrib.auth import login
+from django.contrib.auth import login, logout
 from infrastructure.apps.accounts.models import ORMUser
 
 # Imports de Clean Architecture
@@ -262,6 +262,9 @@ class LogoutUserView(View):
         access_token = request.COOKIES.get("access_token")
         if access_token:
             BlacklistedToken.objects.get_or_create(token=access_token)
+
+        # Clear Django session if present (for admin logout)
+        logout(request)
 
         response = JsonResponse({"message": "Logout successful"})
         # Borrar cookies

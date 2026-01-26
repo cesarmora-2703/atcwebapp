@@ -68,7 +68,10 @@ class RegisterUserUseCase:
             password=hashed_password,
             role=role,
             profile=profile,
-            is_active=False,  # Require email verification
+            is_active=True,  # Accounts are active by default
+            # 5. (Optional) Send activation email if needed in future
+            # activation_token = self.token_generator.generate_token(saved_user)
+            # self.email_service.send_activation_email(saved_user.email, activation_token)
         )
 
         # 4. Persistir
