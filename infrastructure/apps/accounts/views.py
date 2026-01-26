@@ -65,12 +65,17 @@ class RegisterUserView(View):
             data = json.loads(request.body)
             email = data.get("email")
             password = data.get("password")
+            confirm_password = data.get("confirmPassword")
 
             # Input validation
             if not email or len(email) > 254:
                 return JsonResponse({"error": "Invalid email"}, status=400)
             if not password or len(password) > 128:
                 return JsonResponse({"error": "Invalid password"}, status=400)
+
+            # Password confirmation validation
+            if confirm_password and password != confirm_password:
+                return JsonResponse({"error": "Passwords do not match"}, status=400)
 
             # Nuevo: Extraer role y profile_data (opcionales)
             role_str = data.get("role", "CUSTOMER")
