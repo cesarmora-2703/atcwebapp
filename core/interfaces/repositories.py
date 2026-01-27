@@ -1,5 +1,6 @@
 from abc import ABC, abstractmethod
 from core.domain.entities import User, Customer
+from core.domain.value_objects import DepartmentInfo
 from uuid import UUID
 from typing import Optional
 
@@ -33,4 +34,11 @@ class CustomerRepository(ABC):
 
     @abstractmethod
     def delete(self, customer_id: UUID) -> None:
+        pass
+
+
+class LocationRepository(ABC):
+    @abstractmethod
+    def list_departments(self) -> list["DepartmentInfo"]:
+        """Lists all departments with their cities."""
         pass

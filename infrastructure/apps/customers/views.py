@@ -156,15 +156,14 @@ class CustomerUpdateApiView(View):
         if not request.user.is_authenticated:
             return JsonResponse({"error": "Unauthorized"}, status=401)
 
-        # Solo Staff puede editar
-        from core.domain.value_objects import UserRole
+        # Usar PermissionService
+        # Necesitamos convertir ORMUser (request.user) a Entity User
+        user_repo = Container.user_repository()
+        user_entity = user_repo.get_by_id(request.user.id)
 
-        if request.user.role not in [
-            UserRole.ADMIN.value,
-            UserRole.MANAGER.value,
-            UserRole.EMPLOYEE.value,
-            UserRole.TECHNICIAN.value,
-        ]:
+        if not user_entity or not Container.permission_service().can_manage_customers(
+            user_entity
+        ):
             return JsonResponse({"error": "Forbidden: Staff only"}, status=403)
 
         try:
@@ -182,15 +181,13 @@ class CustomerDeleteApiView(View):
         if not request.user.is_authenticated:
             return JsonResponse({"error": "Unauthorized"}, status=401)
 
-        # Solo Staff puede "borrar"
-        from core.domain.value_objects import UserRole
+        # Usar PermissionService
+        user_repo = Container.user_repository()
+        user_entity = user_repo.get_by_id(request.user.id)
 
-        if request.user.role not in [
-            UserRole.ADMIN.value,
-            UserRole.MANAGER.value,
-            UserRole.EMPLOYEE.value,
-            UserRole.TECHNICIAN.value,
-        ]:
+        if not user_entity or not Container.permission_service().can_manage_customers(
+            user_entity
+        ):
             return JsonResponse({"error": "Forbidden: Staff only"}, status=403)
 
         try:
@@ -210,16 +207,12 @@ class LocationOptionsApiView(View):
         """Retorna lista jerárquica de Deptos y Ciudades para el frontend"""
         # Estructura: [ { id, name, cities: [ {id, name}, ... ] }, ... ]
 
-        departments = (
-            Department.objects.prefetch_related("city_set").all().order_by("name")
-        )
+        use_case = Container.get_location_options_use_case()
+        departments = use_case.execute()
 
         data = []
         for dept in departments:
-            cities_data = [
-                {"id": city.id, "name": city.name}
-                for city in dept.city_set.all().order_by("name")
-            ]
+            cities_data = [{"id": city.id, "name": city.name} for city in dept.cities]
             data.append({"id": dept.id, "name": dept.name, "cities": cities_data})
 
         return JsonResponse(data, safe=False)

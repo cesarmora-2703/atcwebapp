@@ -52,3 +52,16 @@ class LocationInfo:
     postal_zone: str = ""
     neighborhood: str = ""  # Barrio
     locality: str = ""  # Localidad
+
+
+@dataclass(frozen=True)
+class CityInfo:
+    id: int
+    name: str
+
+
+@dataclass(frozen=True)
+class DepartmentInfo:
+    id: int
+    name: str
+    cities: List[CityInfo] = field(default_factory=list)

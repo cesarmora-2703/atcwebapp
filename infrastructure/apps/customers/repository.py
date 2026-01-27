@@ -1,9 +1,9 @@
 from typing import List, Optional
 from uuid import UUID
 from core.domain.entities import Customer
-from core.domain.value_objects import IdType, LocationInfo
-from core.interfaces.repositories import CustomerRepository
-from infrastructure.apps.customers.models import ORMCustomer, City
+from core.domain.value_objects import IdType, LocationInfo, DepartmentInfo, CityInfo
+from core.interfaces.repositories import CustomerRepository, LocationRepository
+from infrastructure.apps.customers.models import ORMCustomer, City, Department
 
 
 class DjangoCustomerRepository(CustomerRepository):
@@ -105,3 +105,18 @@ class DjangoCustomerRepository(CustomerRepository):
     def delete(self, customer_id: UUID) -> None:
         """Soft delete via is_active flag"""
         ORMCustomer.objects.filter(id=customer_id).update(is_active=False)
+
+
+class DjangoLocationRepository(LocationRepository):
+    def list_departments(self) -> List[DepartmentInfo]:
+        departments = (
+            Department.objects.prefetch_related("city_set").all().order_by("name")
+        )
+        result = []
+        for dept in departments:
+            cities = [
+                CityInfo(id=city.id, name=city.name)
+                for city in dept.city_set.all().order_by("name")
+            ]
+            result.append(DepartmentInfo(id=dept.id, name=dept.name, cities=cities))
+        return result

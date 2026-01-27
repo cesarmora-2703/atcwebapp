@@ -13,6 +13,7 @@ from core.interfaces.services import (
     TokenGenerator,
     TokenService,
 )
+from core.interfaces.permissions import PermissionService
 from django.utils.http import urlsafe_base64_encode
 from django.utils.encoding import force_bytes
 
@@ -192,3 +193,15 @@ class SimpleJWTTokenService(TokenService):
             "access": str(refresh.access_token),
             "refresh": str(refresh),
         }
+
+
+class DjangoPermissionService(PermissionService):
+    def can_manage_customers(self, user: User) -> bool:
+        # Staff roles check
+        allowed_roles = [
+            UserRole.ADMIN,
+            UserRole.MANAGER,
+            UserRole.EMPLOYEE,
+            UserRole.TECHNICIAN,
+        ]
+        return user.role in allowed_roles

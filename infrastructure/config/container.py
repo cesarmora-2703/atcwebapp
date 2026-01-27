@@ -12,6 +12,7 @@ from core.use_cases.customers import (
     UpdateCustomerUseCase,
     DeleteCustomerUseCase,
 )
+from core.use_cases.locations import GetLocationOptionsUseCase
 
 from infrastructure.adapters import (
     DjangoUserRepository,
@@ -19,8 +20,12 @@ from infrastructure.adapters import (
     DjangoEmailService,
     DjangoTokenGenerator,
     SimpleJWTTokenService,  # Importado
+    DjangoPermissionService,
 )
-from infrastructure.apps.customers.repository import DjangoCustomerRepository
+from infrastructure.apps.customers.repository import (
+    DjangoCustomerRepository,
+    DjangoLocationRepository,
+)
 
 
 class Container:
@@ -49,6 +54,10 @@ class Container:
     @staticmethod
     def token_service():
         return SimpleJWTTokenService()
+
+    @staticmethod
+    def permission_service():
+        return DjangoPermissionService()
 
     @staticmethod
     def customer_repository():
@@ -113,3 +122,11 @@ class Container:
             user_repo=Container.user_repository(),
             token_generator=Container.token_generator(),
         )
+
+    @staticmethod
+    def location_repository():
+        return DjangoLocationRepository()
+
+    @staticmethod
+    def get_location_options_use_case():
+        return GetLocationOptionsUseCase(repo=Container.location_repository())
