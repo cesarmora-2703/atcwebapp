@@ -82,6 +82,14 @@ class ORMUser(AbstractBaseUser, PermissionsMixin):
     def __str__(self):
         return self.email
 
+    @property
+    def profile(self):
+        """
+        Devuelve profile_data.
+        Django templates permiten acceso con punto para dicts (profile.language).
+        """
+        return self.profile_data
+
 
 class BlacklistedToken(models.Model):
     token = models.CharField(max_length=500, unique=True)

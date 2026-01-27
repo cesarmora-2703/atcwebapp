@@ -14,7 +14,9 @@ from .views import (
     ForgotPasswordPageView,
     DashboardView,
     LogoutPageView,
-    HomePageView,  # UI Views
+    HomePageView,
+    UpdateUserProfileApiView,
+    ProfileEditPageView,
 )
 from .admin import custom_admin_site
 
@@ -45,6 +47,11 @@ urlpatterns = [
         ActivateUserView.as_view(),
         name="api_activate",
     ),
+    path(
+        "api/profile/update/",
+        UpdateUserProfileApiView.as_view(),
+        name="api_update_profile",
+    ),
     # UI Pages (HTML)
     path("login/", LoginPageView.as_view(), name="page_login"),
     path("register/", RegisterPageView.as_view(), name="page_register"),
@@ -59,6 +66,7 @@ urlpatterns = [
         name="page_forgot_password",
     ),
     path("dashboard/", DashboardView.as_view(), name="dashboard"),
+    path("profile/edit/", ProfileEditPageView.as_view(), name="page_profile_edit"),
     path("logout/", LogoutPageView.as_view(), name="page_logout"),
     # Ruta raíz
     path("", HomePageView.as_view(), name="home"),

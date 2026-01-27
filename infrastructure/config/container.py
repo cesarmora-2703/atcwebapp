@@ -13,6 +13,7 @@ from core.use_cases.customers import (
     DeleteCustomerUseCase,
 )
 from core.use_cases.locations import GetLocationOptionsUseCase
+from core.use_cases.users import UpdateUserUseCase
 
 from infrastructure.adapters import (
     DjangoUserRepository,
@@ -130,3 +131,10 @@ class Container:
     @staticmethod
     def get_location_options_use_case():
         return GetLocationOptionsUseCase(repo=Container.location_repository())
+
+    @staticmethod
+    def update_user_use_case():
+        return UpdateUserUseCase(
+            user_repo=Container.user_repository(),
+            permission_service=Container.permission_service(),
+        )

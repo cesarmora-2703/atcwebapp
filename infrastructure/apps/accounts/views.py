@@ -356,7 +356,36 @@ class ActivateUserView(View):
             return JsonResponse({"error": "Internal Error"}, status=500)
 
 
-# ... (Tus vistas de API LoginUserView, etc. siguen arriba intactas) ...
+@method_decorator(csrf_exempt, name="dispatch")
+class UpdateUserProfileApiView(View):
+    def post(self, request):
+        # 1. Auth check
+        if not request.user.is_authenticated:
+            return JsonResponse({"error": "Unauthorized"}, status=401)
+
+        try:
+            data = json.loads(request.body)
+
+            # User Entity conversion
+            user_repo = Container.user_repository()
+            actor_entity = user_repo.get_by_id(request.user.id)
+
+            # Target User (for now, assume editing own profile if not specified, or support admin editing others)
+            # If dashboard sends ?user_id=..., use that, else default to self.
+            target_id_str = data.get("user_id", str(request.user.id))
+            import uuid
+
+            target_uuid = uuid.UUID(target_id_str)
+
+            use_case = Container.update_user_use_case()
+            updated_user = use_case.execute(actor_entity, target_uuid, data)
+
+            return JsonResponse({"message": "Profile updated successfully"})
+
+        except ValueError as e:
+            return JsonResponse({"error": str(e)}, status=403)  # Or 400
+        except Exception as e:
+            return JsonResponse({"error": str(e)}, status=500)
 
 
 # --- VISTAS DE UI (HTML) ---
@@ -388,3 +417,18 @@ class LogoutPageView(TemplateView):
 
 class HomePageView(TemplateView):
     template_name = "home.html"
+
+
+from django.contrib.auth.mixins import LoginRequiredMixin
+
+
+class ProfileEditPageView(LoginRequiredMixin, TemplateView):
+    template_name = "accounts/profile_edit.html"
+    login_url = "/login/"  # Adjust if needed
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        # Pass user data. request.user is available in template,
+        # but we might want the full domain entity or specific profile dict structure.
+        # Django template can access request.user.profile_data directly if needed.
+        return context
