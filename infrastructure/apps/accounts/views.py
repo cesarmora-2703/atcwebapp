@@ -211,9 +211,15 @@ class LoginUserView(View):
         try:
             data = json.loads(request.body)
 
+            # Create and validate DTO
+            dto = LoginUserRequestDTO(
+                email=data.get("email", ""), password=data.get("password", "")
+            )
+            dto.validate()
+
             # Lógica Pura
             use_case = Container.login_user_use_case()
-            result = use_case.execute(data.get("email"), data.get("password"))
+            result = use_case.execute(dto.email, dto.password)
 
             # result = {"user": entity, "tokens": dict}
             user_entity = result["user"]
@@ -224,6 +230,10 @@ class LoginUserView(View):
             )
             return set_jwt_cookies(response, tokens["access"], tokens["refresh"])
 
+        except json.JSONDecodeError:
+            return JsonResponse({"error": "Invalid JSON body"}, status=400)
+        except ValidationError as e:
+            return JsonResponse({"error": e.message}, status=400)
         except Exception as e:
             return JsonResponse({"error": str(e)}, status=401)
 

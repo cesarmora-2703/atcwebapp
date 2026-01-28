@@ -31,20 +31,13 @@ class RegisterUserRequestDTO(BaseRequestDTO, ValidationMixin):
 
 
 @dataclass
-class UserResponseDTO(BaseResponseDTO, ValidationMixin):
-    """DTO for user response data"""
+class LoginUserRequestDTO(BaseRequestDTO, ValidationMixin):
+    """DTO for user login requests"""
 
-    id: str
     email: str
-    role: str
-    is_active: bool
-    created_at: Optional[str] = None
-    modified_at: Optional[str] = None
-    profile: Dict[str, Any] = field(default_factory=dict)
+    password: str
 
     def validate(self) -> None:
-        if self.id:
-            self.validate_uuid(self.id, "id")
         self.validate_email(self.email)
         if not self.password:
             raise ValidationError("Password is required", "password")
@@ -87,7 +80,7 @@ class UpdateUserProfileRequestDTO(BaseRequestDTO, ValidationMixin):
 
 
 @dataclass
-class UserResponseDTO(BaseResponseDTO):
+class UserResponseDTO(BaseResponseDTO, ValidationMixin):
     """DTO for user response data"""
 
     id: str
