@@ -21,6 +21,18 @@ from core.use_cases.exceptions import (
     UnauthorizedRoleError,
 )
 from core.domain.value_objects import UserRole
+from core.dto import (
+    RegisterUserRequestDTO,
+    LoginUserRequestDTO,
+    UserResponseDTO,
+    AdminRegisterStaffRequestDTO,
+    UpdateUserProfileRequestDTO,
+    PasswordResetRequestDTO,
+    PasswordResetConfirmDTO,
+    ActivateUserDTO,
+    LoginResponseDTO,
+    ValidationError,
+)
 
 # Adapters
 from infrastructure.config.container import Container
@@ -61,35 +73,29 @@ class RegisterUserView(View):
     def post(self, request):
         try:
             data = json.loads(request.body)
-            email = data.get("email")
-            password = data.get("password")
-            confirm_password = data.get("confirmPassword")
 
-            # Input validation
-            if not email or len(email) > 254:
-                return JsonResponse({"error": "Invalid email"}, status=400)
-            if not password or len(password) > 128:
-                return JsonResponse({"error": "Invalid password"}, status=400)
+            # Create and validate DTO
+            dto = RegisterUserRequestDTO(
+                email=data.get("email", ""),
+                password=data.get("password", ""),
+                confirm_password=data.get("confirmPassword"),
+                role=data.get("role", "CUSTOMER"),
+                profile=data.get("profile", {}),
+            )
+            dto.validate()
 
-            # Password confirmation validation
-            if confirm_password and password != confirm_password:
-                return JsonResponse({"error": "Passwords do not match"}, status=400)
-
-            # Nuevo: Extraer role y profile_data (opcionales)
-            role_str = data.get("role", "CUSTOMER")
-            try:
-                role = UserRole(role_str)
-            except ValueError:
-                role = UserRole.CUSTOMER  # Fallback a CUSTOMER si el rol es inválido
-
-            profile_data = data.get("profile", {})
+            # Convert DTO role string to enum
+            role = UserRole(dto.role)
 
             # 1. Composición de Dependencias (Container)
             use_case = Container.register_user_use_case()
 
             # 2. Ejecución de la Lógica de Negocio
             user = use_case.execute(
-                email=email, password=password, role=role, profile_data=profile_data
+                email=dto.email,
+                password=dto.password,
+                role=role,
+                profile_data=dto.profile,
             )
 
             # 3. Respuesta (siempre genérica por seguridad)
@@ -100,6 +106,8 @@ class RegisterUserView(View):
 
         except json.JSONDecodeError:
             return JsonResponse({"error": "Invalid JSON body"}, status=400)
+        except ValidationError as e:
+            return JsonResponse({"error": e.message}, status=400)
         except UserAlreadyExistsError:
             # Silenciar para evitar enumeración de cuentas
             return JsonResponse(

@@ -11,6 +11,16 @@ from infrastructure.config.container import Container
 from django.urls import reverse_lazy
 import uuid
 
+# DTO Imports
+from core.dto import (
+    CreateCustomerRequestDTO,
+    CustomerResponseDTO,
+    UpdateCustomerRequestDTO,
+    CustomerListResponseDTO,
+    LocationOptionsResponseDTO,
+    ValidationError,
+)
+
 
 def to_uuid(cid) -> uuid.UUID:
     """Safely convert a value to UUID object, handling strings and existing UUID objects."""
@@ -38,15 +48,57 @@ class CustomerCreateApiView(View):
         try:
             data = json.loads(request.body)
 
-            # Nuevo: Asegurar que user_id esté presente
-            # Si no viene en el request, usar el usuario autenticado
+            # Ensure user_id is present
             if "user_id" not in data:
                 data["user_id"] = str(request.user.id)
+
+            # Create and validate DTO
+            dto = CreateCustomerRequestDTO(
+                user_id=data.get("user_id", ""),
+                id_type=data.get("id_type", ""),
+                id_number=data.get("id_number", ""),
+                first_name=data.get("first_name", ""),
+                last_name=data.get("last_name", ""),
+                company_name=data.get("company_name", ""),
+                customer_email=data.get("customer_email", ""),
+                billing_email=data.get("billing_email", ""),
+                phone_1=data.get("phone_1", ""),
+                phone_2=data.get("phone_2", ""),
+                website=data.get("website", ""),
+                address=data.get("address", ""),
+                city=data.get("city", ""),
+                department=data.get("department", ""),
+                neighborhood=data.get("neighborhood", ""),
+                locality=data.get("locality", ""),
+                postal_zone=data.get("postal_zone", ""),
+            )
+            dto.validate()
+
+            # Convert DTO to dict for use case (temporary transition)
+            use_case_data = {
+                "user_id": dto.user_id,
+                "id_type": dto.id_type,
+                "id_number": dto.id_number,
+                "first_name": dto.first_name,
+                "last_name": dto.last_name,
+                "company_name": dto.company_name,
+                "customer_email": dto.customer_email or dto.user_id,  # Fallback
+                "billing_email": dto.billing_email or dto.customer_email,
+                "phone_1": dto.phone_1,
+                "phone_2": dto.phone_2,
+                "website": dto.website,
+                "address": dto.address,
+                "city": dto.city,
+                "department": dto.department,
+                "neighborhood": dto.neighborhood,
+                "locality": dto.locality,
+                "postal_zone": dto.postal_zone,
+            }
 
             use_case = Container.create_customer_use_case()
 
             # Ejecutar lógica
-            customer = use_case.execute(data)
+            customer = use_case.execute(use_case_data)
 
             return JsonResponse(
                 {
@@ -55,6 +107,10 @@ class CustomerCreateApiView(View):
                 },
                 status=201,
             )
+        except json.JSONDecodeError:
+            return JsonResponse({"error": "Invalid JSON body"}, status=400)
+        except ValidationError as e:
+            return JsonResponse({"error": e.message}, status=400)
         except ValueError as e:
             return JsonResponse({"error": str(e)}, status=400)
         except KeyError as e:
@@ -62,7 +118,7 @@ class CustomerCreateApiView(View):
                 {"error": f"Missing required field: {str(e)}"}, status=400
             )
         except Exception as e:
-            return JsonResponse({"error": str(e)}, status=400)
+            return JsonResponse({"error": str(e)}, status=500)
 
 
 # --- VISTA HTML (UI) ---
