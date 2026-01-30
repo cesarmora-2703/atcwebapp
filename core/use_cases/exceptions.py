@@ -9,3 +9,7 @@ class InvalidCredentialsError(Exception):
 
 class UnauthorizedRoleError(Exception):
     pass
+
+
+class UserNotFoundError(Exception):
+    pass
