@@ -318,7 +318,7 @@ class RequestPasswordResetView(View):
             )
 
         except Exception as e:
-            return JsonResponse({"error": "Internal Error"}, status=500)
+            return JsonResponse({"error": str(e)}, status=500)
 
 
 @method_decorator(csrf_exempt, name="dispatch")
@@ -345,7 +345,7 @@ class ResetPasswordConfirmView(View):
                 return JsonResponse({"error": "Invalid token or user"}, status=400)
 
         except Exception as e:
-            return JsonResponse({"error": "Internal Error"}, status=500)
+            return JsonResponse({"error": str(e)}, status=500)
 
 
 @method_decorator(csrf_exempt, name="dispatch")
@@ -423,6 +423,10 @@ class AdminRegisterStaffPageView(TemplateView):
 
 class ForgotPasswordPageView(TemplateView):
     template_name = "accounts/forgot-password.html"
+
+
+class ResetPasswordConfirmPageView(TemplateView):
+    template_name = "accounts/reset-password-confirm.html"
 
 
 class DashboardView(TemplateView):

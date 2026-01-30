@@ -1,4 +1,5 @@
 from django.core.mail import send_mail
+from django.conf import settings
 import os
 from uuid import UUID
 from django.contrib.auth.tokens import default_token_generator
@@ -115,9 +116,9 @@ class DjangoEmailService(EmailService):
         try:
             orm_user = ORMUser.objects.get(email=user_email)
             uid = urlsafe_base64_encode(force_bytes(orm_user.pk))
-            frontend_url = os.getenv("FRONTEND_URL", "http://localhost:3000")
+            frontend_url = os.getenv("FRONTEND_URL", "http://localhost:8000")
             reset_link = f"{frontend_url}/reset-password?uid={uid}&token={token}"
-            from_email = os.getenv("FROM_EMAIL", "noreply@miapp.com")
+            from_email = settings.DEFAULT_FROM_EMAIL
             send_mail(
                 subject="Password Reset Request",
                 message=f"Click here to reset: {reset_link}",
@@ -137,7 +138,7 @@ class DjangoEmailService(EmailService):
             uid = urlsafe_base64_encode(force_bytes(orm_user.pk))
             frontend_url = os.getenv("FRONTEND_URL", "http://localhost:3000")
             activation_link = f"{frontend_url}/activate?uid={uid}&token={token}"
-            from_email = os.getenv("FROM_EMAIL", "noreply@miapp.com")
+            from_email = settings.DEFAULT_FROM_EMAIL
             send_mail(
                 subject="Account Activation",
                 message=f"Click here to activate your account: {activation_link}",
