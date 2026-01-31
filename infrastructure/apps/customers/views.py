@@ -14,12 +14,14 @@ import uuid
 # DTO Imports
 from core.dto import (
     CreateCustomerRequestDTO,
-    CustomerResponseDTO,
     UpdateCustomerRequestDTO,
+    CustomerResponseDTO,
     CustomerListResponseDTO,
     LocationOptionsResponseDTO,
+    LocationDTO,
     ValidationError,
 )
+from core.dto.mappers import RequestToEntityMapper, EntityToDTOMapper
 
 
 def to_uuid(cid) -> uuid.UUID:
@@ -52,6 +54,19 @@ class CustomerCreateApiView(View):
             if "user_id" not in data:
                 data["user_id"] = str(request.user.id)
 
+            # Prepare location DTO if present
+            location_data = data.get("location")
+            location_dto = None
+            if location_data:
+                location_dto = LocationDTO(
+                    address=location_data.get("address", ""),
+                    city=location_data.get("city", ""),
+                    department=location_data.get("department", ""),
+                    neighborhood=location_data.get("neighborhood", ""),
+                    locality=location_data.get("locality", ""),
+                    postal_zone=location_data.get("postal_zone", ""),
+                )
+
             # Create and validate DTO
             dto = CreateCustomerRequestDTO(
                 user_id=data.get("user_id", ""),
@@ -65,35 +80,20 @@ class CustomerCreateApiView(View):
                 phone_1=data.get("phone_1", ""),
                 phone_2=data.get("phone_2", ""),
                 website=data.get("website", ""),
+                location=location_dto,
+                # Fallback flat fields
                 address=data.get("address", ""),
                 city=data.get("city", ""),
                 department=data.get("department", ""),
                 neighborhood=data.get("neighborhood", ""),
                 locality=data.get("locality", ""),
                 postal_zone=data.get("postal_zone", ""),
+                country_id=data.get("country_id"),
             )
             dto.validate()
 
-            # Convert DTO to dict for use case (temporary transition)
-            use_case_data = {
-                "user_id": dto.user_id,
-                "id_type": dto.id_type,
-                "id_number": dto.id_number,
-                "first_name": dto.first_name,
-                "last_name": dto.last_name,
-                "company_name": dto.company_name,
-                "customer_email": dto.customer_email or dto.user_id,  # Fallback
-                "billing_email": dto.billing_email or dto.customer_email,
-                "phone_1": dto.phone_1,
-                "phone_2": dto.phone_2,
-                "website": dto.website,
-                "address": dto.address,
-                "city": dto.city,
-                "department": dto.department,
-                "neighborhood": dto.neighborhood,
-                "locality": dto.locality,
-                "postal_zone": dto.postal_zone,
-            }
+            # Convert DTO to dict for use case
+            use_case_data = RequestToEntityMapper.create_customer_dto_to_dict(dto)
 
             use_case = Container.create_customer_use_case()
 
@@ -255,20 +255,32 @@ class CustomerDeleteApiView(View):
 
 
 # --- API OPTIONS (Dropdowns) ---
-from infrastructure.apps.customers.models import Department, City
+from infrastructure.apps.customers.models import Department, City, Country
 
 
 class LocationOptionsApiView(View):
     def get(self, request):
         """Retorna lista jerárquica de Deptos y Ciudades para el frontend"""
-        # Estructura: [ { id, name, cities: [ {id, name}, ... ] }, ... ]
-
+        country_id = request.GET.get("country_id")
         use_case = Container.get_location_options_use_case()
-        departments = use_case.execute()
+        location_data = use_case.execute(country_id)
 
-        data = []
-        for dept in departments:
+        data = {
+            "countries": [
+                {"id": c.id, "name": c.name} for c in location_data["countries"]
+            ],
+            "departments": [],
+        }
+
+        for dept in location_data["departments"]:
             cities_data = [{"id": city.id, "name": city.name} for city in dept.cities]
-            data.append({"id": dept.id, "name": dept.name, "cities": cities_data})
+            data["departments"].append(
+                {
+                    "id": dept.id,
+                    "name": dept.name,
+                    "country_id": dept.country_id,
+                    "cities": cities_data,
+                }
+            )
 
         return JsonResponse(data, safe=False)

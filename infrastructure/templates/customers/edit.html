@@ -141,16 +141,19 @@
             </div>
 
             <div class="grid grid-cols-1 gap-y-6 gap-x-4 sm:grid-cols-6">
-                <!-- Dirección -->
-                <div class="sm:col-span-6">
-                    <label for="address" class="block text-sm font-medium text-gray-700"> Dirección </label>
+                <!-- País -->
+                <div class="sm:col-span-2">
+                    <label for="country" class="block text-sm font-medium text-gray-700"> País </label>
                     <div class="mt-1">
-                        <input type="text" name="address" id="address" required
-                            class="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                        <select id="country" name="country_id" required
+                            class="block w-full py-2 px-3 border border-gray-300 bg-white rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                            <option value="">Seleccione País</option>
+                            <!-- Se llena vía JS -->
+                        </select>
                     </div>
                 </div>
 
-                <!-- Departamento (Nuevo Dropdown) -->
+                <!-- Departamento -->
                 <div class="sm:col-span-2">
                     <label for="department" class="block text-sm font-medium text-gray-700"> Departamento </label>
                     <div class="mt-1">
@@ -162,7 +165,7 @@
                     </div>
                 </div>
 
-                <!-- Ciudad (Dropdown Dependiente) -->
+                <!-- Ciudad -->
                 <div class="sm:col-span-2">
                     <label for="city" class="block text-sm font-medium text-gray-700"> Ciudad </label>
                     <div class="mt-1">
@@ -171,6 +174,15 @@
                             <option value="">Seleccione Ciudad</option>
                             <!-- Se llena vía JS -->
                         </select>
+                    </div>
+                </div>
+
+                <!-- Dirección -->
+                <div class="sm:col-span-6">
+                    <label for="address" class="block text-sm font-medium text-gray-700"> Dirección </label>
+                    <div class="mt-1">
+                        <input type="text" name="address" id="address" required
+                            class="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
                     </div>
                 </div>
 
@@ -223,17 +235,18 @@
 
 {% block extra_js %}
 <script>
-    const customerId = "{{ customer_id }}";
+    const countrySelect = document.getElementById('country');
     const deptSelect = document.getElementById('department');
     const citySelect = document.getElementById('city');
-    let locationsData = [];
+    let locationsData = { departments: [], countries: [] };
 
     document.addEventListener('DOMContentLoaded', async () => {
         try {
-            // 1. Cargar Ubicaciones
+            // 1. Cargar Ubicaciones (Países, Deptos, Ciudades)
             const locResponse = await fetch('{% url "api_locations" %}');
             if (locResponse.ok) {
                 locationsData = await locResponse.json();
+                populateCountries();
                 populateDepartments();
             }
 
@@ -252,14 +265,39 @@
         }
     });
 
-    function populateDepartments() {
-        locationsData.forEach(dept => {
+    function populateCountries() {
+        locationsData.countries.forEach(country => {
             const option = document.createElement('option');
-            option.value = dept.id;
-            option.textContent = dept.name;
-            deptSelect.appendChild(option);
+            option.value = country.id;
+            option.textContent = country.name;
+            countrySelect.appendChild(option);
         });
     }
+
+    function populateDepartments(selectedId = null) {
+        const countryId = countrySelect.value;
+        deptSelect.innerHTML = '<option value="">Seleccione Departamento</option>';
+        citySelect.innerHTML = '<option value="">Seleccione Ciudad</option>';
+        citySelect.disabled = true;
+        citySelect.classList.add('bg-gray-100', 'text-gray-500');
+
+        if (countryId) {
+            const filteredDepts = locationsData.departments.filter(d => d.country_id === countryId);
+            filteredDepts.forEach(dept => {
+                const option = document.createElement('option');
+                option.value = dept.id;
+                option.textContent = dept.name;
+                if (selectedId && dept.id === parseInt(selectedId)) {
+                    option.selected = true;
+                }
+                deptSelect.appendChild(option);
+            });
+        }
+    }
+
+    countrySelect.addEventListener('change', () => {
+        populateDepartments();
+    });
 
     deptSelect.addEventListener('change', (e) => {
         updateCities(parseInt(e.target.value));
@@ -271,13 +309,13 @@
         citySelect.classList.add('bg-gray-100', 'text-gray-500');
 
         if (deptId) {
-            const dept = locationsData.find(d => d.id === deptId);
+            const dept = locationsData.departments.find(d => d.id === deptId);
             if (dept && dept.cities) {
                 dept.cities.forEach(city => {
                     const option = document.createElement('option');
                     option.value = city.id;
                     option.textContent = city.name;
-                    if (selectedCityId && city.id === selectedCityId) {
+                    if (selectedCityId && city.id === parseInt(selectedCityId)) {
                         option.selected = true;
                     }
                     citySelect.appendChild(option);
@@ -304,10 +342,15 @@
         document.getElementById('locality').value = c.location.locality || '';
         document.getElementById('postal_zone').value = c.location.postal_zone || '';
 
-        // Pre-selección de Depto y Ciudad
-        if (c.department_id) {
-            deptSelect.value = c.department_id;
-            updateCities(c.department_id, c.city_id);
+        // Pre-selección de País, Depto y Ciudad
+        if (c.country_id) {
+            countrySelect.value = c.country_id;
+            populateDepartments(c.department_id);
+            if (c.department_id) {
+                updateCities(c.department_id, c.city_id);
+            }
+        } else {
+            populateDepartments();
         }
     }
 
@@ -330,6 +373,7 @@
             phone_1: formData.get('phone_1'),
             phone_2: formData.get('phone_2'),
             website: formData.get('website'),
+            country_id: formData.get('country_id'),
             location: {
                 address: formData.get('address'),
                 city: formData.get('city'),

@@ -1,5 +1,13 @@
 from django.contrib import admin
-from infrastructure.apps.customers.models import ORMCustomer, Department, City
+from infrastructure.apps.customers.models import ORMCustomer, Department, City, Country
+
+
+# --- Custom Admin for Country ---
+@admin.register(Country)
+class CountryAdmin(admin.ModelAdmin):
+    list_display = ("id", "name")
+    search_fields = ("name",)
+    ordering = ("name",)
 
 
 # --- Custom Admin for Department ---
@@ -49,7 +57,16 @@ class CustomerAdmin(admin.ModelAdmin):
         ("Contact", {"fields": ("customer_email", "phone_1", "phone_2", "website")}),
         (
             "Location",
-            {"fields": ("city", "address", "neighborhood", "locality", "postal_zone")},
+            {
+                "fields": (
+                    "country",
+                    "city",
+                    "address",
+                    "neighborhood",
+                    "locality",
+                    "postal_zone",
+                )
+            },
         ),
     )
 

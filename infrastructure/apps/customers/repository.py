@@ -1,9 +1,15 @@
 from typing import List, Optional
 from uuid import UUID
 from core.domain.entities import Customer
-from core.domain.value_objects import IdType, LocationInfo, DepartmentInfo, CityInfo
+from core.domain.value_objects import (
+    IdType,
+    LocationInfo,
+    DepartmentInfo,
+    CityInfo,
+    CountryInfo,
+)
 from core.interfaces.repositories import CustomerRepository, LocationRepository
-from infrastructure.apps.customers.models import ORMCustomer, City, Department
+from infrastructure.apps.customers.models import ORMCustomer, City, Department, Country
 
 
 class DjangoCustomerRepository(CustomerRepository):
@@ -45,6 +51,7 @@ class DjangoCustomerRepository(CustomerRepository):
                 "neighborhood": customer.location.neighborhood,
                 "locality": customer.location.locality,
                 "postal_zone": customer.location.postal_zone,
+                "country_id": customer.country_id,
                 "user_id": customer.user_id,
                 "is_active": customer.is_active,
             },
@@ -54,7 +61,7 @@ class DjangoCustomerRepository(CustomerRepository):
     def list_all(self) -> list[Customer]:
         # Implementar mapeo inverso ORM -> Entity
         orm_customers = ORMCustomer.objects.select_related(
-            "city", "city__department"
+            "city", "city__department", "country"
         ).filter(is_active=True)
         return [self._to_entity(orm_c) for orm_c in orm_customers]
 
@@ -68,7 +75,6 @@ class DjangoCustomerRepository(CustomerRepository):
             neighborhood=orm_c.neighborhood,
             locality=orm_c.locality,
             postal_zone=orm_c.postal_zone,
-            country=orm_c.country,
         )
 
         return Customer(
@@ -87,6 +93,7 @@ class DjangoCustomerRepository(CustomerRepository):
             location=loc,
             city_id=orm_c.city_id,
             department_id=orm_c.city.department_id,
+            country_id=orm_c.country_id,
             is_active=orm_c.is_active,
             created_at=orm_c.created_at,
             modified_at=orm_c.modified_at,
@@ -94,7 +101,7 @@ class DjangoCustomerRepository(CustomerRepository):
 
     def get_by_id(self, customer_id: UUID) -> Optional[Customer]:
         orm_c = (
-            ORMCustomer.objects.select_related("city", "city__department")
+            ORMCustomer.objects.select_related("city", "city__department", "country")
             .filter(id=customer_id)
             .first()
         )
@@ -108,15 +115,30 @@ class DjangoCustomerRepository(CustomerRepository):
 
 
 class DjangoLocationRepository(LocationRepository):
-    def list_departments(self) -> List[DepartmentInfo]:
-        departments = (
-            Department.objects.prefetch_related("city_set").all().order_by("name")
-        )
+    def list_countries(self) -> List[CountryInfo]:
+        countries = Country.objects.all().order_by("name")
+        return [CountryInfo(id=c.id, name=c.name) for c in countries]
+
+    def list_departments(
+        self, country_id: Optional[str] = None
+    ) -> List[DepartmentInfo]:
+        qs = Department.objects.prefetch_related("city_set").all()
+        if country_id:
+            qs = qs.filter(country_id=country_id)
+
+        departments = qs.order_by("name")
         result = []
         for dept in departments:
             cities = [
                 CityInfo(id=city.id, name=city.name)
                 for city in dept.city_set.all().order_by("name")
             ]
-            result.append(DepartmentInfo(id=dept.id, name=dept.name, cities=cities))
+            result.append(
+                DepartmentInfo(
+                    id=dept.id,
+                    name=dept.name,
+                    country_id=dept.country_id,
+                    cities=cities,
+                )
+            )
         return result

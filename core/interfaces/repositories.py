@@ -1,8 +1,8 @@
 from abc import ABC, abstractmethod
 from core.domain.entities import User, Customer
-from core.domain.value_objects import DepartmentInfo
+from core.domain.value_objects import DepartmentInfo, CountryInfo
 from uuid import UUID
-from typing import Optional
+from typing import Optional, List
 
 
 class UserRepository(ABC):
@@ -39,6 +39,13 @@ class CustomerRepository(ABC):
 
 class LocationRepository(ABC):
     @abstractmethod
-    def list_departments(self) -> list["DepartmentInfo"]:
+    def list_countries(self) -> List[CountryInfo]:
+        """Lists all countries."""
+        pass
+
+    @abstractmethod
+    def list_departments(
+        self, country_id: Optional[str] = None
+    ) -> List[DepartmentInfo]:
         """Lists all departments with their cities."""
         pass

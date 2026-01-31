@@ -73,6 +73,7 @@ class Customer:
     # IDs de infraestructura (opcionales para el dominio, útiles para el mapeo)
     city_id: Optional[int] = None
     department_id: Optional[int] = None
+    country_id: Optional[str] = None
 
     # Opcionales
     first_name: str = ""

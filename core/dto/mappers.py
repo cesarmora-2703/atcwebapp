@@ -42,11 +42,12 @@ class EntityToDTOMapper:
             city_display=f"{customer.location.city}, {customer.location.department}",
             is_active=customer.is_active,
             created_at=customer.created_at.isoformat() if customer.created_at else None,
-            modified_at=customer.modified_at.isoformat()
-            if customer.modified_at
-            else None,
+            modified_at=(
+                customer.modified_at.isoformat() if customer.modified_at else None
+            ),
             city_id=customer.city_id,
             department_id=customer.department_id,
+            country_id=customer.country_id,
         )
 
     @staticmethod
@@ -89,6 +90,7 @@ class RequestToEntityMapper:
             "phone_1": dto.phone_1,
             "phone_2": dto.phone_2,
             "website": dto.website,
+            "country_id": dto.country_id,
         }
 
         # Handle location data
@@ -102,7 +104,6 @@ class RequestToEntityMapper:
                         "neighborhood": dto.location.neighborhood,
                         "locality": dto.location.locality,
                         "postal_zone": dto.location.postal_zone,
-                        "country": dto.location.country,
                     }
                 }
             )

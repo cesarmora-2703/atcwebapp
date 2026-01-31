@@ -3,12 +3,25 @@ import uuid
 
 
 # --- Modelos Auxiliares Geográficos ---
+class Country(models.Model):
+    id = models.CharField(
+        primary_key=True, max_length=5, help_text="ISO Country Code (e.g. CO, ES)"
+    )
+    name = models.CharField(max_length=100)
+
+    def __str__(self):
+        return self.name
+
+
 class Department(models.Model):
+    country = models.ForeignKey(
+        Country, on_delete=models.CASCADE, related_name="departments"
+    )
     name = models.CharField(max_length=100)
     # Ejemplo: 'Antioquia', 'Cundinamarca'
 
     def __str__(self):
-        return self.name
+        return f"{self.name} ({self.country.id})"
 
 
 class City(models.Model):
@@ -67,7 +80,7 @@ class ORMCustomer(models.Model):
     neighborhood = models.CharField(max_length=100, blank=True)  # Barrio
     locality = models.CharField(max_length=100, blank=True)  # Localidad
     postal_zone = models.CharField(max_length=20, blank=True)
-    country = models.CharField(max_length=50, default="Colombia", editable=False)
+    country = models.ForeignKey(Country, on_delete=models.PROTECT)
 
     # Estado y Auditoría
     is_active = models.BooleanField(default=True)

@@ -21,26 +21,21 @@ class CreateCustomerUseCase:
         loc = LocationInfo(
             address=loc_data["address"],
             city=loc_data["city"],
-            department=loc_data.get(
-                "department", ""
-            ),  # Puede no venir si enviamos ID de ciudad
+            department=loc_data.get("department", ""),
             neighborhood=loc_data.get("neighborhood", ""),
             locality=loc_data.get("locality", ""),
             postal_zone=loc_data.get("postal_zone", ""),
-            country="Colombia",
         )
 
         customer = Customer(
             id=uuid.uuid4(),
-            user_id=uuid.UUID(data["user_id"]),  # Required: link to User
-            id_type=IdType(data["id_type"]),  # Convierte string a Enum
+            user_id=uuid.UUID(data["user_id"]),
+            id_type=IdType(data["id_type"]),
             id_number=data["id_number"],
             first_name=data.get("first_name", ""),
             last_name=data.get("last_name", ""),
             company_name=data.get("company_name", ""),
-            customer_email=data.get(
-                "customer_email", data.get("email", "")
-            ),  # Backward compat
+            customer_email=data.get("customer_email", data.get("email", "")),
             billing_email=data.get(
                 "billing_email", data.get("customer_email", data.get("email", ""))
             ),
@@ -48,6 +43,7 @@ class CreateCustomerUseCase:
             phone_2=data.get("phone_2", ""),
             website=data.get("website", ""),
             location=loc,
+            country_id=data.get("country_id"),
             is_active=True,
         )
 
@@ -104,6 +100,8 @@ class UpdateCustomerUseCase:
             customer.phone_2 = data["phone_2"]
         if "website" in data:
             customer.website = data["website"]
+        if "country_id" in data:
+            customer.country_id = data["country_id"]
 
         if "location" in data or any(
             k in data

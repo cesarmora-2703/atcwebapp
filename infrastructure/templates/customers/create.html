@@ -139,16 +139,19 @@
             </div>
 
             <div class="grid grid-cols-1 gap-y-6 gap-x-4 sm:grid-cols-6">
-                <!-- Dirección -->
-                <div class="sm:col-span-6">
-                    <label for="address" class="block text-sm font-medium text-gray-700"> Dirección </label>
+                <!-- País -->
+                <div class="sm:col-span-2">
+                    <label for="country" class="block text-sm font-medium text-gray-700"> País </label>
                     <div class="mt-1">
-                        <input type="text" name="address" id="address" required
-                            class="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                        <select id="country" name="country_id" required
+                            class="block w-full py-2 px-3 border border-gray-300 bg-white rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                            <option value="">Seleccione País</option>
+                            <!-- Se llena vía JS -->
+                        </select>
                     </div>
                 </div>
 
-                <!-- Departamento (Nuevo Dropdown) -->
+                <!-- Departamento -->
                 <div class="sm:col-span-2">
                     <label for="department" class="block text-sm font-medium text-gray-700"> Departamento </label>
                     <div class="mt-1">
@@ -160,7 +163,7 @@
                     </div>
                 </div>
 
-                <!-- Ciudad (Dropdown Dependiente) -->
+                <!-- Ciudad -->
                 <div class="sm:col-span-2">
                     <label for="city" class="block text-sm font-medium text-gray-700"> Ciudad </label>
                     <div class="mt-1">
@@ -169,6 +172,15 @@
                             <option value="">Seleccione Ciudad</option>
                             <!-- Se llena vía JS -->
                         </select>
+                    </div>
+                </div>
+
+                <!-- Dirección -->
+                <div class="sm:col-span-6">
+                    <label for="address" class="block text-sm font-medium text-gray-700"> Dirección </label>
+                    <div class="mt-1">
+                        <input type="text" name="address" id="address" required
+                            class="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
                     </div>
                 </div>
 
@@ -222,9 +234,10 @@
 {% block extra_js %}
 <script>
     // --- Lógica para Departamentos y Ciudades ---
+    const countrySelect = document.getElementById('country');
     const deptSelect = document.getElementById('department');
     const citySelect = document.getElementById('city');
-    let locationsData = []; // Cache local
+    let locationsData = { departments: [], countries: [] };
 
     // 1. Cargar datos al iniciar
     document.addEventListener('DOMContentLoaded', async () => {
@@ -232,6 +245,7 @@
             const response = await fetch('{% url "api_locations" %}');
             if (response.ok) {
                 locationsData = await response.json();
+                populateCountries();
                 populateDepartments();
             } else {
                 console.error('Error fetching locations');
@@ -241,16 +255,39 @@
         }
     });
 
-    function populateDepartments() {
-        locationsData.forEach(dept => {
+    function populateCountries() {
+        locationsData.countries.forEach(country => {
             const option = document.createElement('option');
-            option.value = dept.id;
-            option.textContent = dept.name;
-            deptSelect.appendChild(option);
+            option.value = country.id;
+            option.textContent = country.name;
+            countrySelect.appendChild(option);
         });
     }
 
-    // 2. Evento cambio de Departamento
+    function populateDepartments() {
+        const countryId = countrySelect.value;
+        deptSelect.innerHTML = '<option value="">Seleccione Departamento</option>';
+        citySelect.innerHTML = '<option value="">Seleccione Ciudad</option>';
+        citySelect.disabled = true;
+        citySelect.classList.add('bg-gray-100', 'text-gray-500');
+
+        if (countryId) {
+            const filteredDepts = locationsData.departments.filter(d => d.country_id === countryId);
+            filteredDepts.forEach(dept => {
+                const option = document.createElement('option');
+                option.value = dept.id;
+                option.textContent = dept.name;
+                deptSelect.appendChild(option);
+            });
+        }
+    }
+
+    // 2. Evento cambio de País
+    countrySelect.addEventListener('change', () => {
+        populateDepartments();
+    });
+
+    // 3. Evento cambio de Departamento
     deptSelect.addEventListener('change', () => {
         const deptId = parseInt(deptSelect.value);
         citySelect.innerHTML = '<option value="">Seleccione Ciudad</option>'; // Limpiar
@@ -258,7 +295,7 @@
         citySelect.classList.add('bg-gray-100', 'text-gray-500');
 
         if (deptId) {
-            const dept = locationsData.find(d => d.id === deptId);
+            const dept = locationsData.departments.find(d => d.id === deptId);
             if (dept && dept.cities) {
                 dept.cities.forEach(city => {
                     const option = document.createElement('option');
@@ -291,6 +328,7 @@
             phone_1: formData.get('phone_1'),
             phone_2: formData.get('phone_2'),
             website: formData.get('website'),
+            country_id: formData.get('country_id'),
             location: {
                 address: formData.get('address'),
                 city: formData.get('city'),

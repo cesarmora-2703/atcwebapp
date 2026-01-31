@@ -48,7 +48,6 @@ class LocationInfo:
     address: str
     city: str  # Podría ser un ID o nombre
     department: str
-    country: str = "Colombia"
     postal_zone: str = ""
     neighborhood: str = ""  # Barrio
     locality: str = ""  # Localidad
@@ -61,7 +60,15 @@ class CityInfo:
 
 
 @dataclass(frozen=True)
+class CountryInfo:
+    id: str  # Código del país (e.g., 'CO', 'ES')
+    name: str
+    departments: List["DepartmentInfo"] = field(default_factory=list)
+
+
+@dataclass(frozen=True)
 class DepartmentInfo:
     id: int
     name: str
+    country_id: Optional[str] = None
     cities: List[CityInfo] = field(default_factory=list)

@@ -15,7 +15,6 @@ class LocationDTO(BaseRequestDTO, ValidationMixin):
     neighborhood: str = ""
     locality: str = ""
     postal_zone: str = ""
-    country: str = "Colombia"
 
     def validate(self) -> None:
         self.validate_required_string(self.address, "address", 255)
@@ -45,6 +44,7 @@ class CreateCustomerRequestDTO(BaseRequestDTO, ValidationMixin):
     neighborhood: str = ""
     locality: str = ""
     postal_zone: str = ""
+    country_id: Optional[str] = None
 
     def validate(self) -> None:
         self.validate_uuid(self.user_id, "user_id")
@@ -96,6 +96,7 @@ class UpdateCustomerRequestDTO(BaseRequestDTO, ValidationMixin):
     neighborhood: Optional[str] = None
     locality: Optional[str] = None
     postal_zone: Optional[str] = None
+    country_id: Optional[str] = None
 
     def validate(self) -> None:
         if self.id_type:
@@ -148,6 +149,7 @@ class CustomerResponseDTO(BaseResponseDTO):
     modified_at: Optional[str] = None
     city_id: Optional[int] = None
     department_id: Optional[int] = None
+    country_id: Optional[str] = None
 
     def validate(self) -> None:
         self.validate_uuid(self.id, "id")

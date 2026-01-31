@@ -1,0 +1,163 @@
+[
+  {
+    "model": "customers.country",
+    "pk": "AR",
+    "fields": {
+      "name": "Argentina"
+    }
+  },
+  {
+    "model": "customers.country",
+    "pk": "BO",
+    "fields": {
+      "name": "Bolivia"
+    }
+  },
+  {
+    "model": "customers.country",
+    "pk": "BR",
+    "fields": {
+      "name": "Brasil"
+    }
+  },
+  {
+    "model": "customers.country",
+    "pk": "CL",
+    "fields": {
+      "name": "Chile"
+    }
+  },
+  {
+    "model": "customers.country",
+    "pk": "CO",
+    "fields": {
+      "name": "Colombia"
+    }
+  },
+  {
+    "model": "customers.country",
+    "pk": "CR",
+    "fields": {
+      "name": "Costa Rica"
+    }
+  },
+  {
+    "model": "customers.country",
+    "pk": "CU",
+    "fields": {
+      "name": "Cuba"
+    }
+  },
+  {
+    "model": "customers.country",
+    "pk": "DO",
+    "fields": {
+      "name": "República Dominicana"
+    }
+  },
+  {
+    "model": "customers.country",
+    "pk": "EC",
+    "fields": {
+      "name": "Ecuador"
+    }
+  },
+  {
+    "model": "customers.country",
+    "pk": "SV",
+    "fields": {
+      "name": "El Salvador"
+    }
+  },
+  {
+    "model": "customers.country",
+    "pk": "ES",
+    "fields": {
+      "name": "España"
+    }
+  },
+  {
+    "model": "customers.country",
+    "pk": "GT",
+    "fields": {
+      "name": "Guatemala"
+    }
+  },
+  {
+    "model": "customers.country",
+    "pk": "HN",
+    "fields": {
+      "name": "Honduras"
+    }
+  },
+  {
+    "model": "customers.country",
+    "pk": "MX",
+    "fields": {
+      "name": "México"
+    }
+  },
+  {
+    "model": "customers.country",
+    "pk": "NI",
+    "fields": {
+      "name": "Nicaragua"
+    }
+  },
+  {
+    "model": "customers.country",
+    "pk": "PA",
+    "fields": {
+      "name": "Panamá"
+    }
+  },
+  {
+    "model": "customers.country",
+    "pk": "PY",
+    "fields": {
+      "name": "Paraguay"
+    }
+  },
+  {
+    "model": "customers.country",
+    "pk": "PE",
+    "fields": {
+      "name": "Perú"
+    }
+  },
+  {
+    "model": "customers.country",
+    "pk": "PR",
+    "fields": {
+      "name": "Puerto Rico"
+    }
+  },
+  {
+    "model": "customers.country",
+    "pk": "UY",
+    "fields": {
+      "name": "Uruguay"
+    }
+  },
+  {
+    "model": "customers.country",
+    "pk": "VE",
+    "fields": {
+      "name": "Venezuela"
+    }
+  },
+  {
+    "model": "customers.country",
+    "pk": "US",
+    "fields": {
+      "name": "Estados Unidos"
+    }
+  },
+  {
+    "model": "customers.country",
+    "pk": "CA",
+    "fields": {
+      "name": "Canadá"
+    }
+  }
+]
