@@ -1,0 +1,98 @@
+[
+  {
+    "model": "customers.department",
+    "pk": 34,
+    "fields": {
+      "country": "MX",
+      "name": "Ciudad de México"
+    }
+  },
+  {
+    "model": "customers.department",
+    "pk": 35,
+    "fields": {
+      "country": "MX",
+      "name": "Jalisco"
+    }
+  },
+  {
+    "model": "customers.department",
+    "pk": 36,
+    "fields": {
+      "country": "MX",
+      "name": "Nuevo León"
+    }
+  },
+  {
+    "model": "customers.department",
+    "pk": 37,
+    "fields": {
+      "country": "ES",
+      "name": "Madrid"
+    }
+  },
+  {
+    "model": "customers.department",
+    "pk": 38,
+    "fields": {
+      "country": "ES",
+      "name": "Barcelona"
+    }
+  },
+  {
+    "model": "customers.department",
+    "pk": 39,
+    "fields": {
+      "country": "ES",
+      "name": "Valencia"
+    }
+  },
+  {
+    "model": "customers.city",
+    "pk": 48,
+    "fields": {
+      "department": 34,
+      "name": "Ciudad de México"
+    }
+  },
+  {
+    "model": "customers.city",
+    "pk": 49,
+    "fields": {
+      "department": 35,
+      "name": "Guadalajara"
+    }
+  },
+  {
+    "model": "customers.city",
+    "pk": 50,
+    "fields": {
+      "department": 36,
+      "name": "Monterrey"
+    }
+  },
+  {
+    "model": "customers.city",
+    "pk": 51,
+    "fields": {
+      "department": 37,
+      "name": "Madrid"
+    }
+  },
+  {
+    "model": "customers.city",
+    "pk": 52,
+    "fields": {
+      "department": 38,
+      "name": "Barcelona"
+    }
+  },
+  {
+    "model": "customers.city",
+    "pk": 53,
+    "fields": {
+      "department": 39,
+      "name": "Valencia"
+    }
+  }
+]
