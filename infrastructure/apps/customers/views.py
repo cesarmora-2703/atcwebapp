@@ -3,6 +3,7 @@ from django.contrib.auth.mixins import LoginRequiredMixin
 from django.http import JsonResponse
 from django.views import View
 import json
+import math
 
 # Core Imports
 from infrastructure.apps.customers.repository import DjangoCustomerRepository
@@ -134,35 +135,58 @@ class CustomerListApiView(View):
             return JsonResponse({"error": "Unauthorized"}, status=401)
 
         try:
-            use_case = Container.list_customers_use_case()
-            customers = use_case.execute()
+            page = int(request.GET.get("page", 1))
+            limit = int(request.GET.get("limit", 7))
 
-            # Serialización Manual (Entidad -> Dict -> JSON)
-            # No usamos DRF Serializers para no acoplar, usamos Python nativo.
-            data = []
+            use_case = Container.list_customers_use_case()
+            customers, total_count = use_case.execute(page=page, limit=limit)
+
+            # Serialización Manual
+            results = []
             for c in customers:
                 c_dict = asdict(c)
-                # Ajustes para datos que no son serializables por defecto (Enum, UUID)
                 c_dict["id"] = str(c.id)
-                c_dict["user_id"] = str(c.user_id)  # Nuevo: incluir user_id
+                c_dict["user_id"] = str(c.user_id)
                 c_dict["id_type"] = c.id_type.value
-                # Aplanamos location para facilitar mostrarlo en tabla
                 c_dict["city_display"] = f"{c.location.city}, {c.location.department}"
-                # Asegurar que los emails estén presentes con los nombres correctos
                 c_dict["customer_email"] = c.customer_email
                 c_dict["billing_email"] = c.billing_email
                 c_dict["website"] = c.website
                 c_dict["is_active"] = c.is_active
-                # Convert timestamps to ISO format if they exist
                 c_dict["created_at"] = (
                     c.created_at.isoformat() if c.created_at else None
                 )
                 c_dict["modified_at"] = (
                     c.modified_at.isoformat() if c.modified_at else None
                 )
-                data.append(c_dict)
+                results.append(c_dict)
 
-            return JsonResponse(data, safe=False)
+            # Construir respuesta estilo DRF
+            host = request.get_host()
+            scheme = request.scheme
+            base_url = f"{scheme}://{host}{request.path}"
+
+            next_page = None
+            if (page * limit) < total_count:
+                next_page = f"{base_url}?page={page + 1}&limit={limit}"
+
+            prev_page = None
+            if page > 1:
+                prev_page = f"{base_url}?page={page - 1}&limit={limit}"
+
+            # Calcular metadata de páginas
+            total_pages = math.ceil(total_count / limit)
+
+            return JsonResponse(
+                {
+                    "count": total_count,
+                    "next": next_page,
+                    "previous": prev_page,
+                    "results": results,
+                    "current_page": page,
+                    "total_pages": total_pages,
+                }
+            )
         except Exception as e:
             return JsonResponse({"error": str(e)}, status=500)
 
@@ -195,6 +219,16 @@ class CustomerDetailApiView(View):
             return JsonResponse({"error": str(e)}, status=404)
         except Exception as e:
             return JsonResponse({"error": str(e)}, status=500)
+
+
+class CustomerDetailPageView(LoginRequiredMixin, TemplateView):
+    template_name = "customers/detail.html"
+    login_url = reverse_lazy("page_login")
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["customer_id"] = self.kwargs.get("customer_id")
+        return context
 
 
 class CustomerEditPageView(LoginRequiredMixin, TemplateView):

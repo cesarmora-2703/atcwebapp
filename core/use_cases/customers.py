@@ -54,9 +54,9 @@ class ListCustomersUseCase:
     def __init__(self, repo: CustomerRepository):
         self.repo = repo
 
-    def execute(self) -> List[Customer]:
-        # Aquí podrías aplicar filtros o lógica de negocio extra antes de retornar
-        return self.repo.list_all()
+    def execute(self, page: int = 1, limit: int = 7) -> tuple[List[Customer], int]:
+        offset = (page - 1) * limit
+        return self.repo.list_paginated(limit, offset)
 
 
 class GetCustomerUseCase:

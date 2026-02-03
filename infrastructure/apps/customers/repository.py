@@ -58,12 +58,13 @@ class DjangoCustomerRepository(CustomerRepository):
         )
         return customer  # Retornamos la entidad pura
 
-    def list_all(self) -> list[Customer]:
-        # Implementar mapeo inverso ORM -> Entity
-        orm_customers = ORMCustomer.objects.select_related(
+    def list_paginated(self, limit: int, offset: int) -> tuple[list[Customer], int]:
+        qs = ORMCustomer.objects.select_related(
             "city", "city__department", "country"
         ).filter(is_active=True)
-        return [self._to_entity(orm_c) for orm_c in orm_customers]
+        total_count = qs.count()
+        orm_customers = qs.order_by("-created_at")[offset : offset + limit]
+        return [self._to_entity(orm_c) for orm_c in orm_customers], total_count
 
     def _to_entity(self, orm_c: ORMCustomer) -> Customer:
         """Helper privado para mapear ORM -> Entidad"""

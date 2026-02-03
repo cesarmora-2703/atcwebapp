@@ -25,7 +25,7 @@ class CustomerRepository(ABC):
         pass
 
     @abstractmethod
-    def list_all(self) -> list[Customer]:
+    def list_paginated(self, limit: int, offset: int) -> tuple[list[Customer], int]:
         pass
 
     @abstractmethod

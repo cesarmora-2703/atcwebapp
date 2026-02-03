@@ -9,6 +9,7 @@ from .views import (
     CustomerUpdateApiView,
     CustomerDeleteApiView,
     CustomerDetailApiView,
+    CustomerDetailPageView,
 )
 
 
@@ -20,6 +21,11 @@ urlpatterns = [
         "edit/<uuid:customer_id>/",
         CustomerEditPageView.as_view(),
         name="customer_edit_page",
+    ),
+    path(
+        "detail/<uuid:customer_id>/",
+        CustomerDetailPageView.as_view(),
+        name="customer_detail_page",
     ),
     # API
     path(
