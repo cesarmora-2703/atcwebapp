@@ -234,158 +234,16 @@
 {% endblock %}
 
 {% block extra_js %}
+<!-- Módulos de JavaScript para formulario de clientes -->
+<script src="{% static 'js/features/locations.js' %}"></script>
+<script src="{% static 'js/features/customer-form.js' %}"></script>
+
+<!-- Configuración específica de esta página -->
 <script>
-    const customerId = "{{ customer_id }}";
-    const countrySelect = document.getElementById('country');
-    const deptSelect = document.getElementById('department');
-    const citySelect = document.getElementById('city');
-    let locationsData = { departments: [], countries: [] };
-
-    document.addEventListener('DOMContentLoaded', async () => {
-        try {
-            // 1. Cargar Ubicaciones (Países, Deptos, Ciudades)
-            const locResponse = await fetch('{% url "api_locations" %}');
-            if (locResponse.ok) {
-                locationsData = await locResponse.json();
-                populateCountries();
-                populateDepartments();
-            }
-
-            // 2. Cargar Datos del Cliente
-            const custResponse = await fetch(`/customers/api/customers/detail/${customerId}/`);
-            if (custResponse.ok) {
-                const customer = await custResponse.json();
-                fillForm(customer);
-            } else {
-                const data = await custResponse.json();
-                showError(data.error || "No se pudo cargar la información del cliente.");
-            }
-        } catch (error) {
-            console.error('Error:', error);
-            showError("Ocurrió un error al cargar los datos.");
-        }
-    });
-
-    function populateCountries() {
-        locationsData.countries.forEach(country => {
-            const option = document.createElement('option');
-            option.value = country.id;
-            option.textContent = country.name;
-            countrySelect.appendChild(option);
-        });
-    }
-
-    function populateDepartments(selectedId = null) {
-        const countryId = countrySelect.value;
-        deptSelect.innerHTML = '<option value="">Seleccione Departamento</option>';
-        citySelect.innerHTML = '<option value="">Seleccione Ciudad</option>';
-        citySelect.disabled = true;
-        citySelect.classList.add('bg-gray-100', 'text-gray-500');
-
-        if (countryId) {
-            const filteredDepts = locationsData.departments.filter(d => d.country_id === countryId);
-            filteredDepts.forEach(dept => {
-                const option = document.createElement('option');
-                option.value = dept.id;
-                option.textContent = dept.name;
-                if (selectedId && dept.id === parseInt(selectedId)) {
-                    option.selected = true;
-                }
-                deptSelect.appendChild(option);
-            });
-        }
-    }
-
-    countrySelect.addEventListener('change', () => {
-        populateDepartments();
-    });
-
-    deptSelect.addEventListener('change', (e) => {
-        updateCities(parseInt(e.target.value));
-    });
-
-    function updateCities(deptId, selectedCityId = null) {
-        citySelect.innerHTML = '<option value="">Seleccione Ciudad</option>';
-        citySelect.disabled = true;
-        citySelect.classList.add('bg-gray-100', 'text-gray-500');
-
-        if (deptId) {
-            const dept = locationsData.departments.find(d => d.id === deptId);
-            if (dept && dept.cities) {
-                dept.cities.forEach(city => {
-                    const option = document.createElement('option');
-                    option.value = city.id;
-                    option.textContent = city.name;
-                    if (selectedCityId && city.id === parseInt(selectedCityId)) {
-                        option.selected = true;
-                    }
-                    citySelect.appendChild(option);
-                });
-                citySelect.disabled = false;
-                citySelect.classList.remove('bg-gray-100', 'text-gray-500');
-            }
-        }
-    }
-
-    function fillForm(c) {
-        document.getElementById('id_type').value = c.id_type;
-        document.getElementById('id_number').value = c.id_number;
-        document.getElementById('first_name').value = c.first_name || '';
-        document.getElementById('last_name').value = c.last_name || '';
-        document.getElementById('company_name').value = c.company_name || '';
-        document.getElementById('customer_email').value = c.customer_email;
-        document.getElementById('billing_email').value = c.billing_email || '';
-        document.getElementById('website').value = c.website || '';
-        document.getElementById('phone_1').value = c.phone_1;
-        document.getElementById('phone_2').value = c.phone_2 || '';
-        document.getElementById('address').value = c.location.address;
-        document.getElementById('neighborhood').value = c.location.neighborhood || '';
-        document.getElementById('locality').value = c.location.locality || '';
-        document.getElementById('postal_zone').value = c.location.postal_zone || '';
-
-        // Pre-selección de País, Depto y Ciudad
-        if (c.country_id) {
-            countrySelect.value = c.country_id;
-            populateDepartments(c.department_id);
-            if (c.department_id) {
-                updateCities(c.department_id, c.city_id);
-            }
-        } else {
-            populateDepartments();
-        }
-    }
-
-    function showError(msg) {
-        const errDiv = document.getElementById('formError');
-        errDiv.textContent = msg;
-        errDiv.classList.remove('hidden');
-    }
-
-    document.getElementById('editCustomerForm').addEventListener('submit', function (e) {
-        e.preventDefault();
-        const formData = new FormData(this);
-        const data = {
-            id_type: formData.get('id_type'),
-            first_name: formData.get('first_name'),
-            last_name: formData.get('last_name'),
-            company_name: formData.get('company_name'),
-            customer_email: formData.get('customer_email'),
-            billing_email: formData.get('billing_email'),
-            phone_1: formData.get('phone_1'),
-            phone_2: formData.get('phone_2'),
-            website: formData.get('website'),
-            country_id: formData.get('country_id'),
-            location: {
-                address: formData.get('address'),
-                city: formData.get('city'),
-                neighborhood: formData.get('neighborhood'),
-                locality: formData.get('locality'),
-                postal_zone: formData.get('postal_zone')
-            }
-        };
-
-        const updateUrl = `/customers/api/customers/update/${customerId}/`;
-        postData(updateUrl, data, 'formError', '{% url "customer_list_page" %}');
-    });
+    window.PAGE_CONFIG = {
+        mode: 'edit',
+        formId: 'editCustomerForm',
+        customerId: "{{ customer_id }}"
+    };
 </script>
 {% endblock %}

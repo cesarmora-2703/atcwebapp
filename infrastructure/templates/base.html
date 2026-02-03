@@ -23,126 +23,42 @@
         </div>
     </footer>
 
+    <!-- ============================================ -->
+    <!-- CONFIGURACIÓN GLOBAL DE LA APLICACIÓN -->
+    <!-- ============================================ -->
+    <!-- Este es el ÚNICO bloque <script> permitido en templates -->
+    <!-- Inyecta URLs de Django para ser usadas por archivos .js externos -->
     <script>
-        function getCookie(name) {
-            let cookieValue = null;
-            if (document.cookie && document.cookie !== '') {
-                const cookies = document.cookie.split(';');
-                for (let i = 0; i < cookies.length; i++) {
-                    const cookie = cookies[i].trim();
-                    if (cookie.substring(0, name.length + 1) === (name + '=')) {
-                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
-                        break;
-                    }
-                }
-            }
-            return cookieValue;
-        }
-
-        async function postData(url, data, errorElementId, successRedirect) {
-            const btn = document.querySelector('button[type="submit"]');
-            const loader = document.querySelector('.loader');
-            const errorDiv = document.getElementById(errorElementId);
-
-            // UI States
-            if (btn) btn.disabled = true;
-            if (loader) loader.style.display = 'inline-block';
-            if (errorDiv) {
-                errorDiv.classList.add('hidden');
-                errorDiv.innerText = '';
-            }
-
-            try {
-                const response = await fetch(url, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'X-CSRFToken': getCookie('csrftoken')
-                    },
-                    body: JSON.stringify(data),
-                    redirect: 'manual' // Importante para manejar nosotros la redirección
-                });
-
-                const result = await response.json();
-
-                if (response.ok) {
-                    if (successRedirect) {
-                        window.location.href = successRedirect;
-                    } else {
-                        // Caso registro o recuperar password
-                        alert(result.message || 'Success!');
-                        if (url.includes('register')) window.location.href = '{% url "page_login" %}'; // Ir al login
-                    }
-                } else {
-                    if (errorDiv) {
-                        errorDiv.innerText = result.error || 'Something went wrong';
-                        errorDiv.classList.remove('hidden');
-                    } else {
-                        alert(result.error || 'Something went wrong');
-                    }
-                }
-            } catch (error) {
-                console.error(error);
-                if (errorDiv) {
-                    errorDiv.innerText = 'Network Error';
-                    errorDiv.classList.remove('hidden');
-                } else {
-                    alert('Network Error');
-                }
-            } finally {
-                if (btn) btn.disabled = false;
-                if (loader) loader.style.display = 'none';
-            }
-        }
-
-        // Lógica de Toggle Menú Móvil
-        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-
-        if (mobileMenuBtn && mobileMenu) {
-            mobileMenuBtn.addEventListener('click', () => {
-                const isExpanded = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
-                mobileMenuBtn.setAttribute('aria-expanded', !isExpanded);
-
-                // Toggle menú visibility
-                mobileMenu.classList.toggle('hidden');
-
-                // Toggle Icons (Hamburger <-> Close)
-                const hamburgerIcon = mobileMenuBtn.querySelector('.hamburger-icon');
-                const closeIcon = mobileMenuBtn.querySelector('.close-icon');
-
-                if (hamburgerIcon && closeIcon) {
-                    hamburgerIcon.classList.toggle('hidden');
-                    closeIcon.classList.toggle('hidden');
-                }
-            });
-        }
-
-        // Lógica de Logout Global (Desktop)
-        const logoutBtn = document.getElementById('logoutBtn');
-        if (logoutBtn) {
-            logoutBtn.addEventListener('click', handleLogout);
-        }
-
-        // Lógica de Logout Móvil
-        const mobileLogoutBtn = document.getElementById('mobileLogoutBtn');
-        if (mobileLogoutBtn) {
-            mobileLogoutBtn.addEventListener('click', handleLogout);
-        }
-
-        async function handleLogout() {
-            try {
-                await fetch('{% url "api_logout" %}', {
-                    method: 'POST',
-                    headers: { 'X-CSRFToken': getCookie('csrftoken') }
-                });
-                window.location.href = '{% url "page_login" %}';
-            } catch (error) {
-                console.error('Logout failed', error);
-                alert('Error cerrando sesión');
-            }
-        }
+        window.APP_CONFIG = {
+            urls: {
+                // Autenticación - Páginas
+                logout: "{% url 'api_logout' %}",
+                login: "{% url 'page_login' %}",
+                dashboard: "{% url 'dashboard' %}",
+                
+                // Autenticación - APIs
+                apiLogin: "{% url 'api_login' %}",
+                apiRegister: "{% url 'api_register' %}",
+                apiPasswordReset: "{% url 'api_password_reset' %}",
+                apiResetConfirm: "{% url 'api_reset_confirm' %}",
+                
+                // Ubicaciones
+                locations: "{% url 'api_locations' %}",
+                
+                // Clientes
+                createCustomer: "{% url 'api_create_customer' %}",
+                customerList: "{% url 'customer_list_page' %}",
+                customerListApi: "{% url 'customer_list_api' %}"
+            },
+            debug: false // Cambiar a true para ver logs en consola
+        };
     </script>
+
+    <!-- Archivo Maestro de JavaScript -->
+    <script src="{% static 'js/app.js' %}"></script>
+
+    <!-- Bloque para scripts específicos de página -->
+
     {% block extra_js %}{% endblock %}
 </body>
 

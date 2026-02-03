@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load static %}
 {% block title %}Registro{% endblock %}
 
 {% block content %}
@@ -60,65 +61,5 @@
 {% endblock %}
 
 {% block extra_js %}
-<script>
-    // Password toggle functionality
-    function setupPasswordToggle(inputId, toggleBtnId, eyeIconId, eyeSlashIconId) {
-        const input = document.getElementById(inputId);
-        const toggleBtn = document.getElementById(toggleBtnId);
-        const eyeIcon = document.getElementById(eyeIconId);
-        const eyeSlashIcon = document.getElementById(eyeSlashIconId);
-
-        toggleBtn.addEventListener('click', function () {
-            if (input.type === 'password') {
-                input.type = 'text';
-                eyeIcon.classList.add('hidden');
-                eyeSlashIcon.classList.remove('hidden');
-            } else {
-                input.type = 'password';
-                eyeIcon.classList.remove('hidden');
-                eyeSlashIcon.classList.add('hidden');
-            }
-        });
-    }
-
-    // Setup password toggles
-    setupPasswordToggle('password', 'togglePassword', 'eyeIcon', 'eyeSlashIcon');
-    setupPasswordToggle('confirmPassword', 'toggleConfirmPassword', 'eyeIconConfirm', 'eyeSlashIconConfirm');
-
-    // Password validation
-    function validatePasswords() {
-        const password = document.getElementById('password').value;
-        const confirmPassword = document.getElementById('confirmPassword').value;
-        const errorElement = document.getElementById('passwordMatchError');
-        
-        if (password !== confirmPassword && confirmPassword !== '') {
-            errorElement.classList.remove('hidden');
-            return false;
-        } else {
-            errorElement.classList.add('hidden');
-            return true;
-        }
-    }
-
-    // Real-time validation
-    document.getElementById('confirmPassword').addEventListener('input', validatePasswords);
-    document.getElementById('password').addEventListener('input', validatePasswords);
-
-    // Form submission
-    document.getElementById('registerForm').addEventListener('submit', function (e) {
-        e.preventDefault();
-        
-        // Validate passwords match
-        if (!validatePasswords()) {
-            return;
-        }
-        
-        const data = Object.fromEntries(new FormData(this).entries());
-        // Remove confirmPassword as it's not needed in the API
-        delete data.confirmPassword;
-        
-        // Al registrarse exitosamente, redirigimos al login
-        postData('{% url "api_register" %}', data, 'registerError', '{% url "page_login" %}');
-    });
-</script>
+<script src="{% static 'js/features/auth.js' %}"></script>
 {% endblock %}

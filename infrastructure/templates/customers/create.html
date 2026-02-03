@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}Crear Cliente{% endblock %}
 
@@ -232,114 +233,15 @@
 {% endblock %}
 
 {% block extra_js %}
+<!-- Módulos de JavaScript para formulario de clientes -->
+<script src="{% static 'js/features/locations.js' %}"></script>
+<script src="{% static 'js/features/customer-form.js' %}"></script>
+
+<!-- Configuración específica de esta página -->
 <script>
-    // --- Lógica para Departamentos y Ciudades ---
-    const countrySelect = document.getElementById('country');
-    const deptSelect = document.getElementById('department');
-    const citySelect = document.getElementById('city');
-    let locationsData = { departments: [], countries: [] };
-
-    // 1. Cargar datos al iniciar
-    document.addEventListener('DOMContentLoaded', async () => {
-        try {
-            const response = await fetch('{% url "api_locations" %}');
-            if (response.ok) {
-                locationsData = await response.json();
-                populateCountries();
-                populateDepartments();
-            } else {
-                console.error('Error fetching locations');
-            }
-        } catch (error) {
-            console.error('Error:', error);
-        }
-    });
-
-    function populateCountries() {
-        locationsData.countries.forEach(country => {
-            const option = document.createElement('option');
-            option.value = country.id;
-            option.textContent = country.name;
-            countrySelect.appendChild(option);
-        });
-    }
-
-    function populateDepartments() {
-        const countryId = countrySelect.value;
-        deptSelect.innerHTML = '<option value="">Seleccione Departamento</option>';
-        citySelect.innerHTML = '<option value="">Seleccione Ciudad</option>';
-        citySelect.disabled = true;
-        citySelect.classList.add('bg-gray-100', 'text-gray-500');
-
-        if (countryId) {
-            const filteredDepts = locationsData.departments.filter(d => d.country_id === countryId);
-            filteredDepts.forEach(dept => {
-                const option = document.createElement('option');
-                option.value = dept.id;
-                option.textContent = dept.name;
-                deptSelect.appendChild(option);
-            });
-        }
-    }
-
-    // 2. Evento cambio de País
-    countrySelect.addEventListener('change', () => {
-        populateDepartments();
-    });
-
-    // 3. Evento cambio de Departamento
-    deptSelect.addEventListener('change', () => {
-        const deptId = parseInt(deptSelect.value);
-        citySelect.innerHTML = '<option value="">Seleccione Ciudad</option>'; // Limpiar
-        citySelect.disabled = true;
-        citySelect.classList.add('bg-gray-100', 'text-gray-500');
-
-        if (deptId) {
-            const dept = locationsData.departments.find(d => d.id === deptId);
-            if (dept && dept.cities) {
-                dept.cities.forEach(city => {
-                    const option = document.createElement('option');
-                    option.value = city.id; // Enviamos ID
-                    option.textContent = city.name;
-                    citySelect.appendChild(option);
-                });
-                citySelect.disabled = false;
-                citySelect.classList.remove('bg-gray-100', 'text-gray-500');
-            }
-        }
-    });
-
-    // --- Fin Lógica Depts/Cities ---
-
-    document.getElementById('createCustomerForm').addEventListener('submit', function (e) {
-        e.preventDefault();
-        const formData = new FormData(this);
-
-        // Construir el objeto JSON con la estructura esperada por el backend
-        // Nota: LocationInfo es un ValueObject anidado en el backend
-        const data = {
-            id_type: formData.get('id_type'),
-            id_number: formData.get('id_number'),
-            first_name: formData.get('first_name'),
-            last_name: formData.get('last_name'),
-            company_name: formData.get('company_name'),
-            customer_email: formData.get('customer_email'),
-            billing_email: formData.get('billing_email') || formData.get('customer_email'), // Fallback
-            phone_1: formData.get('phone_1'),
-            phone_2: formData.get('phone_2'),
-            website: formData.get('website'),
-            country_id: formData.get('country_id'),
-            location: {
-                address: formData.get('address'),
-                city: formData.get('city'),
-                neighborhood: formData.get('neighborhood'),
-                locality: formData.get('locality'),
-                postal_zone: formData.get('postal_zone')
-            }
-        };
-
-        // postData('{% url "api_create_customer" %}', data, 'formError', '/customers/');
-        postData('{% url "api_create_customer" %}', data, 'formError', '{% url "customer_list_page" %}');
-    });
+    window.PAGE_CONFIG = {
+        mode: 'create',
+        formId: 'createCustomerForm'
+    };
 </script>
 {% endblock %}
