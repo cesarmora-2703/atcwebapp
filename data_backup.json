@@ -1,0 +1,2915 @@
+[
+{
+  "model": "accounts.ormuser",
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$bWBYKCax6b0Q4yKQ4tHaLm$D/9hQlXsxPzfLWGfiijWKmqXXfc9Lehl25DH3qWTok0=",
+    "last_login": null,
+    "is_superuser": false,
+    "email": "tester@mail.com",
+    "failed_login_attempts": 0,
+    "last_failed_login": null,
+    "locked_until": null,
+    "role": "CUSTOMER",
+    "profile_data": {
+      "position": "",
+      "language": "es-CO",
+      "timezone": "America/Bogota",
+      "notifications_enabled": true,
+      "rh_grupo": "A+",
+      "rh_tipo": "positivo",
+      "phone": "",
+      "contact_person": "Cesar",
+      "phone_contact": "",
+      "email_contact": null
+    },
+    "is_staff": false,
+    "is_active": true,
+    "created_at": "2026-01-31T00:50:33.322Z",
+    "modified_at": "2026-02-03T18:30:42.334Z",
+    "deleted_at": null,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.ormuser",
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$CfpcmwMvaBbVWUgvSGSMbS$bTEmlUZESWn7F0haDt/jk54lhMQ0Nth/rEgvlqGuhaM=",
+    "last_login": null,
+    "is_superuser": true,
+    "email": "ingeniotekcol@gmail.com",
+    "failed_login_attempts": 0,
+    "last_failed_login": null,
+    "locked_until": null,
+    "role": "ADMIN",
+    "profile_data": {},
+    "is_staff": true,
+    "is_active": true,
+    "created_at": "2026-02-03T01:20:46.695Z",
+    "modified_at": "2026-02-03T01:20:46.695Z",
+    "deleted_at": null,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.ormuser",
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$ixCtX5uCPb89JBRlJZX7g5$iFdwXYmvV27HAJZayHFW0B1T9sLy/rupaNw0lxDukQQ=",
+    "last_login": null,
+    "is_superuser": false,
+    "email": "test@example.com",
+    "failed_login_attempts": 0,
+    "last_failed_login": null,
+    "locked_until": null,
+    "role": "CUSTOMER",
+    "profile_data": {
+      "position": "",
+      "language": "es-CO",
+      "timezone": "America/Bogota",
+      "notifications_enabled": true,
+      "rh_grupo": "A+",
+      "rh_tipo": "positivo",
+      "phone": "",
+      "contact_person": "",
+      "phone_contact": "",
+      "email_contact": null
+    },
+    "is_staff": false,
+    "is_active": true,
+    "created_at": "2026-02-03T18:00:02.718Z",
+    "modified_at": "2026-02-03T18:00:02.718Z",
+    "deleted_at": null,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.blacklistedtoken",
+  "pk": 1,
+  "fields": {
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzcwMDgxNTAwLCJpYXQiOjE3NzAwODEyMDAsImp0aSI6IjM0ZTFlYmYxYTNlNzQ2M2ZhZTM0OTgzMjg0ZTgyNmY2IiwidXNlcl9pZCI6IjhmZjljODc1LWUwY2QtNGY4MS1hY2VjLWYwYmI1OTNjODBiNCJ9.BBPgSgnb0NNF4kmfSEhu3lztWBAda2hZQGj6mxrX1N8",
+    "blacklisted_at": "2026-02-03T01:16:53.380Z"
+  }
+},
+{
+  "model": "accounts.blacklistedtoken",
+  "pk": 2,
+  "fields": {
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzcwMDgxOTcxLCJpYXQiOjE3NzAwODE2NzEsImp0aSI6ImRmMmQ5OWQ1ZTEzNDQ5MmViZGU4MGY4YmNmMjMzMjk1IiwidXNlcl9pZCI6ImE3MTY5ZDBiLWY4ZjItNDllNC1hYTEyLTc1ZDZiMjQ1NjUxYiJ9.ucvQyeeDe_HTSmsTJiT1uSdhFAl9h2Ml16R0JeY85Ps",
+    "blacklisted_at": "2026-02-03T01:24:28.671Z"
+  }
+},
+{
+  "model": "accounts.blacklistedtoken",
+  "pk": 3,
+  "fields": {
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzcwMDgyMTgyLCJpYXQiOjE3NzAwODE4ODIsImp0aSI6IjgwY2Y2OTExNDMwYzQxODI4ZjYzMmQ2MjgxNjlmOTQwIiwidXNlcl9pZCI6IjhmZjljODc1LWUwY2QtNGY4MS1hY2VjLWYwYmI1OTNjODBiNCJ9.m-emuYGo-nKxvAssJvbjkOMQTGNff0iafwNCrKSJuoA",
+    "blacklisted_at": "2026-02-03T01:27:21.390Z"
+  }
+},
+{
+  "model": "accounts.blacklistedtoken",
+  "pk": 4,
+  "fields": {
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzcwMDgyNDYxLCJpYXQiOjE3NzAwODIxNjEsImp0aSI6ImU2NTg2YjI0YTRjYzQwZDNhM2U1ZTc3ZDU3OGM4YWVhIiwidXNlcl9pZCI6IjhmZjljODc1LWUwY2QtNGY4MS1hY2VjLWYwYmI1OTNjODBiNCJ9.ksM6LibPWkgXXcSnHPGWsApY1Eqr2dSIanG2I42e5ZQ",
+    "blacklisted_at": "2026-02-03T01:29:37.106Z"
+  }
+},
+{
+  "model": "accounts.blacklistedtoken",
+  "pk": 5,
+  "fields": {
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzcwMDgyNTUzLCJpYXQiOjE3NzAwODIyNTMsImp0aSI6ImEzNDdiNzliYzk5MjRhMjU4Y2MxZTYyNGJlMTZlMjAxIiwidXNlcl9pZCI6IjhmZjljODc1LWUwY2QtNGY4MS1hY2VjLWYwYmI1OTNjODBiNCJ9.-NmzNt3JM7W7cU6P4HVNyFLoUFXE-NhBHD6YpxdU_vI",
+    "blacklisted_at": "2026-02-03T01:32:33.105Z"
+  }
+},
+{
+  "model": "accounts.blacklistedtoken",
+  "pk": 6,
+  "fields": {
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzcwMDgyODA4LCJpYXQiOjE3NzAwODI1MDgsImp0aSI6IjkyODVjNjA2YjYwODQ4YzViODc5MTgxNDJkOWI2YzcwIiwidXNlcl9pZCI6IjhmZjljODc1LWUwY2QtNGY4MS1hY2VjLWYwYmI1OTNjODBiNCJ9.xKZ039i6AVhqONbEILgL03JCMnLd_mrY970gR0ScjnU",
+    "blacklisted_at": "2026-02-03T01:35:18.928Z"
+  }
+},
+{
+  "model": "accounts.blacklistedtoken",
+  "pk": 7,
+  "fields": {
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzcwMDgyODQzLCJpYXQiOjE3NzAwODI1NDMsImp0aSI6ImE3NmMxYmUyMTJhMzQ5MmI4ZjkyNmY2NmZjMGNiODZhIiwidXNlcl9pZCI6ImE3MTY5ZDBiLWY4ZjItNDllNC1hYTEyLTc1ZDZiMjQ1NjUxYiJ9.Nq1giyM-nYwJj3vsQiYI6z_vh-k6CkcaSuJQGxfdCQ0",
+    "blacklisted_at": "2026-02-03T01:37:19.696Z"
+  }
+},
+{
+  "model": "accounts.blacklistedtoken",
+  "pk": 8,
+  "fields": {
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzcwMTQzNzQyLCJpYXQiOjE3NzAxNDM0NDIsImp0aSI6ImMxMTkzMTVkNjQxMDQ0ZDc5NDUwMGI5Y2I2ZWI2ZmRlIiwidXNlcl9pZCI6IjhmZjljODc1LWUwY2QtNGY4MS1hY2VjLWYwYmI1OTNjODBiNCJ9.B4oX2gmVh_x0o-XgiFAK8pUE4ujjpQEJMhpx8QTXqMA",
+    "blacklisted_at": "2026-02-03T18:33:49.968Z"
+  }
+},
+{
+  "model": "accounts.blacklistedtoken",
+  "pk": 9,
+  "fields": {
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzcwMTQ0MTc0LCJpYXQiOjE3NzAxNDM4NzQsImp0aSI6IjUwMGQ4N2Y4M2M4MTQ1ZDg4NDVmMWZmOGRiMWVlNzg1IiwidXNlcl9pZCI6IjhmZjljODc1LWUwY2QtNGY4MS1hY2VjLWYwYmI1OTNjODBiNCJ9.BX44-a7pmjw2MGmA0VS1RBQqEkKIQWD8JYrJsYrCr18",
+    "blacklisted_at": "2026-02-03T18:38:31.452Z"
+  }
+},
+{
+  "model": "customers.country",
+  "pk": "AR",
+  "fields": {
+    "name": "Argentina"
+  }
+},
+{
+  "model": "customers.country",
+  "pk": "BO",
+  "fields": {
+    "name": "Bolivia"
+  }
+},
+{
+  "model": "customers.country",
+  "pk": "BR",
+  "fields": {
+    "name": "Brasil"
+  }
+},
+{
+  "model": "customers.country",
+  "pk": "CA",
+  "fields": {
+    "name": "Canadá"
+  }
+},
+{
+  "model": "customers.country",
+  "pk": "CL",
+  "fields": {
+    "name": "Chile"
+  }
+},
+{
+  "model": "customers.country",
+  "pk": "CO",
+  "fields": {
+    "name": "Colombia"
+  }
+},
+{
+  "model": "customers.country",
+  "pk": "CR",
+  "fields": {
+    "name": "Costa Rica"
+  }
+},
+{
+  "model": "customers.country",
+  "pk": "CU",
+  "fields": {
+    "name": "Cuba"
+  }
+},
+{
+  "model": "customers.country",
+  "pk": "DO",
+  "fields": {
+    "name": "República Dominicana"
+  }
+},
+{
+  "model": "customers.country",
+  "pk": "EC",
+  "fields": {
+    "name": "Ecuador"
+  }
+},
+{
+  "model": "customers.country",
+  "pk": "ES",
+  "fields": {
+    "name": "España"
+  }
+},
+{
+  "model": "customers.country",
+  "pk": "GT",
+  "fields": {
+    "name": "Guatemala"
+  }
+},
+{
+  "model": "customers.country",
+  "pk": "HN",
+  "fields": {
+    "name": "Honduras"
+  }
+},
+{
+  "model": "customers.country",
+  "pk": "MX",
+  "fields": {
+    "name": "México"
+  }
+},
+{
+  "model": "customers.country",
+  "pk": "NI",
+  "fields": {
+    "name": "Nicaragua"
+  }
+},
+{
+  "model": "customers.country",
+  "pk": "PA",
+  "fields": {
+    "name": "Panamá"
+  }
+},
+{
+  "model": "customers.country",
+  "pk": "PE",
+  "fields": {
+    "name": "Perú"
+  }
+},
+{
+  "model": "customers.country",
+  "pk": "PR",
+  "fields": {
+    "name": "Puerto Rico"
+  }
+},
+{
+  "model": "customers.country",
+  "pk": "PY",
+  "fields": {
+    "name": "Paraguay"
+  }
+},
+{
+  "model": "customers.country",
+  "pk": "SV",
+  "fields": {
+    "name": "El Salvador"
+  }
+},
+{
+  "model": "customers.country",
+  "pk": "US",
+  "fields": {
+    "name": "Estados Unidos"
+  }
+},
+{
+  "model": "customers.country",
+  "pk": "UY",
+  "fields": {
+    "name": "Uruguay"
+  }
+},
+{
+  "model": "customers.country",
+  "pk": "VE",
+  "fields": {
+    "name": "Venezuela"
+  }
+},
+{
+  "model": "customers.department",
+  "pk": 1,
+  "fields": {
+    "country": "CO",
+    "name": "Amazonas"
+  }
+},
+{
+  "model": "customers.department",
+  "pk": 2,
+  "fields": {
+    "country": "CO",
+    "name": "Antioquia"
+  }
+},
+{
+  "model": "customers.department",
+  "pk": 3,
+  "fields": {
+    "country": "CO",
+    "name": "Arauca"
+  }
+},
+{
+  "model": "customers.department",
+  "pk": 4,
+  "fields": {
+    "country": "CO",
+    "name": "Atlántico"
+  }
+},
+{
+  "model": "customers.department",
+  "pk": 5,
+  "fields": {
+    "country": "CO",
+    "name": "Bogotá D.C."
+  }
+},
+{
+  "model": "customers.department",
+  "pk": 6,
+  "fields": {
+    "country": "CO",
+    "name": "Bolívar"
+  }
+},
+{
+  "model": "customers.department",
+  "pk": 7,
+  "fields": {
+    "country": "CO",
+    "name": "Boyacá"
+  }
+},
+{
+  "model": "customers.department",
+  "pk": 8,
+  "fields": {
+    "country": "CO",
+    "name": "Caldas"
+  }
+},
+{
+  "model": "customers.department",
+  "pk": 9,
+  "fields": {
+    "country": "CO",
+    "name": "Caquetá"
+  }
+},
+{
+  "model": "customers.department",
+  "pk": 10,
+  "fields": {
+    "country": "CO",
+    "name": "Casanare"
+  }
+},
+{
+  "model": "customers.department",
+  "pk": 11,
+  "fields": {
+    "country": "CO",
+    "name": "Cauca"
+  }
+},
+{
+  "model": "customers.department",
+  "pk": 12,
+  "fields": {
+    "country": "CO",
+    "name": "Cesar"
+  }
+},
+{
+  "model": "customers.department",
+  "pk": 13,
+  "fields": {
+    "country": "CO",
+    "name": "Chocó"
+  }
+},
+{
+  "model": "customers.department",
+  "pk": 14,
+  "fields": {
+    "country": "CO",
+    "name": "Córdoba"
+  }
+},
+{
+  "model": "customers.department",
+  "pk": 15,
+  "fields": {
+    "country": "CO",
+    "name": "Cundinamarca"
+  }
+},
+{
+  "model": "customers.department",
+  "pk": 16,
+  "fields": {
+    "country": "CO",
+    "name": "Guainía"
+  }
+},
+{
+  "model": "customers.department",
+  "pk": 17,
+  "fields": {
+    "country": "CO",
+    "name": "Guaviare"
+  }
+},
+{
+  "model": "customers.department",
+  "pk": 18,
+  "fields": {
+    "country": "CO",
+    "name": "Huila"
+  }
+},
+{
+  "model": "customers.department",
+  "pk": 19,
+  "fields": {
+    "country": "CO",
+    "name": "La Guajira"
+  }
+},
+{
+  "model": "customers.department",
+  "pk": 20,
+  "fields": {
+    "country": "CO",
+    "name": "Magdalena"
+  }
+},
+{
+  "model": "customers.department",
+  "pk": 21,
+  "fields": {
+    "country": "CO",
+    "name": "Meta"
+  }
+},
+{
+  "model": "customers.department",
+  "pk": 22,
+  "fields": {
+    "country": "CO",
+    "name": "Nariño"
+  }
+},
+{
+  "model": "customers.department",
+  "pk": 23,
+  "fields": {
+    "country": "CO",
+    "name": "Norte de Santander"
+  }
+},
+{
+  "model": "customers.department",
+  "pk": 24,
+  "fields": {
+    "country": "CO",
+    "name": "Putumayo"
+  }
+},
+{
+  "model": "customers.department",
+  "pk": 25,
+  "fields": {
+    "country": "CO",
+    "name": "Quindío"
+  }
+},
+{
+  "model": "customers.department",
+  "pk": 26,
+  "fields": {
+    "country": "CO",
+    "name": "Risaralda"
+  }
+},
+{
+  "model": "customers.department",
+  "pk": 27,
+  "fields": {
+    "country": "CO",
+    "name": "San Andrés y Providencia"
+  }
+},
+{
+  "model": "customers.department",
+  "pk": 28,
+  "fields": {
+    "country": "CO",
+    "name": "Santander"
+  }
+},
+{
+  "model": "customers.department",
+  "pk": 29,
+  "fields": {
+    "country": "CO",
+    "name": "Sucre"
+  }
+},
+{
+  "model": "customers.department",
+  "pk": 30,
+  "fields": {
+    "country": "CO",
+    "name": "Tolima"
+  }
+},
+{
+  "model": "customers.department",
+  "pk": 31,
+  "fields": {
+    "country": "CO",
+    "name": "Valle del Cauca"
+  }
+},
+{
+  "model": "customers.department",
+  "pk": 32,
+  "fields": {
+    "country": "CO",
+    "name": "Vaupés"
+  }
+},
+{
+  "model": "customers.department",
+  "pk": 33,
+  "fields": {
+    "country": "CO",
+    "name": "Vichada"
+  }
+},
+{
+  "model": "customers.department",
+  "pk": 34,
+  "fields": {
+    "country": "MX",
+    "name": "Ciudad de México"
+  }
+},
+{
+  "model": "customers.department",
+  "pk": 35,
+  "fields": {
+    "country": "MX",
+    "name": "Jalisco"
+  }
+},
+{
+  "model": "customers.department",
+  "pk": 36,
+  "fields": {
+    "country": "MX",
+    "name": "Nuevo León"
+  }
+},
+{
+  "model": "customers.department",
+  "pk": 37,
+  "fields": {
+    "country": "ES",
+    "name": "Madrid"
+  }
+},
+{
+  "model": "customers.department",
+  "pk": 38,
+  "fields": {
+    "country": "ES",
+    "name": "Barcelona"
+  }
+},
+{
+  "model": "customers.department",
+  "pk": 39,
+  "fields": {
+    "country": "ES",
+    "name": "Valencia"
+  }
+},
+{
+  "model": "customers.city",
+  "pk": 1,
+  "fields": {
+    "department": 1,
+    "name": "Leticia"
+  }
+},
+{
+  "model": "customers.city",
+  "pk": 2,
+  "fields": {
+    "department": 2,
+    "name": "Medellín"
+  }
+},
+{
+  "model": "customers.city",
+  "pk": 3,
+  "fields": {
+    "department": 2,
+    "name": "Envigado"
+  }
+},
+{
+  "model": "customers.city",
+  "pk": 4,
+  "fields": {
+    "department": 2,
+    "name": "Itagüí"
+  }
+},
+{
+  "model": "customers.city",
+  "pk": 5,
+  "fields": {
+    "department": 2,
+    "name": "Bello"
+  }
+},
+{
+  "model": "customers.city",
+  "pk": 6,
+  "fields": {
+    "department": 2,
+    "name": "Rionegro"
+  }
+},
+{
+  "model": "customers.city",
+  "pk": 7,
+  "fields": {
+    "department": 3,
+    "name": "Arauca"
+  }
+},
+{
+  "model": "customers.city",
+  "pk": 8,
+  "fields": {
+    "department": 4,
+    "name": "Barranquilla"
+  }
+},
+{
+  "model": "customers.city",
+  "pk": 9,
+  "fields": {
+    "department": 4,
+    "name": "Soledad"
+  }
+},
+{
+  "model": "customers.city",
+  "pk": 10,
+  "fields": {
+    "department": 5,
+    "name": "Bogotá D.C."
+  }
+},
+{
+  "model": "customers.city",
+  "pk": 11,
+  "fields": {
+    "department": 6,
+    "name": "Cartagena de Indias"
+  }
+},
+{
+  "model": "customers.city",
+  "pk": 12,
+  "fields": {
+    "department": 7,
+    "name": "Tunja"
+  }
+},
+{
+  "model": "customers.city",
+  "pk": 13,
+  "fields": {
+    "department": 8,
+    "name": "Manizales"
+  }
+},
+{
+  "model": "customers.city",
+  "pk": 14,
+  "fields": {
+    "department": 9,
+    "name": "Florencia"
+  }
+},
+{
+  "model": "customers.city",
+  "pk": 15,
+  "fields": {
+    "department": 10,
+    "name": "Yopal"
+  }
+},
+{
+  "model": "customers.city",
+  "pk": 16,
+  "fields": {
+    "department": 11,
+    "name": "Popayán"
+  }
+},
+{
+  "model": "customers.city",
+  "pk": 17,
+  "fields": {
+    "department": 12,
+    "name": "Valledupar"
+  }
+},
+{
+  "model": "customers.city",
+  "pk": 18,
+  "fields": {
+    "department": 13,
+    "name": "Quibdó"
+  }
+},
+{
+  "model": "customers.city",
+  "pk": 19,
+  "fields": {
+    "department": 14,
+    "name": "Montería"
+  }
+},
+{
+  "model": "customers.city",
+  "pk": 20,
+  "fields": {
+    "department": 15,
+    "name": "Soacha"
+  }
+},
+{
+  "model": "customers.city",
+  "pk": 21,
+  "fields": {
+    "department": 15,
+    "name": "Zipaquirá"
+  }
+},
+{
+  "model": "customers.city",
+  "pk": 22,
+  "fields": {
+    "department": 15,
+    "name": "Facatativá"
+  }
+},
+{
+  "model": "customers.city",
+  "pk": 23,
+  "fields": {
+    "department": 15,
+    "name": "Chía"
+  }
+},
+{
+  "model": "customers.city",
+  "pk": 24,
+  "fields": {
+    "department": 16,
+    "name": "Inírida"
+  }
+},
+{
+  "model": "customers.city",
+  "pk": 25,
+  "fields": {
+    "department": 17,
+    "name": "San José del Guaviare"
+  }
+},
+{
+  "model": "customers.city",
+  "pk": 26,
+  "fields": {
+    "department": 18,
+    "name": "Neiva"
+  }
+},
+{
+  "model": "customers.city",
+  "pk": 27,
+  "fields": {
+    "department": 19,
+    "name": "Riohacha"
+  }
+},
+{
+  "model": "customers.city",
+  "pk": 28,
+  "fields": {
+    "department": 20,
+    "name": "Santa Marta"
+  }
+},
+{
+  "model": "customers.city",
+  "pk": 29,
+  "fields": {
+    "department": 21,
+    "name": "Villavicencio"
+  }
+},
+{
+  "model": "customers.city",
+  "pk": 30,
+  "fields": {
+    "department": 22,
+    "name": "Pasto"
+  }
+},
+{
+  "model": "customers.city",
+  "pk": 31,
+  "fields": {
+    "department": 23,
+    "name": "Cúcuta"
+  }
+},
+{
+  "model": "customers.city",
+  "pk": 32,
+  "fields": {
+    "department": 24,
+    "name": "Mocoa"
+  }
+},
+{
+  "model": "customers.city",
+  "pk": 33,
+  "fields": {
+    "department": 25,
+    "name": "Armenia"
+  }
+},
+{
+  "model": "customers.city",
+  "pk": 34,
+  "fields": {
+    "department": 26,
+    "name": "Pereira"
+  }
+},
+{
+  "model": "customers.city",
+  "pk": 35,
+  "fields": {
+    "department": 26,
+    "name": "Dosquebradas"
+  }
+},
+{
+  "model": "customers.city",
+  "pk": 36,
+  "fields": {
+    "department": 27,
+    "name": "San Andrés"
+  }
+},
+{
+  "model": "customers.city",
+  "pk": 37,
+  "fields": {
+    "department": 28,
+    "name": "Bucaramanga"
+  }
+},
+{
+  "model": "customers.city",
+  "pk": 38,
+  "fields": {
+    "department": 28,
+    "name": "Floridablanca"
+  }
+},
+{
+  "model": "customers.city",
+  "pk": 39,
+  "fields": {
+    "department": 28,
+    "name": "Girón"
+  }
+},
+{
+  "model": "customers.city",
+  "pk": 40,
+  "fields": {
+    "department": 29,
+    "name": "Sincelejo"
+  }
+},
+{
+  "model": "customers.city",
+  "pk": 41,
+  "fields": {
+    "department": 30,
+    "name": "Ibagué"
+  }
+},
+{
+  "model": "customers.city",
+  "pk": 42,
+  "fields": {
+    "department": 31,
+    "name": "Cali"
+  }
+},
+{
+  "model": "customers.city",
+  "pk": 43,
+  "fields": {
+    "department": 31,
+    "name": "Palmira"
+  }
+},
+{
+  "model": "customers.city",
+  "pk": 44,
+  "fields": {
+    "department": 31,
+    "name": "Buenaventura"
+  }
+},
+{
+  "model": "customers.city",
+  "pk": 45,
+  "fields": {
+    "department": 31,
+    "name": "Tuluá"
+  }
+},
+{
+  "model": "customers.city",
+  "pk": 46,
+  "fields": {
+    "department": 32,
+    "name": "Mitú"
+  }
+},
+{
+  "model": "customers.city",
+  "pk": 47,
+  "fields": {
+    "department": 33,
+    "name": "Puerto Carreño"
+  }
+},
+{
+  "model": "customers.city",
+  "pk": 48,
+  "fields": {
+    "department": 34,
+    "name": "Ciudad de México"
+  }
+},
+{
+  "model": "customers.city",
+  "pk": 49,
+  "fields": {
+    "department": 35,
+    "name": "Guadalajara"
+  }
+},
+{
+  "model": "customers.city",
+  "pk": 50,
+  "fields": {
+    "department": 36,
+    "name": "Monterrey"
+  }
+},
+{
+  "model": "customers.city",
+  "pk": 51,
+  "fields": {
+    "department": 37,
+    "name": "Madrid"
+  }
+},
+{
+  "model": "customers.city",
+  "pk": 52,
+  "fields": {
+    "department": 38,
+    "name": "Barcelona"
+  }
+},
+{
+  "model": "customers.city",
+  "pk": 53,
+  "fields": {
+    "department": 39,
+    "name": "Valencia"
+  }
+},
+{
+  "model": "customers.ormcustomer",
+  "pk": "00e0a337-76c3-4385-95a9-974cbea6999f",
+  "fields": {
+    "user": [
+      "tester@mail.com"
+    ],
+    "id_type": "NIT",
+    "id_number": "ID-60123349",
+    "first_name": "Luis",
+    "last_name": "Hernandez",
+    "company_name": "EcoSolutions 82",
+    "customer_email": "luis.hernandez15@example.com",
+    "billing_email": "billing15@example.com",
+    "phone_1": "+57 3186643087",
+    "phone_2": "",
+    "website": "https://www.luishernandez.com",
+    "city": 47,
+    "address": "Calle 94 # 71",
+    "neighborhood": "Central",
+    "locality": "Sur",
+    "postal_zone": "114952",
+    "country": "CO",
+    "is_active": true,
+    "created_at": "2026-02-03T00:12:34Z",
+    "modified_at": "2026-02-03T00:12:34Z"
+  }
+},
+{
+  "model": "customers.ormcustomer",
+  "pk": "03b55258-4744-4a08-8cae-449352405474",
+  "fields": {
+    "user": [
+      "tester@mail.com"
+    ],
+    "id_type": "CC",
+    "id_number": "ID-97929055",
+    "first_name": "Ana",
+    "last_name": "Martinez",
+    "company_name": "GlobalTrade 56",
+    "customer_email": "ana.martinez35@example.com",
+    "billing_email": "billing35@example.com",
+    "phone_1": "+57 335668355",
+    "phone_2": "",
+    "website": "https://www.anamartinez.com",
+    "city": 5,
+    "address": "Calle 64 # 80",
+    "neighborhood": "Central",
+    "locality": "Sur",
+    "postal_zone": "116074",
+    "country": "CO",
+    "is_active": true,
+    "created_at": "2026-02-03T00:12:34Z",
+    "modified_at": "2026-02-03T00:12:34Z"
+  }
+},
+{
+  "model": "customers.ormcustomer",
+  "pk": "0735bc4a-3ef4-483e-929a-f21d97dd107c",
+  "fields": {
+    "user": [
+      "tester@mail.com"
+    ],
+    "id_type": "CE",
+    "id_number": "ID-14424453",
+    "first_name": "Elena",
+    "last_name": "Hernandez",
+    "company_name": "InnovaSoft 14",
+    "customer_email": "elena.hernandez18@example.com",
+    "billing_email": "billing18@example.com",
+    "phone_1": "+57 329873150",
+    "phone_2": "",
+    "website": "https://www.elenahernandez.com",
+    "city": 14,
+    "address": "Calle 64 # 61",
+    "neighborhood": "Central",
+    "locality": "Sur",
+    "postal_zone": "113246",
+    "country": "CO",
+    "is_active": true,
+    "created_at": "2026-02-03T00:12:34Z",
+    "modified_at": "2026-02-03T00:12:34Z"
+  }
+},
+{
+  "model": "customers.ormcustomer",
+  "pk": "07a86ede-327c-42c6-b7a3-26368300331a",
+  "fields": {
+    "user": [
+      "tester@mail.com"
+    ],
+    "id_type": "CE",
+    "id_number": "ID-25143764",
+    "first_name": "Ana",
+    "last_name": "Martinez",
+    "company_name": "TechCorp 100",
+    "customer_email": "ana.martinez5@example.com",
+    "billing_email": "billing5@example.com",
+    "phone_1": "+57 302909393",
+    "phone_2": "",
+    "website": "https://www.anamartinez.com",
+    "city": 24,
+    "address": "Calle 75 # 37",
+    "neighborhood": "Central",
+    "locality": "Sur",
+    "postal_zone": "110702",
+    "country": "CO",
+    "is_active": false,
+    "created_at": "2026-02-03T00:12:34Z",
+    "modified_at": "2026-02-03T01:21:39.385Z"
+  }
+},
+{
+  "model": "customers.ormcustomer",
+  "pk": "11498316-ad02-473d-b217-2f0c11c00acf",
+  "fields": {
+    "user": [
+      "tester@mail.com"
+    ],
+    "id_type": "NIT",
+    "id_number": "ID-50835173",
+    "first_name": "Jose",
+    "last_name": "Gonzalez",
+    "company_name": "SkyNetworks 37",
+    "customer_email": "jose.gonzalez32@example.com",
+    "billing_email": "billing32@example.com",
+    "phone_1": "+57 3224438925",
+    "phone_2": "",
+    "website": "https://www.josegonzalez.com",
+    "city": 7,
+    "address": "Calle 82 # 93",
+    "neighborhood": "Central",
+    "locality": "Sur",
+    "postal_zone": "118740",
+    "country": "CO",
+    "is_active": true,
+    "created_at": "2026-02-03T00:12:34Z",
+    "modified_at": "2026-02-03T00:12:34Z"
+  }
+},
+{
+  "model": "customers.ormcustomer",
+  "pk": "13b59d95-c289-4f1b-9128-5c76ce709c78",
+  "fields": {
+    "user": [
+      "tester@mail.com"
+    ],
+    "id_type": "PAS",
+    "id_number": "ID-70908613",
+    "first_name": "Elena",
+    "last_name": "Sanchez",
+    "company_name": "EcoSolutions 5",
+    "customer_email": "elena.sanchez43@example.com",
+    "billing_email": "billing43@example.com",
+    "phone_1": "+57 3147713447",
+    "phone_2": "",
+    "website": "https://www.elenasanchez.com",
+    "city": 10,
+    "address": "Calle 69 # 52",
+    "neighborhood": "Central",
+    "locality": "Sur",
+    "postal_zone": "110098",
+    "country": "CO",
+    "is_active": true,
+    "created_at": "2026-02-03T00:12:34Z",
+    "modified_at": "2026-02-03T00:12:34Z"
+  }
+},
+{
+  "model": "customers.ormcustomer",
+  "pk": "1571ea97-6be2-4ce6-bc54-d530b9289eee",
+  "fields": {
+    "user": [
+      "tester@mail.com"
+    ],
+    "id_type": "CC",
+    "id_number": "ID-97634130",
+    "first_name": "Carlos",
+    "last_name": "Perez",
+    "company_name": "TechCorp 37",
+    "customer_email": "carlos.perez4@example.com",
+    "billing_email": "billing4@example.com",
+    "phone_1": "+57 3176747300",
+    "phone_2": "",
+    "website": "https://www.carlosperez.com",
+    "city": 3,
+    "address": "Calle 88 # 87 piso 2",
+    "neighborhood": "Central",
+    "locality": "Sur",
+    "postal_zone": "119654",
+    "country": "CO",
+    "is_active": true,
+    "created_at": "2026-02-03T00:12:34Z",
+    "modified_at": "2026-02-03T01:23:53.910Z"
+  }
+},
+{
+  "model": "customers.ormcustomer",
+  "pk": "181e1b22-004c-4d2a-83b7-db7d4eea16c5",
+  "fields": {
+    "user": [
+      "tester@mail.com"
+    ],
+    "id_type": "CE",
+    "id_number": "ID-72628441",
+    "first_name": "Jose",
+    "last_name": "Lopez",
+    "company_name": "GlobalTrade 44",
+    "customer_email": "jose.lopez29@example.com",
+    "billing_email": "billing29@example.com",
+    "phone_1": "+57 3131724135",
+    "phone_2": "",
+    "website": "https://www.joselopez.com",
+    "city": 4,
+    "address": "Calle 97 # 37",
+    "neighborhood": "Central",
+    "locality": "Sur",
+    "postal_zone": "116567",
+    "country": "CO",
+    "is_active": true,
+    "created_at": "2026-02-03T00:12:34Z",
+    "modified_at": "2026-02-03T00:12:34Z"
+  }
+},
+{
+  "model": "customers.ormcustomer",
+  "pk": "1878c85b-810d-46a9-8243-a418c866fd23",
+  "fields": {
+    "user": [
+      "tester@mail.com"
+    ],
+    "id_type": "CE",
+    "id_number": "ID-1122040",
+    "first_name": "Carmen",
+    "last_name": "Lopez",
+    "company_name": "EcoSolutions 15",
+    "customer_email": "carmen.lopez47@example.com",
+    "billing_email": "billing47@example.com",
+    "phone_1": "+57 3106761925",
+    "phone_2": "",
+    "website": "https://www.carmenlopez.com",
+    "city": 17,
+    "address": "Calle 89 # 88",
+    "neighborhood": "Central",
+    "locality": "Sur",
+    "postal_zone": "114145",
+    "country": "CO",
+    "is_active": true,
+    "created_at": "2026-02-03T00:12:34Z",
+    "modified_at": "2026-02-03T00:12:34Z"
+  }
+},
+{
+  "model": "customers.ormcustomer",
+  "pk": "22316d84-c196-40d8-936a-b11ad3572aa9",
+  "fields": {
+    "user": [
+      "tester@mail.com"
+    ],
+    "id_type": "CE",
+    "id_number": "ID-11212779",
+    "first_name": "Carmen",
+    "last_name": "Gonzalez",
+    "company_name": "GlobalTrade 28",
+    "customer_email": "carmen.gonzalez48@example.com",
+    "billing_email": "billing48@example.com",
+    "phone_1": "+57 3244013229",
+    "phone_2": "",
+    "website": "https://www.carmengonzalez.com",
+    "city": 45,
+    "address": "Calle 32 # 75",
+    "neighborhood": "Central",
+    "locality": "Sur",
+    "postal_zone": "119085",
+    "country": "CO",
+    "is_active": true,
+    "created_at": "2026-02-03T00:12:34Z",
+    "modified_at": "2026-02-03T00:12:34Z"
+  }
+},
+{
+  "model": "customers.ormcustomer",
+  "pk": "24b187ce-7513-42d5-a6ea-766fb3827d19",
+  "fields": {
+    "user": [
+      "tester@mail.com"
+    ],
+    "id_type": "PAS",
+    "id_number": "ID-48611918",
+    "first_name": "Maria",
+    "last_name": "Perez",
+    "company_name": "TechCorp 4",
+    "customer_email": "maria.perez11@example.com",
+    "billing_email": "billing11@example.com",
+    "phone_1": "+57 347421538",
+    "phone_2": "",
+    "website": "https://www.mariaperez.com",
+    "city": 33,
+    "address": "Calle 57 # 46",
+    "neighborhood": "Central",
+    "locality": "Sur",
+    "postal_zone": "119986",
+    "country": "CO",
+    "is_active": true,
+    "created_at": "2026-02-03T00:12:34Z",
+    "modified_at": "2026-02-03T00:12:34Z"
+  }
+},
+{
+  "model": "customers.ormcustomer",
+  "pk": "25a05ff8-01a9-46d1-ae98-8c939a98ca35",
+  "fields": {
+    "user": [
+      "tester@mail.com"
+    ],
+    "id_type": "CC",
+    "id_number": "ID-13148538",
+    "first_name": "Maria",
+    "last_name": "Gonzalez",
+    "company_name": "PrimeLogistics 76",
+    "customer_email": "maria.gonzalez19@example.com",
+    "billing_email": "billing19@example.com",
+    "phone_1": "+57 3132086126",
+    "phone_2": "",
+    "website": "https://www.mariagonzalez.com",
+    "city": 18,
+    "address": "Calle 96 # 89",
+    "neighborhood": "Central",
+    "locality": "Sur",
+    "postal_zone": "112765",
+    "country": "CO",
+    "is_active": true,
+    "created_at": "2026-02-03T00:12:34Z",
+    "modified_at": "2026-02-03T00:12:34Z"
+  }
+},
+{
+  "model": "customers.ormcustomer",
+  "pk": "2b1a76e6-4d0c-4b90-b142-62c248f6c9b1",
+  "fields": {
+    "user": [
+      "tester@mail.com"
+    ],
+    "id_type": "PAS",
+    "id_number": "ID-53866681",
+    "first_name": "Elena",
+    "last_name": "Gonzalez",
+    "company_name": "PrimeLogistics 65",
+    "customer_email": "elena.gonzalez40@example.com",
+    "billing_email": "billing40@example.com",
+    "phone_1": "+57 3153933617",
+    "phone_2": "",
+    "website": "https://www.elenagonzalez.com",
+    "city": 28,
+    "address": "Calle 99 # 38",
+    "neighborhood": "Central",
+    "locality": "Sur",
+    "postal_zone": "115405",
+    "country": "CO",
+    "is_active": true,
+    "created_at": "2026-02-03T00:12:34Z",
+    "modified_at": "2026-02-03T00:12:34Z"
+  }
+},
+{
+  "model": "customers.ormcustomer",
+  "pk": "38b8ee20-61a1-4294-ae71-5c14c9c95529",
+  "fields": {
+    "user": [
+      "tester@mail.com"
+    ],
+    "id_type": "PAS",
+    "id_number": "ID-60946952",
+    "first_name": "Elena",
+    "last_name": "Sanchez",
+    "company_name": "InnovaSoft 89",
+    "customer_email": "elena.sanchez46@example.com",
+    "billing_email": "billing46@example.com",
+    "phone_1": "+57 336817228",
+    "phone_2": "",
+    "website": "https://www.elenasanchez.com",
+    "city": 19,
+    "address": "Calle 100 # 62",
+    "neighborhood": "Central",
+    "locality": "Sur",
+    "postal_zone": "117363",
+    "country": "CO",
+    "is_active": true,
+    "created_at": "2026-02-03T00:12:34Z",
+    "modified_at": "2026-02-03T00:12:34Z"
+  }
+},
+{
+  "model": "customers.ormcustomer",
+  "pk": "3c8206df-a884-4b28-b1c4-569e71281534",
+  "fields": {
+    "user": [
+      "tester@mail.com"
+    ],
+    "id_type": "NIT",
+    "id_number": "ID-23856333",
+    "first_name": "Carlos",
+    "last_name": "Torres",
+    "company_name": "EcoSolutions 54",
+    "customer_email": "carlos.torres30@example.com",
+    "billing_email": "billing30@example.com",
+    "phone_1": "+57 328477190",
+    "phone_2": "",
+    "website": "https://www.carlostorres.com",
+    "city": 34,
+    "address": "Calle 52 # 4",
+    "neighborhood": "Central",
+    "locality": "Sur",
+    "postal_zone": "111150",
+    "country": "CO",
+    "is_active": true,
+    "created_at": "2026-02-03T00:12:34Z",
+    "modified_at": "2026-02-03T00:12:34Z"
+  }
+},
+{
+  "model": "customers.ormcustomer",
+  "pk": "3e094f12-9539-4f6c-8670-bfc67b62e46f",
+  "fields": {
+    "user": [
+      "tester@mail.com"
+    ],
+    "id_type": "CE",
+    "id_number": "ID-22355833",
+    "first_name": "Juan",
+    "last_name": "Martinez",
+    "company_name": "EcoSolutions 3",
+    "customer_email": "juan.martinez49@example.com",
+    "billing_email": "billing49@example.com",
+    "phone_1": "+57 3146353075",
+    "phone_2": "",
+    "website": "https://www.juanmartinez.com",
+    "city": 40,
+    "address": "Calle 75 # 64",
+    "neighborhood": "Central",
+    "locality": "Sur",
+    "postal_zone": "110732",
+    "country": "CO",
+    "is_active": true,
+    "created_at": "2026-02-03T00:12:34Z",
+    "modified_at": "2026-02-03T00:12:34Z"
+  }
+},
+{
+  "model": "customers.ormcustomer",
+  "pk": "43592015-9bcb-487c-aa1e-8940c4af8b2d",
+  "fields": {
+    "user": [
+      "tester@mail.com"
+    ],
+    "id_type": "CC",
+    "id_number": "ID-89295226",
+    "first_name": "Juan",
+    "last_name": "Martinez",
+    "company_name": "SkyNetworks 60",
+    "customer_email": "juan.martinez9@example.com",
+    "billing_email": "billing9@example.com",
+    "phone_1": "+57 3114032754",
+    "phone_2": "",
+    "website": "https://www.juanmartinez.com",
+    "city": 32,
+    "address": "Calle 21 # 36",
+    "neighborhood": "Central",
+    "locality": "Sur",
+    "postal_zone": "119993",
+    "country": "CO",
+    "is_active": true,
+    "created_at": "2026-02-03T00:12:34Z",
+    "modified_at": "2026-02-03T00:12:34Z"
+  }
+},
+{
+  "model": "customers.ormcustomer",
+  "pk": "478152b1-f7c4-450b-b71f-6357a174254e",
+  "fields": {
+    "user": [
+      "tester@mail.com"
+    ],
+    "id_type": "PAS",
+    "id_number": "ID-21913615",
+    "first_name": "Elena",
+    "last_name": "Rodriguez",
+    "company_name": "PrimeLogistics 92",
+    "customer_email": "elena.rodriguez13@example.com",
+    "billing_email": "billing13@example.com",
+    "phone_1": "+57 395211777",
+    "phone_2": "",
+    "website": "https://www.elenarodriguez.com",
+    "city": 21,
+    "address": "Calle 46 # 81",
+    "neighborhood": "Central",
+    "locality": "Sur",
+    "postal_zone": "116622",
+    "country": "CO",
+    "is_active": true,
+    "created_at": "2026-02-03T00:12:34Z",
+    "modified_at": "2026-02-03T00:12:34Z"
+  }
+},
+{
+  "model": "customers.ormcustomer",
+  "pk": "4d2af33e-d29a-4491-8859-6eba2e599ddb",
+  "fields": {
+    "user": [
+      "tester@mail.com"
+    ],
+    "id_type": "NIT",
+    "id_number": "ID-37491222",
+    "first_name": "Ana",
+    "last_name": "Hernandez",
+    "company_name": "InnovaSoft 1",
+    "customer_email": "ana.hernandez50@example.com",
+    "billing_email": "billing50@example.com",
+    "phone_1": "+57 337964558",
+    "phone_2": "",
+    "website": "https://www.anahernandez.com",
+    "city": 15,
+    "address": "Calle 50 # 25",
+    "neighborhood": "Central",
+    "locality": "Sur",
+    "postal_zone": "113944",
+    "country": "CO",
+    "is_active": true,
+    "created_at": "2026-02-03T00:12:34Z",
+    "modified_at": "2026-02-03T00:12:34Z"
+  }
+},
+{
+  "model": "customers.ormcustomer",
+  "pk": "4d9cede6-9b7a-495b-ad99-a0cc5af81a13",
+  "fields": {
+    "user": [
+      "tester@mail.com"
+    ],
+    "id_type": "NIT",
+    "id_number": "ID-71582525",
+    "first_name": "Elena",
+    "last_name": "Gonzalez",
+    "company_name": "EcoSolutions 90",
+    "customer_email": "elena.gonzalez37@example.com",
+    "billing_email": "billing37@example.com",
+    "phone_1": "+57 357697524",
+    "phone_2": "",
+    "website": "https://www.elenagonzalez.com",
+    "city": 44,
+    "address": "Calle 9 # 31",
+    "neighborhood": "Central",
+    "locality": "Sur",
+    "postal_zone": "119124",
+    "country": "CO",
+    "is_active": true,
+    "created_at": "2026-02-03T00:12:34Z",
+    "modified_at": "2026-02-03T00:12:34Z"
+  }
+},
+{
+  "model": "customers.ormcustomer",
+  "pk": "54b1b12c-dca8-4779-8caf-c10d3a4becf5",
+  "fields": {
+    "user": [
+      "tester@mail.com"
+    ],
+    "id_type": "NIT",
+    "id_number": "ID-92725854",
+    "first_name": "Juan",
+    "last_name": "Hernandez",
+    "company_name": "SkyNetworks 94",
+    "customer_email": "juan.hernandez12@example.com",
+    "billing_email": "billing12@example.com",
+    "phone_1": "+57 3193358839",
+    "phone_2": "",
+    "website": "https://www.juanhernandez.com",
+    "city": 46,
+    "address": "Calle 46 # 76",
+    "neighborhood": "Central",
+    "locality": "Sur",
+    "postal_zone": "116059",
+    "country": "CO",
+    "is_active": true,
+    "created_at": "2026-02-03T00:12:34Z",
+    "modified_at": "2026-02-03T00:12:34Z"
+  }
+},
+{
+  "model": "customers.ormcustomer",
+  "pk": "550a0143-7393-4d55-a394-786645f65434",
+  "fields": {
+    "user": [
+      "tester@mail.com"
+    ],
+    "id_type": "CC",
+    "id_number": "34589873",
+    "first_name": "Miguel",
+    "last_name": "Cervantes",
+    "company_name": "",
+    "customer_email": "cervantes@mail.com",
+    "billing_email": "cervantes@mail.com",
+    "phone_1": "32424234324",
+    "phone_2": "",
+    "website": "https://cervantes.com",
+    "city": 52,
+    "address": "Calle vieja 65",
+    "neighborhood": "Centro",
+    "locality": "",
+    "postal_zone": "34532r4",
+    "country": "ES",
+    "is_active": true,
+    "created_at": "2026-02-03T00:03:21.728Z",
+    "modified_at": "2026-02-03T00:03:21.728Z"
+  }
+},
+{
+  "model": "customers.ormcustomer",
+  "pk": "58f48c53-8fd2-482b-b9ab-e3180ba30b83",
+  "fields": {
+    "user": [
+      "tester@mail.com"
+    ],
+    "id_type": "CC",
+    "id_number": "ID-61564886",
+    "first_name": "Elena",
+    "last_name": "Gonzalez",
+    "company_name": "TechCorp 50",
+    "customer_email": "elena.gonzalez6@example.com",
+    "billing_email": "billing6@example.com",
+    "phone_1": "+57 3171591187",
+    "phone_2": "",
+    "website": "https://www.elenagonzalez.com",
+    "city": 1,
+    "address": "Calle 49 # 8",
+    "neighborhood": "Central",
+    "locality": "Sur",
+    "postal_zone": "111329",
+    "country": "CO",
+    "is_active": true,
+    "created_at": "2026-02-03T00:12:34Z",
+    "modified_at": "2026-02-03T00:12:34Z"
+  }
+},
+{
+  "model": "customers.ormcustomer",
+  "pk": "5a3e3d12-24da-49d4-bb38-626d9604bf41",
+  "fields": {
+    "user": [
+      "tester@mail.com"
+    ],
+    "id_type": "CC",
+    "id_number": "ID-25397542",
+    "first_name": "Juan",
+    "last_name": "Gonzalez",
+    "company_name": "EcoSolutions 17",
+    "customer_email": "juan.gonzalez33@example.com",
+    "billing_email": "billing33@example.com",
+    "phone_1": "+57 337920582",
+    "phone_2": "",
+    "website": "https://www.juangonzalez.com",
+    "city": 41,
+    "address": "Calle 92 # 7",
+    "neighborhood": "Central",
+    "locality": "Sur",
+    "postal_zone": "119520",
+    "country": "CO",
+    "is_active": true,
+    "created_at": "2026-02-03T00:12:34Z",
+    "modified_at": "2026-02-03T00:12:34Z"
+  }
+},
+{
+  "model": "customers.ormcustomer",
+  "pk": "65f4b611-c77d-4894-85da-0b8e11a19e18",
+  "fields": {
+    "user": [
+      "tester@mail.com"
+    ],
+    "id_type": "PAS",
+    "id_number": "ID-18665606",
+    "first_name": "Carlos",
+    "last_name": "Torres",
+    "company_name": "GlobalTrade 8",
+    "customer_email": "carlos.torres1@example.com",
+    "billing_email": "billing1@example.com",
+    "phone_1": "+57 3296189460",
+    "phone_2": "",
+    "website": "https://www.carlostorres.com",
+    "city": 6,
+    "address": "Calle 5 # 74",
+    "neighborhood": "Central",
+    "locality": "Sur",
+    "postal_zone": "118567",
+    "country": "CO",
+    "is_active": true,
+    "created_at": "2026-02-03T00:12:34Z",
+    "modified_at": "2026-02-03T01:35:54.751Z"
+  }
+},
+{
+  "model": "customers.ormcustomer",
+  "pk": "69e0e676-0ca5-4348-a9d8-19adda4a7b54",
+  "fields": {
+    "user": [
+      "tester@mail.com"
+    ],
+    "id_type": "CC",
+    "id_number": "89654321",
+    "first_name": "Bruce",
+    "last_name": "Wayne",
+    "company_name": "Wayne Enterprises",
+    "customer_email": "wayne@mail.com",
+    "billing_email": "wayne@mail.com",
+    "phone_1": "55534578978",
+    "phone_2": "",
+    "website": "https://www.dc.com/characters/batman",
+    "city": 2,
+    "address": "Gotham 1023",
+    "neighborhood": "Belen",
+    "locality": "",
+    "postal_zone": "222456",
+    "country": "CO",
+    "is_active": true,
+    "created_at": "2026-01-31T19:10:04.444Z",
+    "modified_at": "2026-01-31T19:10:04.444Z"
+  }
+},
+{
+  "model": "customers.ormcustomer",
+  "pk": "6b2775c1-bdd1-469a-a351-344c8918bc5c",
+  "fields": {
+    "user": [
+      "tester@mail.com"
+    ],
+    "id_type": "PAS",
+    "id_number": "ID-75132974",
+    "first_name": "Elena",
+    "last_name": "Gonzalez",
+    "company_name": "PrimeLogistics 95",
+    "customer_email": "elena.gonzalez26@example.com",
+    "billing_email": "billing26@example.com",
+    "phone_1": "+57 3192199249",
+    "phone_2": "",
+    "website": "https://www.elenagonzalez.com",
+    "city": 26,
+    "address": "Calle 83 # 61",
+    "neighborhood": "Central",
+    "locality": "Sur",
+    "postal_zone": "118090",
+    "country": "CO",
+    "is_active": true,
+    "created_at": "2026-02-03T00:12:34Z",
+    "modified_at": "2026-02-03T00:12:34Z"
+  }
+},
+{
+  "model": "customers.ormcustomer",
+  "pk": "73b7400f-c297-4f85-b3fa-cc9135d7435f",
+  "fields": {
+    "user": [
+      "tester@mail.com"
+    ],
+    "id_type": "NIT",
+    "id_number": "ID-6127011",
+    "first_name": "Maria",
+    "last_name": "Rodriguez",
+    "company_name": "TechCorp 82",
+    "customer_email": "maria.rodriguez39@example.com",
+    "billing_email": "billing39@example.com",
+    "phone_1": "+57 3179553065",
+    "phone_2": "",
+    "website": "https://www.mariarodriguez.com",
+    "city": 22,
+    "address": "Calle 43 # 71",
+    "neighborhood": "Central",
+    "locality": "Sur",
+    "postal_zone": "117743",
+    "country": "CO",
+    "is_active": true,
+    "created_at": "2026-02-03T00:12:34Z",
+    "modified_at": "2026-02-03T00:12:34Z"
+  }
+},
+{
+  "model": "customers.ormcustomer",
+  "pk": "784a645f-1c8c-42d8-9213-bf0a8ed0ab29",
+  "fields": {
+    "user": [
+      "tester@mail.com"
+    ],
+    "id_type": "CC",
+    "id_number": "ID-39743997",
+    "first_name": "Ana",
+    "last_name": "Sanchez",
+    "company_name": "SkyNetworks 64",
+    "customer_email": "ana.sanchez3@example.com",
+    "billing_email": "billing3@example.com",
+    "phone_1": "+57 3162931764",
+    "phone_2": "",
+    "website": "https://www.anasanchez.com",
+    "city": 8,
+    "address": "Calle 89 # 47",
+    "neighborhood": "Central",
+    "locality": "Sur",
+    "postal_zone": "118677",
+    "country": "CO",
+    "is_active": true,
+    "created_at": "2026-02-03T00:12:34Z",
+    "modified_at": "2026-02-03T00:12:34Z"
+  }
+},
+{
+  "model": "customers.ormcustomer",
+  "pk": "79b632d1-ddda-4946-8b88-132fa28ba424",
+  "fields": {
+    "user": [
+      "tester@mail.com"
+    ],
+    "id_type": "PAS",
+    "id_number": "ID-50986175",
+    "first_name": "Diego",
+    "last_name": "Sanchez",
+    "company_name": "TechCorp 36",
+    "customer_email": "diego.sanchez24@example.com",
+    "billing_email": "billing24@example.com",
+    "phone_1": "+57 3223382962",
+    "phone_2": "",
+    "website": "https://www.diegosanchez.com",
+    "city": 23,
+    "address": "Calle 2 # 7",
+    "neighborhood": "Central",
+    "locality": "Sur",
+    "postal_zone": "112212",
+    "country": "CO",
+    "is_active": true,
+    "created_at": "2026-02-03T00:12:34Z",
+    "modified_at": "2026-02-03T00:12:34Z"
+  }
+},
+{
+  "model": "customers.ormcustomer",
+  "pk": "79e9727a-760c-411f-a1a8-38c7c06e8716",
+  "fields": {
+    "user": [
+      "tester@mail.com"
+    ],
+    "id_type": "NIT",
+    "id_number": "ID-6351835",
+    "first_name": "Carmen",
+    "last_name": "Gonzalez",
+    "company_name": "InnovaSoft 69",
+    "customer_email": "carmen.gonzalez17@example.com",
+    "billing_email": "billing17@example.com",
+    "phone_1": "+57 3181404613",
+    "phone_2": "",
+    "website": "https://www.carmengonzalez.com",
+    "city": 2,
+    "address": "Calle 43 # 78",
+    "neighborhood": "Central",
+    "locality": "Sur",
+    "postal_zone": "114626",
+    "country": "CO",
+    "is_active": true,
+    "created_at": "2026-02-03T00:12:34Z",
+    "modified_at": "2026-02-03T00:12:34Z"
+  }
+},
+{
+  "model": "customers.ormcustomer",
+  "pk": "87ac7a97-a4d4-4912-acde-76ad9911ba8a",
+  "fields": {
+    "user": [
+      "tester@mail.com"
+    ],
+    "id_type": "PAS",
+    "id_number": "ID-12347884",
+    "first_name": "Maria",
+    "last_name": "Ramirez",
+    "company_name": "PrimeLogistics 5",
+    "customer_email": "maria.ramirez28@example.com",
+    "billing_email": "billing28@example.com",
+    "phone_1": "+57 3152902877",
+    "phone_2": "",
+    "website": "https://www.mariaramirez.com",
+    "city": 34,
+    "address": "Calle 3 # 96",
+    "neighborhood": "Central",
+    "locality": "Sur",
+    "postal_zone": "118815",
+    "country": "CO",
+    "is_active": true,
+    "created_at": "2026-02-03T00:12:34Z",
+    "modified_at": "2026-02-03T00:12:34Z"
+  }
+},
+{
+  "model": "customers.ormcustomer",
+  "pk": "887fecdd-e4c8-4e5e-8751-ab5fb4a15392",
+  "fields": {
+    "user": [
+      "tester@mail.com"
+    ],
+    "id_type": "PAS",
+    "id_number": "ID-40393185",
+    "first_name": "Diego",
+    "last_name": "Ramirez",
+    "company_name": "GlobalTrade 10",
+    "customer_email": "diego.ramirez45@example.com",
+    "billing_email": "billing45@example.com",
+    "phone_1": "+57 349484545",
+    "phone_2": "",
+    "website": "https://www.diegoramirez.com",
+    "city": 37,
+    "address": "Calle 21 # 84",
+    "neighborhood": "Central",
+    "locality": "Sur",
+    "postal_zone": "117507",
+    "country": "CO",
+    "is_active": true,
+    "created_at": "2026-02-03T00:12:34Z",
+    "modified_at": "2026-02-03T00:12:34Z"
+  }
+},
+{
+  "model": "customers.ormcustomer",
+  "pk": "89dd90e9-4366-448b-9d82-7d924f3e565c",
+  "fields": {
+    "user": [
+      "tester@mail.com"
+    ],
+    "id_type": "CE",
+    "id_number": "ID-27413299",
+    "first_name": "Lucia",
+    "last_name": "Rodriguez",
+    "company_name": "PrimeLogistics 50",
+    "customer_email": "lucia.rodriguez7@example.com",
+    "billing_email": "billing7@example.com",
+    "phone_1": "+57 3252506278",
+    "phone_2": "",
+    "website": "https://www.luciarodriguez.com",
+    "city": 24,
+    "address": "Calle 24 # 43",
+    "neighborhood": "Central",
+    "locality": "Sur",
+    "postal_zone": "113197",
+    "country": "CO",
+    "is_active": true,
+    "created_at": "2026-02-03T00:12:34Z",
+    "modified_at": "2026-02-03T00:12:34Z"
+  }
+},
+{
+  "model": "customers.ormcustomer",
+  "pk": "902cb8a2-4cfb-4108-a4b4-9908fc826a73",
+  "fields": {
+    "user": [
+      "tester@mail.com"
+    ],
+    "id_type": "PAS",
+    "id_number": "ID-31384964",
+    "first_name": "Lucia",
+    "last_name": "Rodriguez",
+    "company_name": "InnovaSoft 13",
+    "customer_email": "lucia.rodriguez2@example.com",
+    "billing_email": "billing2@example.com",
+    "phone_1": "+57 3241049471",
+    "phone_2": "",
+    "website": "https://www.luciarodriguez.com",
+    "city": 35,
+    "address": "Calle 34 # 7",
+    "neighborhood": "Central",
+    "locality": "Sur",
+    "postal_zone": "119912",
+    "country": "CO",
+    "is_active": true,
+    "created_at": "2026-02-03T00:12:34Z",
+    "modified_at": "2026-02-03T00:12:34Z"
+  }
+},
+{
+  "model": "customers.ormcustomer",
+  "pk": "9293de01-b956-48ab-9462-680d3d868638",
+  "fields": {
+    "user": [
+      "tester@mail.com"
+    ],
+    "id_type": "CC",
+    "id_number": "ID-79819240",
+    "first_name": "Luis",
+    "last_name": "Perez",
+    "company_name": "InnovaSoft 23",
+    "customer_email": "luis.perez8@example.com",
+    "billing_email": "billing8@example.com",
+    "phone_1": "+57 315706881",
+    "phone_2": "",
+    "website": "https://www.luisperez.com",
+    "city": 20,
+    "address": "Calle 37 # 72 Of. 501",
+    "neighborhood": "Central",
+    "locality": "Sur",
+    "postal_zone": "118910",
+    "country": "CO",
+    "is_active": true,
+    "created_at": "2026-02-03T00:12:34Z",
+    "modified_at": "2026-02-03T01:24:16.221Z"
+  }
+},
+{
+  "model": "customers.ormcustomer",
+  "pk": "a07d0819-d0da-4a10-9bac-e67ac9b9a86f",
+  "fields": {
+    "user": [
+      "tester@mail.com"
+    ],
+    "id_type": "CC",
+    "id_number": "562341678",
+    "first_name": "Pepe",
+    "last_name": "Mojica",
+    "company_name": "",
+    "customer_email": "pepe@mail.com",
+    "billing_email": "pepe@mail.com",
+    "phone_1": "45689543231",
+    "phone_2": "",
+    "website": "https://mojica.com",
+    "city": 7,
+    "address": "Calle 1 · 9 - 99",
+    "neighborhood": "",
+    "locality": "",
+    "postal_zone": "",
+    "country": "CO",
+    "is_active": true,
+    "created_at": "2026-02-03T01:32:16.517Z",
+    "modified_at": "2026-02-03T01:32:16.517Z"
+  }
+},
+{
+  "model": "customers.ormcustomer",
+  "pk": "a404f033-23c8-4a7f-ad94-52ca02d53edb",
+  "fields": {
+    "user": [
+      "tester@mail.com"
+    ],
+    "id_type": "NIT",
+    "id_number": "ID-9525251",
+    "first_name": "Carmen",
+    "last_name": "Gonzalez",
+    "company_name": "InnovaSoft 98",
+    "customer_email": "carmen.gonzalez34@example.com",
+    "billing_email": "billing34@example.com",
+    "phone_1": "+57 3102163727",
+    "phone_2": "",
+    "website": "https://www.carmengonzalez.com",
+    "city": 31,
+    "address": "Calle 69 # 62",
+    "neighborhood": "Central",
+    "locality": "Sur",
+    "postal_zone": "112046",
+    "country": "CO",
+    "is_active": true,
+    "created_at": "2026-02-03T00:12:34Z",
+    "modified_at": "2026-02-03T00:12:34Z"
+  }
+},
+{
+  "model": "customers.ormcustomer",
+  "pk": "a74ca96d-f68d-45bb-8fcf-fa46aa90d095",
+  "fields": {
+    "user": [
+      "tester@mail.com"
+    ],
+    "id_type": "NIT",
+    "id_number": "ID-48955870",
+    "first_name": "Lucia",
+    "last_name": "Gonzalez",
+    "company_name": "EcoSolutions 73",
+    "customer_email": "lucia.gonzalez44@example.com",
+    "billing_email": "billing44@example.com",
+    "phone_1": "+57 392381582",
+    "phone_2": "",
+    "website": "https://www.luciagonzalez.com",
+    "city": 9,
+    "address": "Calle 43 # 61",
+    "neighborhood": "Central",
+    "locality": "Sur",
+    "postal_zone": "119138",
+    "country": "CO",
+    "is_active": true,
+    "created_at": "2026-02-03T00:12:34Z",
+    "modified_at": "2026-02-03T00:12:34Z"
+  }
+},
+{
+  "model": "customers.ormcustomer",
+  "pk": "a82889cd-0cc4-44d9-8b29-27db3353a547",
+  "fields": {
+    "user": [
+      "tester@mail.com"
+    ],
+    "id_type": "PAS",
+    "id_number": "ID-45242893",
+    "first_name": "Jose",
+    "last_name": "Garcia",
+    "company_name": "TechCorp 61",
+    "customer_email": "jose.garcia10@example.com",
+    "billing_email": "billing10@example.com",
+    "phone_1": "+57 3219108531",
+    "phone_2": "",
+    "website": "https://www.josegarcia.com",
+    "city": 38,
+    "address": "Calle 57 # 76",
+    "neighborhood": "Central",
+    "locality": "Sur",
+    "postal_zone": "111113",
+    "country": "CO",
+    "is_active": true,
+    "created_at": "2026-02-03T00:12:34Z",
+    "modified_at": "2026-02-03T00:12:34Z"
+  }
+},
+{
+  "model": "customers.ormcustomer",
+  "pk": "b0664c66-57c0-41c5-8b57-406e43a27d37",
+  "fields": {
+    "user": [
+      "tester@mail.com"
+    ],
+    "id_type": "CE",
+    "id_number": "ID-96846123",
+    "first_name": "Luis",
+    "last_name": "Rodriguez",
+    "company_name": "GlobalTrade 59",
+    "customer_email": "luis.rodriguez25@example.com",
+    "billing_email": "billing25@example.com",
+    "phone_1": "+57 3124800958",
+    "phone_2": "",
+    "website": "https://www.luisrodriguez.com",
+    "city": 41,
+    "address": "Calle 66 # 22",
+    "neighborhood": "Central",
+    "locality": "Sur",
+    "postal_zone": "119054",
+    "country": "CO",
+    "is_active": true,
+    "created_at": "2026-02-03T00:12:34Z",
+    "modified_at": "2026-02-03T00:12:34Z"
+  }
+},
+{
+  "model": "customers.ormcustomer",
+  "pk": "b903649a-0c34-477e-98dc-2cf88e2c8ed6",
+  "fields": {
+    "user": [
+      "tester@mail.com"
+    ],
+    "id_type": "CE",
+    "id_number": "ID-59554735",
+    "first_name": "Ana",
+    "last_name": "Perez",
+    "company_name": "TechCorp 70",
+    "customer_email": "ana.perez36@example.com",
+    "billing_email": "billing36@example.com",
+    "phone_1": "+57 3285508597",
+    "phone_2": "",
+    "website": "https://www.anaperez.com",
+    "city": 6,
+    "address": "Calle 16 # 32",
+    "neighborhood": "Central",
+    "locality": "Sur",
+    "postal_zone": "119681",
+    "country": "CO",
+    "is_active": true,
+    "created_at": "2026-02-03T00:12:34Z",
+    "modified_at": "2026-02-03T00:12:34Z"
+  }
+},
+{
+  "model": "customers.ormcustomer",
+  "pk": "be5e0d8c-8c98-4b05-b3be-620fb68f3628",
+  "fields": {
+    "user": [
+      "tester@mail.com"
+    ],
+    "id_type": "PAS",
+    "id_number": "ID-45105287",
+    "first_name": "Maria",
+    "last_name": "Torres",
+    "company_name": "GlobalTrade 7",
+    "customer_email": "maria.torres20@example.com",
+    "billing_email": "billing20@example.com",
+    "phone_1": "+57 3209464297",
+    "phone_2": "",
+    "website": "https://www.mariatorres.com",
+    "city": 5,
+    "address": "Calle 2 # 15",
+    "neighborhood": "Central",
+    "locality": "Sur",
+    "postal_zone": "110081",
+    "country": "CO",
+    "is_active": true,
+    "created_at": "2026-02-03T00:12:34Z",
+    "modified_at": "2026-02-03T00:12:34Z"
+  }
+},
+{
+  "model": "customers.ormcustomer",
+  "pk": "c1e2d277-90ff-4ceb-8f4a-a1800390c3f7",
+  "fields": {
+    "user": [
+      "tester@mail.com"
+    ],
+    "id_type": "PAS",
+    "id_number": "ID-43306178",
+    "first_name": "Luis",
+    "last_name": "Rodriguez",
+    "company_name": "InnovaSoft 3",
+    "customer_email": "luis.rodriguez31@example.com",
+    "billing_email": "billing31@example.com",
+    "phone_1": "+57 3186740019",
+    "phone_2": "",
+    "website": "https://www.luisrodriguez.com",
+    "city": 18,
+    "address": "Calle 50 # 31",
+    "neighborhood": "Central",
+    "locality": "Sur",
+    "postal_zone": "111179",
+    "country": "CO",
+    "is_active": true,
+    "created_at": "2026-02-03T00:12:34Z",
+    "modified_at": "2026-02-03T00:12:34Z"
+  }
+},
+{
+  "model": "customers.ormcustomer",
+  "pk": "d0972a0d-5610-433b-a367-6ac4f287ca8c",
+  "fields": {
+    "user": [
+      "tester@mail.com"
+    ],
+    "id_type": "CC",
+    "id_number": "ID-13568423",
+    "first_name": "Maria",
+    "last_name": "Torres",
+    "company_name": "SkyNetworks 5",
+    "customer_email": "maria.torres27@example.com",
+    "billing_email": "billing27@example.com",
+    "phone_1": "+57 313678069",
+    "phone_2": "",
+    "website": "https://www.mariatorres.com",
+    "city": 34,
+    "address": "Calle 18 # 62",
+    "neighborhood": "Central",
+    "locality": "Sur",
+    "postal_zone": "116913",
+    "country": "CO",
+    "is_active": true,
+    "created_at": "2026-02-03T00:12:34Z",
+    "modified_at": "2026-02-03T00:12:34Z"
+  }
+},
+{
+  "model": "customers.ormcustomer",
+  "pk": "d9bf6756-3e7a-45c0-b1e9-6de683126e73",
+  "fields": {
+    "user": [
+      "tester@mail.com"
+    ],
+    "id_type": "PAS",
+    "id_number": "ID-82790253",
+    "first_name": "Diego",
+    "last_name": "Garcia",
+    "company_name": "EcoSolutions 94",
+    "customer_email": "diego.garcia22@example.com",
+    "billing_email": "billing22@example.com",
+    "phone_1": "+57 3152380308",
+    "phone_2": "",
+    "website": "https://www.diegogarcia.com",
+    "city": 33,
+    "address": "Calle 24 # 24",
+    "neighborhood": "Central",
+    "locality": "Sur",
+    "postal_zone": "114115",
+    "country": "CO",
+    "is_active": true,
+    "created_at": "2026-02-03T00:12:34Z",
+    "modified_at": "2026-02-03T00:12:34Z"
+  }
+},
+{
+  "model": "customers.ormcustomer",
+  "pk": "db45230c-1703-49ab-a2dd-21027e06bc0e",
+  "fields": {
+    "user": [
+      "tester@mail.com"
+    ],
+    "id_type": "CE",
+    "id_number": "ID-58392930",
+    "first_name": "Ana",
+    "last_name": "Ramirez",
+    "company_name": "TechCorp 64",
+    "customer_email": "ana.ramirez14@example.com",
+    "billing_email": "billing14@example.com",
+    "phone_1": "+57 308299417",
+    "phone_2": "",
+    "website": "https://www.anaramirez.com",
+    "city": 38,
+    "address": "Calle 50 # 2",
+    "neighborhood": "Central",
+    "locality": "Sur",
+    "postal_zone": "116404",
+    "country": "CO",
+    "is_active": true,
+    "created_at": "2026-02-03T00:12:34Z",
+    "modified_at": "2026-02-03T00:12:34Z"
+  }
+},
+{
+  "model": "customers.ormcustomer",
+  "pk": "e567ac12-5e44-4a14-9c91-235fc45506c4",
+  "fields": {
+    "user": [
+      "tester@mail.com"
+    ],
+    "id_type": "PAS",
+    "id_number": "ID-34981091",
+    "first_name": "Jose",
+    "last_name": "Gonzalez",
+    "company_name": "SkyNetworks 22",
+    "customer_email": "jose.gonzalez38@example.com",
+    "billing_email": "billing38@example.com",
+    "phone_1": "+57 386639322",
+    "phone_2": "",
+    "website": "https://www.josegonzalez.com",
+    "city": 3,
+    "address": "Calle 68 # 67",
+    "neighborhood": "Central",
+    "locality": "Sur",
+    "postal_zone": "114282",
+    "country": "CO",
+    "is_active": true,
+    "created_at": "2026-02-03T00:12:34Z",
+    "modified_at": "2026-02-03T00:12:34Z"
+  }
+},
+{
+  "model": "customers.ormcustomer",
+  "pk": "e865d033-6b26-4c4c-9f1a-869a96cce5a7",
+  "fields": {
+    "user": [
+      "tester@mail.com"
+    ],
+    "id_type": "CC",
+    "id_number": "ID-4511622",
+    "first_name": "Maria",
+    "last_name": "Rodriguez",
+    "company_name": "GlobalTrade 16",
+    "customer_email": "maria.rodriguez23@example.com",
+    "billing_email": "billing23@example.com",
+    "phone_1": "+57 3232332658",
+    "phone_2": "",
+    "website": "https://www.mariarodriguez.com",
+    "city": 13,
+    "address": "Calle 1 # 35",
+    "neighborhood": "Central",
+    "locality": "Sur",
+    "postal_zone": "113959",
+    "country": "CO",
+    "is_active": true,
+    "created_at": "2026-02-03T00:12:34Z",
+    "modified_at": "2026-02-03T00:12:34Z"
+  }
+},
+{
+  "model": "customers.ormcustomer",
+  "pk": "ea58c8e0-90ea-4a27-9474-bce1362cc4ee",
+  "fields": {
+    "user": [
+      "tester@mail.com"
+    ],
+    "id_type": "CC",
+    "id_number": "ID-32775931",
+    "first_name": "Elena",
+    "last_name": "Torres",
+    "company_name": "EcoSolutions 29",
+    "customer_email": "elena.torres16@example.com",
+    "billing_email": "billing16@example.com",
+    "phone_1": "+57 3268993564",
+    "phone_2": "",
+    "website": "https://www.elenatorres.com",
+    "city": 24,
+    "address": "Calle 73 # 43",
+    "neighborhood": "Central",
+    "locality": "Sur",
+    "postal_zone": "118786",
+    "country": "CO",
+    "is_active": true,
+    "created_at": "2026-02-03T00:12:34Z",
+    "modified_at": "2026-02-03T00:12:34Z"
+  }
+},
+{
+  "model": "customers.ormcustomer",
+  "pk": "f9742f0a-e415-491e-95fa-1c6cddcaffc1",
+  "fields": {
+    "user": [
+      "tester@mail.com"
+    ],
+    "id_type": "PAS",
+    "id_number": "ID-58755459",
+    "first_name": "Jose",
+    "last_name": "Torres",
+    "company_name": "PrimeLogistics 13",
+    "customer_email": "jose.torres42@example.com",
+    "billing_email": "billing42@example.com",
+    "phone_1": "+57 3184019923",
+    "phone_2": "",
+    "website": "https://www.josetorres.com",
+    "city": 18,
+    "address": "Calle 1 # 13",
+    "neighborhood": "Central",
+    "locality": "Sur",
+    "postal_zone": "115443",
+    "country": "CO",
+    "is_active": true,
+    "created_at": "2026-02-03T00:12:34Z",
+    "modified_at": "2026-02-03T00:12:34Z"
+  }
+},
+{
+  "model": "customers.ormcustomer",
+  "pk": "fb508a63-f99b-4c6f-bf29-997e83071e52",
+  "fields": {
+    "user": [
+      "tester@mail.com"
+    ],
+    "id_type": "NIT",
+    "id_number": "ID-62446536",
+    "first_name": "Diego",
+    "last_name": "Rodriguez",
+    "company_name": "TechCorp 58",
+    "customer_email": "diego.rodriguez21@example.com",
+    "billing_email": "billing21@example.com",
+    "phone_1": "+57 3215344651",
+    "phone_2": "",
+    "website": "https://www.diegorodriguez.com",
+    "city": 45,
+    "address": "Calle 66 # 11",
+    "neighborhood": "Central",
+    "locality": "Sur",
+    "postal_zone": "119288",
+    "country": "CO",
+    "is_active": true,
+    "created_at": "2026-02-03T00:12:34Z",
+    "modified_at": "2026-02-03T00:12:34Z"
+  }
+},
+{
+  "model": "customers.ormcustomer",
+  "pk": "fbcd88bf-26a0-4a2f-80d4-54bd941d8a2a",
+  "fields": {
+    "user": [
+      "tester@mail.com"
+    ],
+    "id_type": "CC",
+    "id_number": "100922323",
+    "first_name": "Pedrito",
+    "last_name": "De los Palotes",
+    "company_name": "",
+    "customer_email": "pedrito@mail.com",
+    "billing_email": "pedrito@mail.com",
+    "phone_1": "342292828",
+    "phone_2": "",
+    "website": "https://pedrito.com",
+    "city": 51,
+    "address": "Madrid 1026524",
+    "neighborhood": "Centro",
+    "locality": "",
+    "postal_zone": "343423",
+    "country": "ES",
+    "is_active": true,
+    "created_at": "2026-02-03T18:33:07.481Z",
+    "modified_at": "2026-02-03T18:33:07.481Z"
+  }
+},
+{
+  "model": "customers.ormcustomer",
+  "pk": "fd40dd56-8626-4800-bf2c-844c8a04a2c5",
+  "fields": {
+    "user": [
+      "tester@mail.com"
+    ],
+    "id_type": "CE",
+    "id_number": "ID-34459782",
+    "first_name": "Jose",
+    "last_name": "Perez",
+    "company_name": "PrimeLogistics 40",
+    "customer_email": "jose.perez41@example.com",
+    "billing_email": "billing41@example.com",
+    "phone_1": "+57 3199382387",
+    "phone_2": "",
+    "website": "https://www.joseperez.com",
+    "city": 2,
+    "address": "Calle 34 # 97",
+    "neighborhood": "Central",
+    "locality": "Sur",
+    "postal_zone": "117921",
+    "country": "CO",
+    "is_active": true,
+    "created_at": "2026-02-03T00:12:34Z",
+    "modified_at": "2026-02-03T00:12:34Z"
+  }
+},
+{
+  "model": "customers.ormcustomer",
+  "pk": "ff115839-8d13-4bd0-8a8d-712734fa2419",
+  "fields": {
+    "user": [
+      "tester@mail.com"
+    ],
+    "id_type": "CC",
+    "id_number": "80654321",
+    "first_name": "John",
+    "last_name": "Doe",
+    "company_name": "",
+    "customer_email": "johndoe@mail.com",
+    "billing_email": "johndoe@mail.com",
+    "phone_1": "3005678912",
+    "phone_2": "",
+    "website": "https://johndoe.com",
+    "city": 10,
+    "address": "KR 100 7-18",
+    "neighborhood": "Santa Barbara",
+    "locality": "Usaquen",
+    "postal_zone": "111000",
+    "country": "CO",
+    "is_active": true,
+    "created_at": "2026-01-31T18:52:13.934Z",
+    "modified_at": "2026-01-31T18:52:13.934Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 1,
+  "fields": {
+    "user": [
+      "tester@mail.com"
+    ],
+    "jti": "da9cfcc7109a498888248add2b94f00e",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc2OTkwNzA1NCwiaWF0IjoxNzY5ODIwNjU0LCJqdGkiOiJkYTljZmNjNzEwOWE0OTg4ODgyNDhhZGQyYjk0ZjAwZSIsInVzZXJfaWQiOiI4ZmY5Yzg3NS1lMGNkLTRmODEtYWNlYy1mMGJiNTkzYzgwYjQifQ.TDWc8VV7KQInY5JHDSr4-IIzvtk3GPQXrK19uZB5_0M",
+    "created_at": "2026-01-31T00:50:54.793Z",
+    "expires_at": "2026-02-01T00:50:54Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 2,
+  "fields": {
+    "user": [
+      "tester@mail.com"
+    ],
+    "jti": "39bb0ea21739406bbd9712d9da84ee86",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc2OTk3MTI0OCwiaWF0IjoxNzY5ODg0ODQ4LCJqdGkiOiIzOWJiMGVhMjE3Mzk0MDZiYmQ5NzEyZDlkYTg0ZWU4NiIsInVzZXJfaWQiOiI4ZmY5Yzg3NS1lMGNkLTRmODEtYWNlYy1mMGJiNTkzYzgwYjQifQ.wgmxfb6cqNcVARSiRQ2Nnk5z6DssRSNrvZBpUO7LRSI",
+    "created_at": "2026-01-31T18:40:48.175Z",
+    "expires_at": "2026-02-01T18:40:48Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 3,
+  "fields": {
+    "user": [
+      "tester@mail.com"
+    ],
+    "jti": "2685bedeb3014fa9a6550857fc7461c8",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc2OTk3MTg5NSwiaWF0IjoxNzY5ODg1NDk1LCJqdGkiOiIyNjg1YmVkZWIzMDE0ZmE5YTY1NTA4NTdmYzc0NjFjOCIsInVzZXJfaWQiOiI4ZmY5Yzg3NS1lMGNkLTRmODEtYWNlYy1mMGJiNTkzYzgwYjQifQ.ncbCUbr4sRGIdFsNhQcleVUY5rphzmO2w1L3urHF_iA",
+    "created_at": "2026-01-31T18:51:35.418Z",
+    "expires_at": "2026-02-01T18:51:35Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 4,
+  "fields": {
+    "user": [
+      "tester@mail.com"
+    ],
+    "jti": "6ffc5a0f3b134df9962f5e10edbe7f04",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc2OTk3MjkwNywiaWF0IjoxNzY5ODg2NTA3LCJqdGkiOiI2ZmZjNWEwZjNiMTM0ZGY5OTYyZjVlMTBlZGJlN2YwNCIsInVzZXJfaWQiOiI4ZmY5Yzg3NS1lMGNkLTRmODEtYWNlYy1mMGJiNTkzYzgwYjQifQ.1IVKgS2CgIVqnlMaV7u4J2o8nxUZqOU4M1UF0ZS-pE4",
+    "created_at": "2026-01-31T19:08:27.775Z",
+    "expires_at": "2026-02-01T19:08:27Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 5,
+  "fields": {
+    "user": [
+      "tester@mail.com"
+    ],
+    "jti": "fb61b19208f840d1b1aea0d4cd2db6b0",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc3MDE2MzI2OCwiaWF0IjoxNzcwMDc2ODY4LCJqdGkiOiJmYjYxYjE5MjA4Zjg0MGQxYjFhZWEwZDRjZDJkYjZiMCIsInVzZXJfaWQiOiI4ZmY5Yzg3NS1lMGNkLTRmODEtYWNlYy1mMGJiNTkzYzgwYjQifQ.yXpd9TeU-Q9vIv6dA7ZBebzi6-rCK8VjzaZpuCaLjnM",
+    "created_at": "2026-02-03T00:01:08.745Z",
+    "expires_at": "2026-02-04T00:01:08Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 6,
+  "fields": {
+    "user": [
+      "tester@mail.com"
+    ],
+    "jti": "953b86d2e6934eb98a2c59f1f4aa07ee",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc3MDE2NDA4NiwiaWF0IjoxNzcwMDc3Njg2LCJqdGkiOiI5NTNiODZkMmU2OTM0ZWI5OGEyYzU5ZjFmNGFhMDdlZSIsInVzZXJfaWQiOiI4ZmY5Yzg3NS1lMGNkLTRmODEtYWNlYy1mMGJiNTkzYzgwYjQifQ.uG80WZUVm7skJUoabC3rneMh47TC26L8QeUVzmZ9g7I",
+    "created_at": "2026-02-03T00:14:46.719Z",
+    "expires_at": "2026-02-04T00:14:46Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 7,
+  "fields": {
+    "user": [
+      "tester@mail.com"
+    ],
+    "jti": "c50a8cb7bfff4d90a95e0ddc3541de6f",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc3MDE2NTA3MiwiaWF0IjoxNzcwMDc4NjcyLCJqdGkiOiJjNTBhOGNiN2JmZmY0ZDkwYTk1ZTBkZGMzNTQxZGU2ZiIsInVzZXJfaWQiOiI4ZmY5Yzg3NS1lMGNkLTRmODEtYWNlYy1mMGJiNTkzYzgwYjQifQ.ya9Zmjk55ZfEjhyGHuS1iURCSogO5eGECOQGWQQ9TEc",
+    "created_at": "2026-02-03T00:31:12.884Z",
+    "expires_at": "2026-02-04T00:31:12Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 8,
+  "fields": {
+    "user": [
+      "tester@mail.com"
+    ],
+    "jti": "b9d83246f8024b0d912cc78dd55b0a0a",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc3MDE2NTUxOCwiaWF0IjoxNzcwMDc5MTE4LCJqdGkiOiJiOWQ4MzI0NmY4MDI0YjBkOTEyY2M3OGRkNTViMGEwYSIsInVzZXJfaWQiOiI4ZmY5Yzg3NS1lMGNkLTRmODEtYWNlYy1mMGJiNTkzYzgwYjQifQ.h_Px-thKh810C916UmpBGCuPH1hK0QbjKqqQ0EDFLmE",
+    "created_at": "2026-02-03T00:38:38.863Z",
+    "expires_at": "2026-02-04T00:38:38Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 9,
+  "fields": {
+    "user": [
+      "tester@mail.com"
+    ],
+    "jti": "5231a36f627e4e119a92ba5877b473b8",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc3MDE2NjIxMywiaWF0IjoxNzcwMDc5ODEzLCJqdGkiOiI1MjMxYTM2ZjYyN2U0ZTExOWE5MmJhNTg3N2I0NzNiOCIsInVzZXJfaWQiOiI4ZmY5Yzg3NS1lMGNkLTRmODEtYWNlYy1mMGJiNTkzYzgwYjQifQ.37uNF4BoPHf4YFK7I6PrK5OYe-WluLiiYKXUHCm0Sb0",
+    "created_at": "2026-02-03T00:50:13.898Z",
+    "expires_at": "2026-02-04T00:50:13Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 10,
+  "fields": {
+    "user": [
+      "tester@mail.com"
+    ],
+    "jti": "2915afaa2be64f288aae76954b2b1606",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc3MDE2Njk2MiwiaWF0IjoxNzcwMDgwNTYyLCJqdGkiOiIyOTE1YWZhYTJiZTY0ZjI4OGFhZTc2OTU0YjJiMTYwNiIsInVzZXJfaWQiOiI4ZmY5Yzg3NS1lMGNkLTRmODEtYWNlYy1mMGJiNTkzYzgwYjQifQ.OT3yoMpT3p1HOzlwpNLKwxogXWHMliIQy9Vpv22jCY0",
+    "created_at": "2026-02-03T01:02:42.622Z",
+    "expires_at": "2026-02-04T01:02:42Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 11,
+  "fields": {
+    "user": [
+      "tester@mail.com"
+    ],
+    "jti": "97f41bade34d441ba9270110d6a7b7dc",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc3MDE2NzYwMCwiaWF0IjoxNzcwMDgxMjAwLCJqdGkiOiI5N2Y0MWJhZGUzNGQ0NDFiYTkyNzAxMTBkNmE3YjdkYyIsInVzZXJfaWQiOiI4ZmY5Yzg3NS1lMGNkLTRmODEtYWNlYy1mMGJiNTkzYzgwYjQifQ.-4nCHyAhLE_r1tUfgddL7zcq-X3Wn7hScvWsRJEc4Js",
+    "created_at": "2026-02-03T01:13:20.513Z",
+    "expires_at": "2026-02-04T01:13:20Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 12,
+  "fields": {
+    "user": [
+      "ingeniotekcol@gmail.com"
+    ],
+    "jti": "6ec597efb52f4803ab99fe8f9bcfb16a",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc3MDE2ODA3MSwiaWF0IjoxNzcwMDgxNjcxLCJqdGkiOiI2ZWM1OTdlZmI1MmY0ODAzYWI5OWZlOGY5YmNmYjE2YSIsInVzZXJfaWQiOiJhNzE2OWQwYi1mOGYyLTQ5ZTQtYWExMi03NWQ2YjI0NTY1MWIifQ.DLCA4JRFBitkc1j4V9YEuo8JRsgrWzQ65K9NEr0aADU",
+    "created_at": "2026-02-03T01:21:11.906Z",
+    "expires_at": "2026-02-04T01:21:11Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 13,
+  "fields": {
+    "user": [
+      "tester@mail.com"
+    ],
+    "jti": "40da3e3c43f34115a5b97041faec92d2",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc3MDE2ODI4MiwiaWF0IjoxNzcwMDgxODgyLCJqdGkiOiI0MGRhM2UzYzQzZjM0MTE1YTViOTcwNDFmYWVjOTJkMiIsInVzZXJfaWQiOiI4ZmY5Yzg3NS1lMGNkLTRmODEtYWNlYy1mMGJiNTkzYzgwYjQifQ.YaFuAR7xlduR4vSZSgIbLU29yUnw-GiJe7SKX0TiKsI",
+    "created_at": "2026-02-03T01:24:42.000Z",
+    "expires_at": "2026-02-04T01:24:42Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 14,
+  "fields": {
+    "user": [
+      "tester@mail.com"
+    ],
+    "jti": "f062d76ed23e436db2d2b829264b9fc9",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc3MDE2ODU2MSwiaWF0IjoxNzcwMDgyMTYxLCJqdGkiOiJmMDYyZDc2ZWQyM2U0MzZkYjJkMmI4MjkyNjRiOWZjOSIsInVzZXJfaWQiOiI4ZmY5Yzg3NS1lMGNkLTRmODEtYWNlYy1mMGJiNTkzYzgwYjQifQ.P8sLk4HOXJFC7wDgx8-Vek5rQUQM_FynoyLNJxX0F5E",
+    "created_at": "2026-02-03T01:29:21.817Z",
+    "expires_at": "2026-02-04T01:29:21Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 15,
+  "fields": {
+    "user": [
+      "tester@mail.com"
+    ],
+    "jti": "b6fbd99df4ec48b08925d754c821b04d",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc3MDE2ODY1MywiaWF0IjoxNzcwMDgyMjUzLCJqdGkiOiJiNmZiZDk5ZGY0ZWM0OGIwODkyNWQ3NTRjODIxYjA0ZCIsInVzZXJfaWQiOiI4ZmY5Yzg3NS1lMGNkLTRmODEtYWNlYy1mMGJiNTkzYzgwYjQifQ.nJB8wTWq6htd1pO2ZSFUwmZk9j-zjXuwakqY5JDSiP8",
+    "created_at": "2026-02-03T01:30:53.258Z",
+    "expires_at": "2026-02-04T01:30:53Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 16,
+  "fields": {
+    "user": [
+      "tester@mail.com"
+    ],
+    "jti": "07496e0d73aa475ba6231dd0cf758a39",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc3MDE2ODkwOCwiaWF0IjoxNzcwMDgyNTA4LCJqdGkiOiIwNzQ5NmUwZDczYWE0NzViYTYyMzFkZDBjZjc1OGEzOSIsInVzZXJfaWQiOiI4ZmY5Yzg3NS1lMGNkLTRmODEtYWNlYy1mMGJiNTkzYzgwYjQifQ.c2hTADCpsGuX0YliHwRLHwX9bdxWIrcq052ExAQNn7c",
+    "created_at": "2026-02-03T01:35:08.196Z",
+    "expires_at": "2026-02-04T01:35:08Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 17,
+  "fields": {
+    "user": [
+      "ingeniotekcol@gmail.com"
+    ],
+    "jti": "76a0ec864b0a404f9d6386bdf052b942",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc3MDE2ODk0MywiaWF0IjoxNzcwMDgyNTQzLCJqdGkiOiI3NmEwZWM4NjRiMGE0MDRmOWQ2Mzg2YmRmMDUyYjk0MiIsInVzZXJfaWQiOiJhNzE2OWQwYi1mOGYyLTQ5ZTQtYWExMi03NWQ2YjI0NTY1MWIifQ.m982L5iIlCT7o8mh_F7tB-Jeil7nprZx-tX5XMSCWgI",
+    "created_at": "2026-02-03T01:35:43.775Z",
+    "expires_at": "2026-02-04T01:35:43Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 18,
+  "fields": {
+    "user": [
+      "tester@mail.com"
+    ],
+    "jti": "efee9051fad94bfcb0cdfc2bf86302ef",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc3MDIyOTg0MiwiaWF0IjoxNzcwMTQzNDQyLCJqdGkiOiJlZmVlOTA1MWZhZDk0YmZjYjBjZGZjMmJmODYzMDJlZiIsInVzZXJfaWQiOiI4ZmY5Yzg3NS1lMGNkLTRmODEtYWNlYy1mMGJiNTkzYzgwYjQifQ.gc_rr1pdJruzL1sgyCEQFFNlqrB9QDPXVjl5HKFzAYk",
+    "created_at": "2026-02-03T18:30:42.340Z",
+    "expires_at": "2026-02-04T18:30:42Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 19,
+  "fields": {
+    "user": [
+      "tester@mail.com"
+    ],
+    "jti": "000dc1c7d2fd49b6abb5c84e9de7d82a",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc3MDIzMDI3NCwiaWF0IjoxNzcwMTQzODc0LCJqdGkiOiIwMDBkYzFjN2QyZmQ0OWI2YWJiNWM4NGU5ZGU3ZDgyYSIsInVzZXJfaWQiOiI4ZmY5Yzg3NS1lMGNkLTRmODEtYWNlYy1mMGJiNTkzYzgwYjQifQ.yvUDJkyAjKQKRkiddMSf6WUfrR7Zfeax3rvaLC_zXwQ",
+    "created_at": "2026-02-03T18:37:54.442Z",
+    "expires_at": "2026-02-04T18:37:54Z"
+  }
+},
+{
+  "model": "token_blacklist.blacklistedtoken",
+  "pk": 1,
+  "fields": {
+    "token": 11,
+    "blacklisted_at": "2026-02-03T01:16:53.368Z"
+  }
+},
+{
+  "model": "token_blacklist.blacklistedtoken",
+  "pk": 2,
+  "fields": {
+    "token": 12,
+    "blacklisted_at": "2026-02-03T01:24:28.665Z"
+  }
+},
+{
+  "model": "token_blacklist.blacklistedtoken",
+  "pk": 3,
+  "fields": {
+    "token": 13,
+    "blacklisted_at": "2026-02-03T01:27:21.381Z"
+  }
+},
+{
+  "model": "token_blacklist.blacklistedtoken",
+  "pk": 4,
+  "fields": {
+    "token": 14,
+    "blacklisted_at": "2026-02-03T01:29:37.097Z"
+  }
+},
+{
+  "model": "token_blacklist.blacklistedtoken",
+  "pk": 5,
+  "fields": {
+    "token": 15,
+    "blacklisted_at": "2026-02-03T01:32:33.097Z"
+  }
+},
+{
+  "model": "token_blacklist.blacklistedtoken",
+  "pk": 6,
+  "fields": {
+    "token": 16,
+    "blacklisted_at": "2026-02-03T01:35:18.920Z"
+  }
+},
+{
+  "model": "token_blacklist.blacklistedtoken",
+  "pk": 7,
+  "fields": {
+    "token": 17,
+    "blacklisted_at": "2026-02-03T01:37:19.684Z"
+  }
+},
+{
+  "model": "token_blacklist.blacklistedtoken",
+  "pk": 8,
+  "fields": {
+    "token": 18,
+    "blacklisted_at": "2026-02-03T18:33:49.961Z"
+  }
+},
+{
+  "model": "token_blacklist.blacklistedtoken",
+  "pk": 9,
+  "fields": {
+    "token": 19,
+    "blacklisted_at": "2026-02-03T18:38:31.442Z"
+  }
+}
+]
