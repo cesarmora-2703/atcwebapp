@@ -13,3 +13,6 @@ cleanApp/
 ├── tests/          # Tests (Unitarios para Core, Integración para Infra)
 ├── pyproject.toml  # Gestión con uv
 └── README.md
+
+PRUEBA DE DEPLOYMENT - Rama deployment 5/02/2026
+Servidor de produccion local - simulacion de despliegue a la nube
