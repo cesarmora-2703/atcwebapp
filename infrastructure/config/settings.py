@@ -56,6 +56,7 @@ INSTALLED_APPS = [
     "django_tailwind_cli",  # <--- Agregar esto para tailwind
     "infrastructure.apps.accounts",
     "infrastructure.apps.customers",
+    "infrastructure.apps.configuration",
     # ...
     "rest_framework_simplejwt",
     "rest_framework_simplejwt.token_blacklist",  # Necesario para la rotación (Blacklist)
