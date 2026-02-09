@@ -1,9 +1,10 @@
 #!/bin/bash
+# copiar este archivo en el servidor con el comando scp deploy.sh cmc@ip_servidor:/home/cmc
 
 echo "🚀 Iniciando despliegue..."
 
-# 1. Ir al directorio del home
-cd /home/cmc || exit
+# 1. Ir al directorio del homeproyecto
+cd /home/cmc/cleanApp || exit
 
 # 2. Descargar los últimos cambios de main
 # (Si has editado algo en el servidor, esto fallará. Ver nota abajo)
@@ -12,8 +13,6 @@ git fetch origin main
 git reset --hard origin/main 
 
 # 3. Sincronizar dependencias (Python)
-# Entrar a la carpeta del proyecto
-cd /home/cmc/cleanApp || exit
 echo "📦 Instalando librerías con uv..."
 source .venv/bin/activate
 uv sync
