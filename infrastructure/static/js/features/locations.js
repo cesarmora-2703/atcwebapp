@@ -144,13 +144,13 @@ class LocationsManager {
      * @param {Object} data - Objeto con country_id, department_id, city_id
      */
     async preloadData(data) {
+        if (!this.countrySelect) return;
+
         if (data.country_id) {
             this.countrySelect.value = data.country_id;
             this.populateDepartments(data.department_id);
 
             if (data.department_id) {
-                // Esperar un momento para que se pueblen los departamentos
-                await new Promise(resolve => setTimeout(resolve, 100));
                 this.deptSelect.value = data.department_id;
                 this.updateCities(parseInt(data.department_id), data.city_id);
             }

@@ -122,6 +122,73 @@ class RequestToEntityMapper:
 
         return result
 
+    @staticmethod
+    def update_customer_dto_to_dict(dto) -> Dict[str, Any]:
+        """Convert UpdateCustomerRequestDTO to dict for use case compatibility"""
+        result = {}
+        if dto.id_type is not None:
+            result["id_type"] = dto.id_type
+        if dto.id_number is not None:
+            result["id_number"] = dto.id_number
+        if dto.first_name is not None:
+            result["first_name"] = dto.first_name
+        if dto.last_name is not None:
+            result["last_name"] = dto.last_name
+        if dto.company_name is not None:
+            result["company_name"] = dto.company_name
+        if dto.customer_email is not None:
+            result["customer_email"] = dto.customer_email
+        if dto.billing_email is not None:
+            result["billing_email"] = dto.billing_email
+        if dto.phone_1 is not None:
+            result["phone_1"] = dto.phone_1
+        if dto.phone_2 is not None:
+            result["phone_2"] = dto.phone_2
+        if dto.website is not None:
+            result["website"] = dto.website
+        if dto.country_id is not None:
+            result["country_id"] = dto.country_id
+        if dto.is_active is not None:
+            result["is_active"] = dto.is_active
+
+        # Handle location
+        if dto.location:
+            result["location"] = {
+                "address": dto.location.address,
+                "city": dto.location.city,
+                "department": dto.location.department,
+                "neighborhood": dto.location.neighborhood,
+                "locality": dto.location.locality,
+                "postal_zone": dto.location.postal_zone,
+            }
+        elif any(
+            v is not None
+            for v in [
+                dto.address,
+                dto.city,
+                dto.department,
+                dto.neighborhood,
+                dto.locality,
+                dto.postal_zone,
+            ]
+        ):
+            loc = {}
+            if dto.address is not None:
+                loc["address"] = dto.address
+            if dto.city is not None:
+                loc["city"] = dto.city
+            if dto.department is not None:
+                loc["department"] = dto.department
+            if dto.neighborhood is not None:
+                loc["neighborhood"] = dto.neighborhood
+            if dto.locality is not None:
+                loc["locality"] = dto.locality
+            if dto.postal_zone is not None:
+                loc["postal_zone"] = dto.postal_zone
+            result["location"] = loc
+
+        return result
+
 
 class ValidationErrorFormatter:
     """Utility to format validation errors for API responses"""

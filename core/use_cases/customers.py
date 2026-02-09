@@ -115,9 +115,9 @@ class UpdateCustomerUseCase:
             ]
         ):
             loc_data = data.get("location", data)
-            # Como LocationInfo es frozen, usamos replace para crear una nueva instancia
             from dataclasses import replace
 
+            # Solo actualizamos si no es None o string vacio (opcional segun negocio, pero None seguro)
             customer.location = replace(
                 customer.location,
                 address=loc_data.get("address", customer.location.address),
@@ -129,6 +129,14 @@ class UpdateCustomerUseCase:
                 locality=loc_data.get("locality", customer.location.locality),
                 postal_zone=loc_data.get("postal_zone", customer.location.postal_zone),
             )
+
+        # IDs especificos de infraestructura si vienen
+        if "city_id" in data and data["city_id"] is not None:
+            customer.city_id = data["city_id"]
+        if "department_id" in data and data["department_id"] is not None:
+            customer.department_id = data["department_id"]
+        if "country_id" in data and data["country_id"] is not None:
+            customer.country_id = data["country_id"]
 
         if "is_active" in data:
             customer.is_active = data["is_active"]

@@ -234,8 +234,11 @@ class LoginUserView(View):
             return JsonResponse({"error": "Invalid JSON body"}, status=400)
         except ValidationError as e:
             return JsonResponse({"error": e.message}, status=400)
-        except Exception as e:
+        except InvalidCredentialsError as e:
             return JsonResponse({"error": str(e)}, status=401)
+        except Exception as e:
+            # Error inesperado (como el de datetimes) debe ser 500
+            return JsonResponse({"error": "Internal Server Error"}, status=500)
 
 
 @method_decorator(csrf_exempt, name="dispatch")

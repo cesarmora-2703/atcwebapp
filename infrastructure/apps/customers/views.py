@@ -258,10 +258,52 @@ class CustomerUpdateApiView(View):
 
         try:
             data = json.loads(request.body)
+
+            # Usar DTO para validación
+            location_data = data.get("location")
+            location_dto = None
+            if location_data:
+                location_dto = LocationDTO(
+                    address=location_data.get("address", ""),
+                    city=location_data.get("city", ""),
+                    department=location_data.get("department", ""),
+                    neighborhood=location_data.get("neighborhood", ""),
+                    locality=location_data.get("locality", ""),
+                    postal_zone=location_data.get("postal_zone", ""),
+                )
+
+            dto = UpdateCustomerRequestDTO(
+                id_type=data.get("id_type"),
+                id_number=data.get("id_number"),
+                first_name=data.get("first_name"),
+                last_name=data.get("last_name"),
+                company_name=data.get("company_name"),
+                customer_email=data.get("customer_email"),
+                billing_email=data.get("billing_email"),
+                phone_1=data.get("phone_1"),
+                phone_2=data.get("phone_2"),
+                website=data.get("website"),
+                location=location_dto,
+                # Flat fields
+                address=data.get("address"),
+                city=data.get("city"),
+                department=data.get("department"),
+                neighborhood=data.get("neighborhood"),
+                locality=data.get("locality"),
+                postal_zone=data.get("postal_zone"),
+                country_id=data.get("country_id"),
+            )
+            dto.validate()
+
+            # Mapear a dict para el use case
+            use_case_data = RequestToEntityMapper.update_customer_dto_to_dict(dto)
+
             use_case = Container.update_customer_use_case()
-            customer = use_case.execute(to_uuid(customer_id), data)
+            customer = use_case.execute(to_uuid(customer_id), use_case_data)
 
             return JsonResponse({"message": "Cliente actualizado correctamente"})
+        except ValidationError as e:
+            return JsonResponse({"error": e.message}, status=400)
         except Exception as e:
             return JsonResponse({"error": str(e)}, status=400)
 

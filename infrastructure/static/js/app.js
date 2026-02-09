@@ -57,38 +57,54 @@ async function postData(url, data, errorElementId, successRedirect) {
                 'X-CSRFToken': getCookie('csrftoken')
             },
             body: JSON.stringify(data),
-            redirect: 'manual' // Importante para manejar nosotros la redirección
+            redirect: 'manual'
         });
 
-        const result = await response.json();
+        let result = {};
+        const contentType = response.headers.get("content-type");
+
+        if (contentType && contentType.includes("application/json")) {
+            try {
+                result = await response.json();
+            } catch (e) {
+                console.error("Error parsing JSON response:", e);
+                result = { error: "Formato de respuesta inválido" };
+            }
+        } else {
+            // No es JSON (posible 500 HTML o 403 Forbidden de ratelimit)
+            result = { error: `Error del servidor (${response.status})` };
+            if (response.status === 403) {
+                result.error = "Demasiados intentos. Por favor espera un momento.";
+            }
+        }
 
         if (response.ok) {
             if (successRedirect) {
                 window.location.href = successRedirect;
             } else {
-                // Caso registro o recuperar password
                 alert(result.message || 'Success!');
-                // Obtener URL de login desde APP_CONFIG si existe
                 const loginUrl = window.APP_CONFIG?.urls?.login || '/accounts/login/';
                 if (url.includes('register')) {
                     window.location.href = loginUrl;
                 }
             }
         } else {
+            const errorMessage = result.error || 'Algo salió mal';
             if (errorDiv) {
-                errorDiv.innerText = result.error || 'Something went wrong';
+                errorDiv.innerText = errorMessage;
                 errorDiv.classList.remove('hidden');
             } else {
-                alert(result.error || 'Something went wrong');
+                alert(errorMessage);
             }
         }
     } catch (error) {
-        console.error(error);
+        console.error("Network or script error:", error);
+        const errorMessage = 'Error de conexión';
         if (errorDiv) {
-            errorDiv.innerText = 'Network Error';
+            errorDiv.innerText = errorMessage;
             errorDiv.classList.remove('hidden');
         } else {
-            alert('Network Error');
+            alert(errorMessage);
         }
     } finally {
         if (btn) btn.disabled = false;
@@ -174,19 +190,23 @@ function initLogout() {
  * Inicialización principal de la aplicación
  * Se ejecuta cuando el DOM está completamente cargado
  */
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
     // Inicializar componentes globales
     initMobileMenu();
     initLogout();
 
     // Llamar inicializadores de módulos si existen
     // Estos se definen en archivos específicos de cada feature
+
+    // IMPORTANTE: Primero inicializar ubicaciones, ya que otros módulos pueden depender de ellas
+    if (typeof window.initLocations === 'function') {
+        await window.initLocations();
+    }
+
     if (typeof window.initCustomerForm === 'function') {
         window.initCustomerForm();
     }
-    if (typeof window.initLocations === 'function') {
-        window.initLocations();
-    }
+
     if (typeof window.initAuth === 'function') {
         window.initAuth();
     }

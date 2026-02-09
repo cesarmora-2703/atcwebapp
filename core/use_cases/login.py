@@ -2,7 +2,7 @@ from core.domain.entities import User
 from core.interfaces.repositories import UserRepository
 from core.interfaces.services import PasswordHasher, TokenService
 from core.use_cases.exceptions import InvalidCredentialsError
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 
 class LoginUserUseCase:
@@ -23,7 +23,7 @@ class LoginUserUseCase:
             raise InvalidCredentialsError("Invalid credentials")
 
         # Check if account is locked
-        if user.locked_until and user.locked_until > datetime.now():
+        if user.locked_until and user.locked_until > datetime.now(timezone.utc):
             raise InvalidCredentialsError(
                 "Account locked due to too many failed attempts"
             )
@@ -31,9 +31,9 @@ class LoginUserUseCase:
         if not self.hasher.verify_password(password, user.password):
             # Increment failed attempts
             user.failed_login_attempts += 1
-            user.last_failed_login = datetime.now()
+            user.last_failed_login = datetime.now(timezone.utc)
             if user.failed_login_attempts >= 5:
-                user.locked_until = datetime.now() + timedelta(
+                user.locked_until = datetime.now(timezone.utc) + timedelta(
                     minutes=15
                 )  # Lock for 15 min
             self.user_repo.save(user)
