@@ -3,7 +3,7 @@
 echo "🚀 Iniciando despliegue..."
 
 # 1. Ir al directorio del proyecto
-cd /var/www/django_clean_arch || exit
+cd /home/cmc/cleanApp || exit
 
 # 2. Descargar los últimos cambios de main
 # (Si has editado algo en el servidor, esto fallará. Ver nota abajo)
