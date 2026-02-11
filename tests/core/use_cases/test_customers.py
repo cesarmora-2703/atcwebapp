@@ -15,7 +15,9 @@ import uuid
 
 @pytest.fixture
 def mock_repo():
-    return Mock(spec=CustomerRepository)
+    repo = Mock(spec=CustomerRepository)
+    repo.list_paginated = Mock(return_value=([], 0))
+    return repo
 
 
 class TestCreateCustomerUseCase:
@@ -150,13 +152,15 @@ class TestListCustomersUseCase:
     def test_list_all_customers(self, mock_repo):
         use_case = ListCustomersUseCase(mock_repo)
         expected_customers = [Mock(spec=Customer), Mock(spec=Customer)]
-        mock_repo.list_all.return_value = expected_customers
-        result = use_case.execute()
+        mock_repo.list_paginated.return_value = (expected_customers, 2)
+        result, total = use_case.execute()
         assert result == expected_customers
+        assert total == 2
         assert len(result) == 2
 
     def test_list_returns_empty_when_none(self, mock_repo):
         use_case = ListCustomersUseCase(mock_repo)
-        mock_repo.list_all.return_value = []
-        result = use_case.execute()
+        mock_repo.list_paginated.return_value = ([], 0)
+        result, total = use_case.execute()
         assert result == []
+        assert total == 0
