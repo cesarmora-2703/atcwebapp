@@ -2,6 +2,7 @@ from core.interfaces.repositories import UserRepository
 from core.interfaces.services import EmailService, TokenGenerator
 from django.utils.http import urlsafe_base64_decode
 from django.contrib.auth import get_user_model
+from uuid import UUID
 
 ORMUser = get_user_model()
 
@@ -33,7 +34,14 @@ class ResetPasswordConfirmUseCase:
     def execute(self, uidb64: str, token: str, new_password: str):
         try:
             uid = urlsafe_base64_decode(uidb64).decode()
-            user_pk = int(uid)
+            # SECURITY FIX: Support both UUID and integer primary keys
+            try:
+                # Try UUID first (current model uses UUID)
+                user_pk = UUID(uid)
+            except ValueError:
+                # Fallback to integer for backward compatibility
+                user_pk = int(uid)
+
             orm_user = ORMUser.objects.get(pk=user_pk)
             user = self.user_repo.get_by_id(user_pk)
             if user and self.token_generator.check_token(user, token):
@@ -53,7 +61,14 @@ class ActivateUserUseCase:
     def execute(self, uidb64: str, token: str):
         try:
             uid = urlsafe_base64_decode(uidb64).decode()
-            user_pk = int(uid)
+            # SECURITY FIX: Support both UUID and integer primary keys
+            try:
+                # Try UUID first (current model uses UUID)
+                user_pk = UUID(uid)
+            except ValueError:
+                # Fallback to integer for backward compatibility
+                user_pk = int(uid)
+
             orm_user = ORMUser.objects.get(pk=user_pk)
             user = self.user_repo.get_by_id(user_pk)
             if (

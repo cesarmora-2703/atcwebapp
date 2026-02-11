@@ -1,6 +1,6 @@
 import pytest
 from unittest.mock import Mock
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from core.domain.entities import User
 from core.use_cases.login import LoginUserUseCase
 from core.use_cases.exceptions import InvalidCredentialsError
@@ -10,7 +10,9 @@ import uuid
 
 @pytest.fixture
 def mock_repo():
-    return Mock()
+    repo = Mock()
+    repo.list_all = Mock(return_value=[])
+    return repo
 
 
 @pytest.fixture
@@ -67,7 +69,7 @@ class TestLoginSuccess:
             profile=UserProfile(),
             is_active=True,
             failed_login_attempts=3,
-            last_failed_login=datetime.now(),
+            last_failed_login=datetime.now(timezone.utc),
         )
         mock_repo.get_by_email.return_value = user
         mock_hasher.verify_password.return_value = True
@@ -126,7 +128,7 @@ class TestLoginFailure:
 
 class TestAccountLockout:
     def test_login_fails_when_account_locked(self, use_case, mock_repo):
-        locked_until = datetime.now() + timedelta(minutes=10)
+        locked_until = datetime.now(timezone.utc) + timedelta(minutes=10)
         user = User(
             id=uuid.uuid4(),
             email="locked@test.com",
@@ -162,12 +164,12 @@ class TestAccountLockout:
 
         assert user.failed_login_attempts == 5
         assert user.locked_until is not None
-        assert user.locked_until > datetime.now()
+        assert user.locked_until > datetime.now(timezone.utc)
 
     def test_successful_login_after_lock_expires(
         self, use_case, mock_repo, mock_hasher, mock_token_service
     ):
-        expired_lock = datetime.now() - timedelta(minutes=1)
+        expired_lock = datetime.now(timezone.utc) - timedelta(minutes=1)
         user = User(
             id=uuid.uuid4(),
             email="test@test.com",

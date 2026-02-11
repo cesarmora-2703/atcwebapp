@@ -48,6 +48,7 @@ class LocationInfo:
     address: str
     city: str  # Podría ser un ID o nombre
     department: str
+    country: str = "Colombia"  # Default country
     postal_zone: str = ""
     neighborhood: str = ""  # Barrio
     locality: str = ""  # Localidad

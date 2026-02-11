@@ -1,6 +1,8 @@
 from django.shortcuts import render
 from django.views.generic import TemplateView
 import json
+import uuid
+import logging
 from django.http import JsonResponse
 from django.views import View
 from django.utils.decorators import method_decorator
@@ -43,12 +45,15 @@ from django.middleware.csrf import get_token
 # --- HELPER PARA SETEAR COOKIES ---
 def set_jwt_cookies(response, access_token, refresh_token):
     """Inyecta tokens en cookies seguras"""
+    # SECURITY FIX: Use secure cookies in production
+    is_production = not settings.DEBUG
+
     # Cookie de Acceso (Corta duración)
     response.set_cookie(
         key="access_token",
         value=access_token,
         httponly=True,
-        secure=False,  # CAMBIAR A True EN PRODUCCIÓN (HTTPS)
+        secure=is_production,  # SECURITY FIX: True in production, False in development
         samesite="Lax",
         max_age=settings.SIMPLE_JWT["ACCESS_TOKEN_LIFETIME"].total_seconds(),
     )
@@ -58,7 +63,7 @@ def set_jwt_cookies(response, access_token, refresh_token):
         key="refresh_token",
         value=refresh_token,
         httponly=True,
-        secure=False,  # CAMBIAR A True EN PRODUCCIÓN (HTTPS)
+        secure=is_production,  # SECURITY FIX: True in production, False in development
         samesite="Lax",
         max_age=settings.SIMPLE_JWT["REFRESH_TOKEN_LIFETIME"].total_seconds(),
     )
@@ -242,6 +247,8 @@ class LoginUserView(View):
 
 
 @method_decorator(csrf_exempt, name="dispatch")
+@method_decorator(csrf_exempt, name="dispatch")
+@method_decorator(ratelimit(key="ip", rate="10/m", method="POST"), name="dispatch")
 class RefreshTokenView(View):
     """Rota el token usando la cookie httpOnly 'refresh_token'"""
 
@@ -251,12 +258,23 @@ class RefreshTokenView(View):
             return JsonResponse({"error": "No refresh token provided"}, status=401)
 
         try:
+            # SECURITY FIX: Check if token is blacklisted before rotation
+            if BlacklistedToken.objects.filter(token=refresh_token).exists():
+                security_logger = logging.getLogger("security")
+                security_logger.warning(
+                    f"Attempt to use blacklisted refresh token",
+                    extra={"ip": request.META.get("REMOTE_ADDR")},
+                )
+                return JsonResponse({"error": "Token has been revoked"}, status=401)
+
             # Verificar y decodificar el token viejo
             refresh = RefreshToken(refresh_token)
 
             # blacklistear el token usado (Rotación)
             try:
                 refresh.blacklist()
+                # Also add to our custom blacklist for extra security
+                BlacklistedToken.objects.get_or_create(token=refresh_token)
             except AttributeError:
                 pass
 
@@ -277,6 +295,7 @@ class RefreshTokenView(View):
 
 
 @method_decorator(csrf_exempt, name="dispatch")
+@method_decorator(ratelimit(key="ip", rate="20/m", method="POST"), name="dispatch")
 class LogoutUserView(View):
     def post(self, request):
         refresh_token = request.COOKIES.get("refresh_token")
@@ -325,6 +344,7 @@ class RequestPasswordResetView(View):
 
 
 @method_decorator(csrf_exempt, name="dispatch")
+@method_decorator(ratelimit(key="ip", rate="5/m", method="POST"), name="dispatch")
 class ResetPasswordConfirmView(View):
     def post(self, request):
         try:
@@ -352,6 +372,7 @@ class ResetPasswordConfirmView(View):
 
 
 @method_decorator(csrf_exempt, name="dispatch")
+@method_decorator(ratelimit(key="ip", rate="10/m", method="POST"), name="dispatch")
 class ActivateUserView(View):
     def post(self, request):
         try:
@@ -378,6 +399,7 @@ class ActivateUserView(View):
 
 
 @method_decorator(csrf_exempt, name="dispatch")
+@method_decorator(ratelimit(key="ip", rate="30/m", method="POST"), name="dispatch")
 class UpdateUserProfileApiView(View):
     def post(self, request):
         # 1. Auth check
@@ -387,16 +409,37 @@ class UpdateUserProfileApiView(View):
         try:
             data = json.loads(request.body)
 
+            # SECURITY FIX: IDOR Prevention - Validate target user ownership
+            target_id_str = data.get("user_id", str(request.user.id))
+            target_uuid = uuid.UUID(target_id_str)
+
+            # SECURITY FIX: Only allow self-update OR staff/admin updates
+            is_self_update = str(request.user.id) == str(target_uuid)
+            is_staff = request.user.is_staff or request.user.role in [
+                "ADMIN",
+                "MANAGER",
+            ]
+
+            if not is_self_update and not is_staff:
+                # Log security event
+                import logging
+
+                security_logger = logging.getLogger("security")
+                security_logger.warning(
+                    f"IDOR attempt: User {request.user.id} tried to update profile of user {target_uuid}",
+                    extra={
+                        "user_id": str(request.user.id),
+                        "target_id": str(target_uuid),
+                    },
+                )
+                return JsonResponse(
+                    {"error": "Forbidden: You can only update your own profile"},
+                    status=403,
+                )
+
             # User Entity conversion
             user_repo = Container.user_repository()
             actor_entity = user_repo.get_by_id(request.user.id)
-
-            # Target User (for now, assume editing own profile if not specified, or support admin editing others)
-            # If dashboard sends ?user_id=..., use that, else default to self.
-            target_id_str = data.get("user_id", str(request.user.id))
-            import uuid
-
-            target_uuid = uuid.UUID(target_id_str)
 
             use_case = Container.update_user_use_case()
             updated_user = use_case.execute(actor_entity, target_uuid, data)
@@ -404,9 +447,14 @@ class UpdateUserProfileApiView(View):
             return JsonResponse({"message": "Profile updated successfully"})
 
         except ValueError as e:
-            return JsonResponse({"error": str(e)}, status=403)  # Or 400
+            return JsonResponse({"error": str(e)}, status=403)
         except Exception as e:
-            return JsonResponse({"error": str(e)}, status=500)
+            # SECURITY FIX: Don't expose internal errors
+            import logging
+
+            logger = logging.getLogger(__name__)
+            logger.error(f"Error updating profile: {str(e)}", exc_info=True)
+            return JsonResponse({"error": "Internal server error"}, status=500)
 
 
 # --- VISTAS DE UI (HTML) ---
