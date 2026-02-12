@@ -116,7 +116,7 @@ SESSION_COOKIE_SAMESITE = "Lax"
 CSRF_COOKIE_SECURE = not DEBUG  # HTTPS only in production
 
 # Redirect HTTP to HTTPS in production
-SECURE_SSL_REDIRECT = not DEBUG
+SECURE_SSL_REDIRECT = False # not DEBUG <-- manejado desde Nginx
 
 ROOT_URLCONF = "infrastructure.config.urls"
 
