@@ -138,8 +138,21 @@ class CustomerListApiView(View):
             page = int(request.GET.get("page", 1))
             limit = int(request.GET.get("limit", 7))
 
+            # IDOR prevention: staff see all; CUSTOMER role only sees their own customers
+            user_repo = Container.user_repository()
+            user_entity = user_repo.get_by_id(request.user.id)
+            filter_by_user_id = None
+            if user_entity and not Container.permission_service().can_manage_customers(
+                user_entity
+            ):
+                filter_by_user_id = request.user.id
+
             use_case = Container.list_customers_use_case()
-            customers, total_count = use_case.execute(page=page, limit=limit)
+            customers, total_count = use_case.execute(
+                page=page,
+                limit=limit,
+                filter_by_user_id=filter_by_user_id,
+            )
 
             # Serialización Manual
             results = []
@@ -198,8 +211,17 @@ class CustomerDetailApiView(View):
 
         try:
             cid = to_uuid(customer_id)
+            # IDOR prevention: staff can see any customer; CUSTOMER role only their own
+            user_repo = Container.user_repository()
+            user_entity = user_repo.get_by_id(request.user.id)
+            filter_by_user_id = None
+            if user_entity and not Container.permission_service().can_manage_customers(
+                user_entity
+            ):
+                filter_by_user_id = request.user.id
+
             use_case = Container.get_customer_use_case()
-            customer = use_case.execute(cid)
+            customer = use_case.execute(cid, filter_by_user_id=filter_by_user_id)
 
             c_dict = asdict(customer)
             c_dict["id"] = str(customer.id)

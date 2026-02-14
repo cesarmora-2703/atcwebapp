@@ -1,9 +1,9 @@
 import uuid
+from typing import List, Optional
+from uuid import UUID
+
 from core.domain.entities import Customer
 from core.domain.value_objects import IdType, LocationInfo
-from core.interfaces.repositories import CustomerRepository
-from typing import List
-from core.domain.entities import Customer
 from core.interfaces.repositories import CustomerRepository
 
 
@@ -54,17 +54,28 @@ class ListCustomersUseCase:
     def __init__(self, repo: CustomerRepository):
         self.repo = repo
 
-    def execute(self, page: int = 1, limit: int = 7) -> tuple[List[Customer], int]:
+    def execute(
+        self,
+        page: int = 1,
+        limit: int = 7,
+        filter_by_user_id: Optional[UUID] = None,
+    ) -> tuple[List[Customer], int]:
+        """When filter_by_user_id is set (e.g. CUSTOMER role), only that user's customers are returned."""
         offset = (page - 1) * limit
-        return self.repo.list_paginated(limit, offset)
+        return self.repo.list_paginated(limit, offset, user_id=filter_by_user_id)
 
 
 class GetCustomerUseCase:
     def __init__(self, repo: CustomerRepository):
         self.repo = repo
 
-    def execute(self, customer_id: uuid.UUID) -> Customer:
-        customer = self.repo.get_by_id(customer_id)
+    def execute(
+        self,
+        customer_id: uuid.UUID,
+        filter_by_user_id: Optional[UUID] = None,
+    ) -> Customer:
+        """When filter_by_user_id is set (e.g. CUSTOMER role), only returns customer if it belongs to that user."""
+        customer = self.repo.get_by_id(customer_id, user_id=filter_by_user_id)
         if not customer:
             raise ValueError(f"Customer with ID {customer_id} not found")
         return customer

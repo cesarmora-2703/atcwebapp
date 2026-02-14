@@ -14,6 +14,7 @@ import os
 from pathlib import Path
 from datetime import timedelta
 from dotenv import load_dotenv
+from django.core.exceptions import ImproperlyConfigured
 
 load_dotenv()
 
@@ -38,11 +39,25 @@ SECRET_KEY = os.getenv("SECRET_KEY")
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.getenv("DEBUG", "False") == "True"
 
+# SECURITY: Fail fast in production if SECRET_KEY is missing or insecure
+if not DEBUG:
+    if not SECRET_KEY or not SECRET_KEY.strip():
+        raise ImproperlyConfigured(
+            "SECRET_KEY must be set in production. Set the SECRET_KEY environment variable."
+        )
+    if "django-insecure-" in (SECRET_KEY or ""):
+        raise ImproperlyConfigured(
+            "SECRET_KEY must not use the default 'django-insecure-*' value in production."
+        )
+
 ALLOWED_HOSTS = os.getenv("ALLOWED_HOSTS", "").split(",")
 
 if os.getenv("CSRF_TRUSTED_ORIGINS"):
     CSRF_TRUSTED_ORIGINS = os.getenv("CSRF_TRUSTED_ORIGINS").split(",")
 
+# CORS: set CORS_ALLOWED_ORIGINS (comma-separated) when frontend is on another origin
+_CORS_ORIGINS = os.getenv("CORS_ALLOWED_ORIGINS", "").strip()
+CORS_ALLOWED_ORIGINS = [o.strip() for o in _CORS_ORIGINS.split(",") if o.strip()]
 
 # Application definition
 
@@ -53,6 +68,7 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+    "corsheaders",
     "django_tailwind_cli",  # <--- Agregar esto para tailwind
     "infrastructure.apps.accounts",
     "infrastructure.apps.customers",
@@ -89,6 +105,7 @@ SIMPLE_JWT = {
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",  # Recomendado para servir estáticos
+    "corsheaders.middleware.CorsMiddleware",  # CORS: place before SessionMiddleware
     "django.contrib.sessions.middleware.SessionMiddleware",
     # ...
     "django.middleware.common.CommonMiddleware",
@@ -302,7 +319,6 @@ TAILWIND_CLI_CONFIG_FILE = str(INFRASTRUCTURE_DIR / "tailwind.config.js")
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 # Configuración de Estáticos (Vital para el despliegue)(CSS, JavaScript, Images)
 STATIC_URL = "/static/"
-STATIC_ROOT = BASE_DIR / "staticfiles"
 # Dónde buscar archivos estáticos en desarrollo (Aquí Tailwind pondrá el CSS)
 STATICFILES_DIRS = [
     INFRASTRUCTURE_DIR / "static",
@@ -318,16 +334,28 @@ STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 # Cache Configuration (Required for django-ratelimit)
-# Note: LocMemCache is for development. For production, use Redis or Memcached.
-CACHES = {
-    "default": {
-        "BACKEND": "django.core.cache.backends.locmem.LocMemCache",
-        "LOCATION": "unique-snowflake",
-    }
-}
+# Production: set CACHE_BACKEND=redis and REDIS_URL (e.g. redis://127.0.0.1:6379/1) for shared rate limiting across Gunicorn workers.
+CACHE_BACKEND = os.getenv("CACHE_BACKEND", "").lower().strip()
+REDIS_URL = os.getenv("REDIS_URL", "").strip()
 
-# Silence django-ratelimit error about non-shared cache and warning about LocMemCache in development
-SILENCED_SYSTEM_CHECKS = ["django_ratelimit.E003", "django_ratelimit.W001"]
+if CACHE_BACKEND == "redis" and REDIS_URL:
+    CACHES = {
+        "default": {
+            "BACKEND": "django.core.cache.backends.redis.RedisCache",
+            "LOCATION": REDIS_URL,
+        }
+    }
+    _RATELIMIT_SILENCED_CHECKS = []
+else:
+    CACHES = {
+        "default": {
+            "BACKEND": "django.core.cache.backends.locmem.LocMemCache",
+            "LOCATION": "unique-snowflake",
+        }
+    }
+    _RATELIMIT_SILENCED_CHECKS = ["django_ratelimit.E003", "django_ratelimit.W001"]
+
+SILENCED_SYSTEM_CHECKS = _RATELIMIT_SILENCED_CHECKS
 
 # Email Configuration (Console Backend for Development)
 # EMAIL_BACKEND = os.getenv(

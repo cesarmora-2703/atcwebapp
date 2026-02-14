@@ -83,7 +83,7 @@ class TestGetCustomerUseCase:
         mock_repo.get_by_id.return_value = expected_customer
         result = use_case.execute(customer_id)
         assert result == expected_customer
-        mock_repo.get_by_id.assert_called_once_with(customer_id)
+        mock_repo.get_by_id.assert_called_once_with(customer_id, user_id=None)
 
     def test_get_customer_not_found(self, mock_repo):
         use_case = GetCustomerUseCase(mock_repo)
