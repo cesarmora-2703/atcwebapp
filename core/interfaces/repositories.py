@@ -25,11 +25,22 @@ class CustomerRepository(ABC):
         pass
 
     @abstractmethod
-    def list_paginated(self, limit: int, offset: int) -> tuple[list[Customer], int]:
+    def list_paginated(
+        self,
+        limit: int,
+        offset: int,
+        user_id: Optional[UUID] = None,
+    ) -> tuple[list[Customer], int]:
+        """List customers. If user_id is set, only return customers for that user (IDOR prevention)."""
         pass
 
     @abstractmethod
-    def get_by_id(self, customer_id: UUID) -> Optional[Customer]:
+    def get_by_id(
+        self,
+        customer_id: UUID,
+        user_id: Optional[UUID] = None,
+    ) -> Optional[Customer]:
+        """Get customer by id. If user_id is set, only return if customer belongs to that user (IDOR prevention)."""
         pass
 
     @abstractmethod

@@ -1,0 +1,19 @@
+# Systemd unit for cleanApp Gunicorn.
+# Copy to /etc/systemd/system/gunicorn.service and adjust paths/user.
+# Then: sudo systemctl daemon-reload && sudo systemctl enable gunicorn && sudo systemctl start gunicorn
+
+[Unit]
+Description=Gunicorn daemon for cleanApp
+After=network.target
+
+[Service]
+User=cmc
+Group=cmc
+WorkingDirectory=/home/cmc/cleanApp
+EnvironmentFile=/home/cmc/cleanApp/.env
+ExecStart=/home/cmc/cleanApp/.venv/bin/uv run gunicorn infrastructure.config.wsgi:application -c infrastructure/gunicorn.conf.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

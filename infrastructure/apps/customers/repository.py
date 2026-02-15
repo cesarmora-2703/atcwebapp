@@ -58,10 +58,17 @@ class DjangoCustomerRepository(CustomerRepository):
         )
         return customer  # Retornamos la entidad pura
 
-    def list_paginated(self, limit: int, offset: int) -> tuple[list[Customer], int]:
+    def list_paginated(
+        self,
+        limit: int,
+        offset: int,
+        user_id: Optional[UUID] = None,
+    ) -> tuple[list[Customer], int]:
         qs = ORMCustomer.objects.select_related(
             "city", "city__department", "country"
         ).filter(is_active=True)
+        if user_id is not None:
+            qs = qs.filter(user_id=user_id)
         total_count = qs.count()
         orm_customers = qs.order_by("-created_at")[offset : offset + limit]
         return [self._to_entity(orm_c) for orm_c in orm_customers], total_count
@@ -100,12 +107,17 @@ class DjangoCustomerRepository(CustomerRepository):
             modified_at=orm_c.modified_at,
         )
 
-    def get_by_id(self, customer_id: UUID) -> Optional[Customer]:
-        orm_c = (
-            ORMCustomer.objects.select_related("city", "city__department", "country")
-            .filter(id=customer_id)
-            .first()
-        )
+    def get_by_id(
+        self,
+        customer_id: UUID,
+        user_id: Optional[UUID] = None,
+    ) -> Optional[Customer]:
+        qs = ORMCustomer.objects.select_related(
+            "city", "city__department", "country"
+        ).filter(id=customer_id)
+        if user_id is not None:
+            qs = qs.filter(user_id=user_id)
+        orm_c = qs.first()
         if not orm_c:
             return None
         return self._to_entity(orm_c)
