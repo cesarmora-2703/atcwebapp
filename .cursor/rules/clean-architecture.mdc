@@ -1,0 +1,89 @@
+---
+description: Reglas de Clean Architecture del proyecto (core/infrastructure, DTOs, Container, permisos, IDOR). Aplican a todo el código.
+alwaysApply: true
+---
+# Reglas del proyecto – Clean Architecture
+
+## 1. Estructura de capas
+
+### 1.1 Capa Core (`core/`)
+
+- **No importar Django ni ningún framework de infraestructura** (ni `django.*`, ni `rest_framework`, ni modelos ORM). El core debe poder ejecutarse sin Django.
+- **Entidades** (`core/domain/entities.py`): clases de dominio con identidad (ej. `User`, `Customer`). Incluir validaciones de negocio en `__post_init__` o métodos de dominio. No exponer detalles de persistencia (IDs de FK están permitidos como atributos si el dominio los necesita).
+- **Value objects** (`core/domain/value_objects.py`): tipos inmutables para conceptos del negocio (`UserRole`, `IdType`, `LocationInfo`, `UserProfile`). Usar `Enum` o `dataclass` según convenga.
+- **Interfaces** (`core/interfaces/`): definir contratos (repositorios, servicios) con `ABC` y `@abstractmethod`. El core solo depende de estas interfaces, nunca de implementaciones concretas.
+- **Casos de uso** (`core/use_cases/`): una clase por acción de negocio (ej. `RegisterUserUseCase`, `CreateCustomerUseCase`). Recibir dependencias por constructor (repositorios, servicios). El método principal debe llamarse `execute(...)` y operar solo con entidades, value objects y tipos primitivos/dicts acotados; no recibir `request`, `QuerySet` ni modelos ORM.
+- **DTOs** (`core/dto/`): dataclasses para entrada/salida con método `validate()`. Usar `ValidationError` y mixins de validación del proyecto. No incluir lógica de negocio más allá de validación de formato y consistencia del DTO.
+- **Excepciones de dominio** (`core/use_cases/exceptions.py`): definir excepciones específicas (ej. `UserAlreadyExistsError`, `InvalidCredentialsError`) y usarlas en los use cases; las vistas las traducen a códigos HTTP y mensajes.
+
+### 1.2 Capa de infraestructura (`infrastructure/`)
+
+- **Adaptadores**: implementar las interfaces de `core.interfaces` (repositorios, `PasswordHasher`, `EmailService`, `TokenGenerator`, `TokenService`, `PermissionService`) en `infrastructure/adapters.py` o en repositorios por app (ej. `infrastructure/apps/customers/repository.py`).
+- **Modelos ORM**: vivir en `infrastructure/apps/<app>/models.py`. Son detalles de persistencia; no reutilizar nombres de entidades de dominio para evitar confusión (ej. `ORMUser`, `ORMCustomer`).
+- **Mapeo ORM ↔ entidad**: concentrar en los repositorios métodos `_to_entity(orm_obj)` y, si hace falta, `_to_orm(entity)` o uso de `defaults` en `update_or_create`. Las entidades de dominio no deben conocer el ORM.
+- **Inyección de dependencias**: usar el `Container` de `infrastructure.config.container` para instanciar repositorios, servicios y casos de uso. Las vistas no instancian use cases ni repositorios directamente con `SomeRepository()` sino mediante `Container.xxx()`.
+
+---
+
+## 2. Flujo de datos (request → response)
+
+- **Vistas (API)**:
+  1. Extraer cuerpo/query params y construir el DTO de entrada correspondiente.
+  2. Llamar a `dto.validate()` y capturar `ValidationError` para responder 400 con mensaje claro.
+  3. Resolver el caso de uso con `Container.<use_case>()` y llamar a `use_case.execute(...)` con los argumentos derivados del DTO (y, si aplica, `request.user` para autorización).
+  4. Mapear el resultado (entidad o estructura devuelta por el use case) a la respuesta JSON; no exponer entidades ni objetos internos directamente.
+- **Vistas de página (HTML)**: usar `TemplateView` o clases equivalentes; solo proporcionar nombre de plantilla y contexto mínimo. La lógica de negocio y los datos para APIs no deben vivir en estas vistas; si hace falta datos para la página, considerar un use case o un endpoint API consumido por el front-end.
+- **No poner lógica de negocio dentro de vistas**: ni crear/actualizar entidades, ni reglas de validación de dominio; eso pertenece a use cases y entidades/DTOs.
+
+---
+
+## 3. Autorización y seguridad
+
+- **Autenticación**: usar el mecanismo existente (JWT en cookies + `JWTAuthCookieMiddleware`). Las vistas que requieran usuario autenticado deben comprobar `request.user.is_authenticated` y devolver 401 si no lo está.
+- **Autorización (quién puede hacer qué)**: usar `PermissionService` (ej. `Container.permission_service()`) para decisiones basadas en rol/entidad (ej. `can_manage_customers(user_entity)`). No duplicar reglas de “puede hacer X” en varias vistas; centralizar en el servicio de permisos o en la entidad (ej. `User.is_staff_member()`).
+- **IDOR (acceso a recursos ajenos)**: para recursos asociados a un usuario (ej. clientes, perfil), pasar `filter_by_user_id` o equivalente a los use cases cuando el actor no sea staff/admin; los repositorios ya filtran por `user_id`. En actualizaciones de perfil, comprobar que el actor sea el propio usuario o tenga rol de staff; en caso contrario, registrar en el logger de seguridad y devolver 403.
+- **Respuestas genéricas**: en endpoints sensibles (registro, recuperación de contraseña), evitar mensajes que permitan enumerar usuarios (ej. “usuario ya existe”); preferir mensajes genéricos de éxito o error genérico.
+- **Rate limiting**: mantener decoradores `@ratelimit` en endpoints de login, registro, refresh, reset de contraseña y otros sensibles, con límites coherentes con la política de seguridad.
+
+---
+
+## 4. APIs y DTOs
+
+- **Entrada**: para cada endpoint que reciba datos, definir un DTO de request en `core/dto`, validar con `dto.validate()` y usar los atributos del DTO (o un mapeo a dict) para invocar el use case. No pasar `request.body` o `request.GET` directamente al use case.
+- **Mapeo DTO → use case**: si el use case espera un `dict` u otra estructura, usar mappers de `core.dto.mappers` (ej. `RequestToEntityMapper.create_customer_dto_to_dict(dto)`) para no acoplar la vista al formato interno del use case.
+- **Salida**: construir diccionarios o DTOs de respuesta en la vista a partir del resultado del use case; serializar fechas a ISO u otro formato estándar. Mantener respuestas JSON homogéneas (ej. `message`, `results`, `count`, `next`, `previous` donde aplique).
+
+---
+
+## 5. Nuevas funcionalidades
+
+- **Nuevo caso de uso**: añadir clase en `core/use_cases/` con dependencias inyectadas por constructor; registrar la factory en `Container` y usarla desde la vista. No añadir lógica de negocio en la vista.
+- **Nueva entidad o value object**: añadir en `core/domain/` y usarla en use cases y, si aplica, en DTOs. Mantener el dominio libre de imports de infraestructura.
+- **Nueva persistencia**: crear el modelo en `infrastructure/apps/<app>/models.py` y una implementación del repositorio que cumpla la interfaz en `core.interfaces.repositories` (o la interfaz que corresponda); registrar el repositorio y los use cases que lo usen en el `Container`.
+- **Nuevo endpoint**: añadir vista que siga el flujo DTO → validate → Container → execute → respuesta; enlazar en `urls.py` del app correspondiente. Si el recurso es “por usuario”, aplicar filtro por `user_id`/permisos como en clientes y perfil.
+
+---
+
+## 6. Testing y mantenibilidad
+
+- **Tests de core**: los use cases y entidades deben ser testeables sin levantar Django; usar mocks o fakes de las interfaces (repositorios, servicios) en los tests.
+- **Nomenclatura**: nombres claros y consistentes: `*UseCase`, `*RequestDTO`/`*ResponseDTO`, `Django*Repository`, `*PermissionService`. Evitar nombres que mezclen dominio e infraestructura (ej. no llamar `User` al modelo ORM).
+- **Idioma**: el código y los comentarios pueden estar en inglés; los mensajes al usuario (por ejemplo en respuestas JSON o plantillas) según la política del producto (ej. español). Ser consistente en cada capa.
+
+---
+
+## 7. Lo que se debe evitar
+
+- **Importar Django o DRF dentro de `core/`**.
+- **Llamar a `Model.objects` o a `save()` de modelos ORM desde un use case**; toda persistencia debe pasar por interfaces de repositorio.
+- **Poner reglas de negocio (validaciones de dominio, decisiones de negocio) en vistas o en modelos ORM**; pertenecen a entidades, value objects o use cases.
+- **Saltarse el DTO** en endpoints que reciben datos; no pasar `request.body` o `request.GET` sin validar y sin un DTO definido.
+- **Exponer entidades de dominio directamente en JSON** (ej. devolver el objeto `User` o `Customer` tal cual); mapear a dict/DTO de respuesta.
+- **Duplicar la lógica de “quién puede ver/editar qué”** en cada vista; usar `PermissionService` y parámetros como `filter_by_user_id`.
+- **Crear use cases o repositorios con `new Clase()` en las vistas**; usar siempre el `Container` para obtener instancias.
+
+---
+
+## 8. Excepciones: datos maestros / configuration
+
+- La app **configuration** (países, departamentos, ciudades) usa vistas Django clásicas (`ListView`, `CreateView`, `UpdateView`) sobre modelos ORM directamente. Es una excepción aceptada para CRUD de datos maestros; el resto del proyecto (accounts, customers) sigue el flujo DTO → use case → repositorio. Si se refactoriza configuration para alinearla con Clean Architecture, usar interfaces `LocationRepository`/use cases ya existentes en `core`.
